@@ -28,8 +28,29 @@ test('News, Publications and Team use the requested page headings', () => {
   assert.ok(!team.includes('TOGETHER IN RESEARCH'));
 });
 
-test('Basic Science introduction ends with a period', () => {
-  assert.ok(String(ResearchAreaPage(basic)).includes('Overview of basic science research.'));
+test('Research and Team detail pages use a bold purple breadcrumb as the only visible heading', async () => {
+  const { TeamGroupPage } = await import('../src/pages/team-group.js');
+  const { default: team } = await import('../src/content/team.js');
+  const { default: clinical } = await import('../src/content/research-clinical.js');
+  const { readFileSync } = await import('node:fs');
+  const detailPages = [
+    ['RESEARCH', 'BASIC SCIENCE', String(ResearchAreaPage(basic))],
+    ['RESEARCH', 'CLINICAL STUDIES', String(ResearchAreaPage(clinical))],
+    ['TEAM', 'BASIC SCIENCE LAB TEAM', String(TeamGroupPage(team.groups.find(g => g.id === 'basic')))],
+    ['TEAM', 'CLINICAL RESEARCH TEAM', String(TeamGroupPage(team.groups.find(g => g.id === 'clinical')))],
+  ];
+  for (const [section, label, page] of detailPages) {
+    assert.ok(page.includes('class="page-banner page-banner--breadcrumb-only shell-wide"'));
+    assert.ok(page.includes('<h1 class="eyebrow eyebrow-title">'));
+    assert.ok(page.includes(section));
+    assert.ok(page.includes(label));
+    assert.ok(!page.includes('<h1 class="display">'));
+    assert.equal((page.match(/<h1\b/g) || []).length, 1, 'exactly one visible heading');
+  }
+  assert.ok(!detailPages[0][2].includes('Overview of basic science research.'));
+  assert.ok(!detailPages[1][2].includes('Learn about our team’s current research studies'));
+  const style = readFileSync(new URL('../src/styles/components/page-banner.css', import.meta.url), 'utf8');
+  assert.ok(style.includes('font: 800 clamp(18px, 1.65vw, 22px)/1.45 var(--sans)'));
 });
 
 test('Translational Research page shows its title without draft projects or empty placeholders', () => {
@@ -164,7 +185,15 @@ test('Global footer links the nerve injury donation campaign on every page', asy
   const index = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const footer = index.slice(index.indexOf('<footer class="site-footer">'));
   assert.ok(footer.includes('Give hope to patients with nerve injuries'));
-  assert.ok(footer.includes('Donate to support nerve injury research'));
+  assert.ok(footer.includes('>Donate Now</a>'));
+  assert.ok(footer.includes('Northwest Institute for Nerve Injury Research &amp; Innovation'));
+  assert.ok(footer.includes('University of Washington · Seattle, Washington'));
+  assert.ok(!footer.includes('class="footer-name"'));
+  assert.ok(!footer.includes('class="footer-note"'));
+  assert.ok(!footer.includes('© 2026 The Liu Lab'));
+  for(const href of ['#research','#people','#publications','#news','#contact']) {
+    assert.ok(footer.includes(`href="${href}"`));
+  }
   assert.ok(footer.includes('https://together.uw.edu/campaign/give-hope-to-patients-with-debilitating-nerve-injuries'));
   assert.ok(footer.includes('target="_blank" rel="noopener noreferrer"'));
 });

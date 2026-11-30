@@ -11,7 +11,7 @@ export function ResearchAreaPage({ banner, studies, activeTrials = [], showStudy
   const breadcrumb = html`<a class="research-breadcrumb" href="#research">RESEARCH</a> <span aria-hidden="true">/</span> ${banner.title.toUpperCase()}`;
 
   return html`
-    ${PageBanner({ eyebrow: breadcrumb, title: banner.title, intro: banner.intro })}
+    ${PageBanner({ eyebrow: breadcrumb, title: banner.title, intro: banner.intro, breadcrumbOnly: banner.breadcrumbOnly })}
 
     ${studies.length > 0 && html`
       <section class="study-list">

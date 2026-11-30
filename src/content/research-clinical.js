@@ -11,6 +11,7 @@
 export default {
   banner: {
     title: 'Clinical Studies',
+    breadcrumbOnly: true,
     intro: 'Learn about our team’s current research studies to improve care for nerve injuries and see if you are eligible to participate.',
   },
 

@@ -4,6 +4,7 @@
 export default {
   banner: {
     title: 'Basic Science',
+    breadcrumbOnly: true,
     intro: 'Overview of basic science research.',
   },
 

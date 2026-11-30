@@ -27,7 +27,7 @@ function BasicSciencePI(pi) {
 export function TeamGroupPage(group) {
   const breadcrumb = html`<a class="research-breadcrumb" href="#people">TEAM</a> <span aria-hidden="true">/</span> ${group.title.toUpperCase()}`;
   return html`
-    ${PageBanner({ eyebrow: breadcrumb, title: group.title })}
+    ${PageBanner({ eyebrow: breadcrumb, title: group.title, breadcrumbOnly: true })}
     <section class="shell-wide team-group-detail">
       ${group.id === 'basic' && BasicSciencePI(team.pi)}
       ${group.principalInvestigators?.length > 0 && html`

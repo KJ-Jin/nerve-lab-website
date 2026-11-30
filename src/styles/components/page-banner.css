@@ -30,3 +30,34 @@
     padding-block: 32px 28px;
   }
 }
+
+/* Research/Team detail headers: the purple breadcrumb IS the page title.
+   Use a real h1 to preserve accessible document structure. */
+.page-banner--breadcrumb-only {
+  padding-block: 34px 30px;
+}
+.page-banner--breadcrumb-only .eyebrow-title {
+  margin: 0;
+  color: var(--uw-lavender);
+  font: 800 clamp(18px, 1.65vw, 22px)/1.45 var(--sans);
+  letter-spacing: 1.75px;
+  text-transform: uppercase;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.page-banner--breadcrumb-only .eyebrow-title .research-breadcrumb {
+  color: inherit;
+}
+.page-banner--breadcrumb-only .eyebrow-title .research-breadcrumb:hover,
+.page-banner--breadcrumb-only .eyebrow-title .research-breadcrumb:focus-visible {
+  color: #d6c8e1;
+}
+@media (max-width: 640px) {
+  .page-banner--breadcrumb-only {
+    padding-block: 27px 24px;
+  }
+  .page-banner--breadcrumb-only .eyebrow-title {
+    font-size: 17px;
+    letter-spacing: 1.25px;
+  }
+}
