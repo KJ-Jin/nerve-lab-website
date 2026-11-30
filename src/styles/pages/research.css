@@ -191,3 +191,9 @@
     font-size: clamp(23px, 5.6vw, 28px);
   }
 }
+
+/* Basic Science microscopy images: preserve all pixels and scale bars.
+ * Other research pages retain the established 4:3 cover crop. */
+#page-research-basic .project-visual .visual-frame > img {
+  object-fit: contain;
+}

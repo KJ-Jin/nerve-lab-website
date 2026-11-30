@@ -144,3 +144,37 @@ test('Basic Science and Clinical Studies overview cards have no descriptive para
   const grid = overview.slice(overview.indexOf('class="research-area-grid"'));
   assert.ok(!grid.includes('<p>'));
 });
+
+test('Basic Science projects follow the requested order with two uncropped microscopy images and a text-only middle entry', async () => {
+  const { readFileSync } = await import('node:fs');
+  const titles = [
+    'Exosome-Mediated Enhancement of Axonal Outgrowth in iPSC-Derived Motor Neurons',
+    'Characterizing Normal and Denervated Human Nerve and Muscle After Peripheral Nerve Injury',
+    'Developing Complementary In Vitro and In Vivo Approaches to Model and Study the Neuromuscular Junction',
+  ];
+  assert.deepEqual(basic.studies.map(study => study.title), titles);
+  assert.equal(basic.studies.length, 3);
+  assert.equal(basic.studies[0].image, 'images/research/basic-exosome-neurosphere.webp');
+  assert.equal(basic.studies[1].hideVisual, true);
+  assert.equal(basic.studies[1].image, undefined);
+  assert.equal(basic.studies[2].image, 'images/research/basic-nmj-imaging.webp');
+  const page = render(basic);
+  assert.equal((page.match(/class="project(?: project--text-only)?"/g) ?? []).length, 3);
+  assert.equal((page.match(/class="project project--text-only"/g) ?? []).length, 1);
+  assert.equal((page.match(/class="project-visual"/g) ?? []).length, 2);
+  for (const title of titles) assert.ok(page.includes(title), 'Missing project: '+title);
+  assert.ok(page.indexOf(titles[0]) < page.indexOf(titles[1]));
+  assert.ok(page.indexOf(titles[1]) < page.indexOf(titles[2]));
+  for (const path of [basic.studies[0].image, basic.studies[2].image]) {
+    assert.ok(readFileSync(new URL('../'+path, import.meta.url)).length > 3000, 'Image must exist: '+path);
+    assert.ok(page.includes(path), 'Image must render: '+path);
+  }
+  assert.ok(basic.studies[0].description.includes('Using proteomics'));
+  assert.ok(basic.studies[1].description.includes('the same patient'));
+  assert.ok(basic.studies[2].description.includes('3D co-cultures'));
+  const researchCSS = readFileSync(new URL('../src/styles/pages/research.css', import.meta.url), 'utf8');
+  assert.ok(researchCSS.includes('#page-research-basic .project-visual .visual-frame > img {'));
+  assert.ok(researchCSS.includes('object-fit: contain;'));
+  assert.ok(!page.includes('images/research/basic-microvascular-patches.jpg'));
+  assert.ok(!page.includes('images/research/basic-denervated-tissue.jpg'));
+});
