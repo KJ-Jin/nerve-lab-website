@@ -96,8 +96,8 @@ export default {
     },
     {
       date: 'JANUARY 2024',
-      title: 'Introducing Dr. Yusha “Katie” Liu at ISCRM',
-      description: 'An ISCRM profile highlights Dr. Liu’s surgeon-scientist career and the research directions of the new laboratory.',
+      title: 'UW ISCRM introduces Dr. Yusha Katie Liu',
+      description: 'A profile feature through the UW Institute for Stem Cell and Regenerative Medicine highlights Dr. Liu’s surgeon-scientist career and the research directions of her new laboratory.',
       url: 'https://iscrm.uw.edu/welcome-yusha-katie-liu/',
     },
   ],
