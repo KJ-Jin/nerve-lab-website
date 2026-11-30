@@ -15,8 +15,8 @@ export default {
       title: 'Exosome-Mediated Enhancement of Axonal Outgrowth in iPSC-Derived Motor Neurons',
       description:
         'Exosomes are tiny, extracellular vesicles that carry proteins, lipids, and RNA between cells, and they are emerging as powerful mediators of tissue regeneration. We use human induced pluripotent stem cell (iPSC)-derived motor neurons grown as neurospheres to study how exosomes from different cell types affect axonal outgrowth. Using proteomics, we seek to identify key proteins carried by these exosomes and associated molecular pathways that may drive their pro-regenerative effects. This work may reveal new therapeutic strategies to enhance motor nerve recovery after injury.',
-      image: 'images/research/basic-exosome-neurosphere.webp',
-      imageAlt: 'Fluorescence microscopy showing green branching neuronal outgrowth around a blue-stained neurosphere with a scale bar.',
+      image: 'images/research/basic-exosomes.jpg',
+      imageAlt: 'Fluorescence microscopy of neuron-like cells with green branching projections surrounding a central blue-stained cluster.',
     },
     {
       title: 'Characterizing Normal and Denervated Human Nerve and Muscle After Peripheral Nerve Injury',

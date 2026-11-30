@@ -154,7 +154,8 @@ test('Basic Science projects follow the requested order with two uncropped micro
   ];
   assert.deepEqual(basic.studies.map(study => study.title), titles);
   assert.equal(basic.studies.length, 3);
-  assert.equal(basic.studies[0].image, 'images/research/basic-exosome-neurosphere.webp');
+  assert.equal(basic.studies[0].image, 'images/research/basic-exosomes.jpg');
+  assert.ok(!render(basic).includes('images/research/basic-exosome-neurosphere.webp'), 'The earlier exosome microscopy image is restored');
   assert.equal(basic.studies[1].hideVisual, true);
   assert.equal(basic.studies[1].image, undefined);
   assert.equal(basic.studies[2].image, 'images/research/basic-nmj-imaging.webp');
