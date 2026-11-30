@@ -145,34 +145,48 @@ test('Basic Science and Clinical Studies overview cards have no descriptive para
   assert.ok(!grid.includes('<p>'));
 });
 
-test('Basic Science projects follow the requested order with two uncropped microscopy images and a text-only middle entry', async () => {
+test('Basic Science projects follow the requested seven-project order, with photos only where requested', async () => {
   const { readFileSync } = await import('node:fs');
   const titles = [
     'Exosome-Mediated Enhancement of Axonal Outgrowth in iPSC-Derived Motor Neurons',
     'Characterizing Normal and Denervated Human Nerve and Muscle After Peripheral Nerve Injury',
     'Developing Complementary In Vitro and In Vivo Approaches to Model and Study the Neuromuscular Junction',
+    'Patient-Derived Primary Schwann Cell and Muscle Cultures to Model Human Nerve Injury',
+    'Bioengineered Microvascular Patches to Promote Angiogenesis and Improve Nerve Regeneration',
+    'Adipose-Derived Stem Cells from Discarded Lipoaspirate for Regenerative Medicine Research',
+    'T Cell Receptor Profiling of Painful Human Neuromas',
   ];
   assert.deepEqual(basic.studies.map(study => study.title), titles);
-  assert.equal(basic.studies.length, 3);
-  assert.equal(basic.studies[0].image, 'images/research/basic-exosomes.jpg');
-  assert.ok(!render(basic).includes('images/research/basic-exosome-neurosphere.webp'), 'The earlier exosome microscopy image is restored');
-  assert.equal(basic.studies[1].hideVisual, true);
-  assert.equal(basic.studies[1].image, undefined);
-  assert.equal(basic.studies[2].image, 'images/research/basic-nmj-imaging.webp');
+  assert.equal(basic.studies.length, 7);
+  assert.equal(basic.studies.filter(s => s.hideVisual).length, 3);
+  assert.deepEqual(basic.studies.map(s=>s.image ?? null), [
+    'images/research/basic-exosomes.jpg',
+    null,
+    'images/research/basic-nmj-imaging.webp',
+    null,
+    'images/research/basic-microvascular-patches.jpg',
+    'images/research/basic-admsc-comparison.webp',
+    null,
+  ]);
   const page = render(basic);
-  assert.equal((page.match(/class="project(?: project--text-only)?"/g) ?? []).length, 3);
-  assert.equal((page.match(/class="project project--text-only"/g) ?? []).length, 1);
-  assert.equal((page.match(/class="project-visual"/g) ?? []).length, 2);
-  for (const title of titles) assert.ok(page.includes(title), 'Missing project: '+title);
-  assert.ok(page.indexOf(titles[0]) < page.indexOf(titles[1]));
-  assert.ok(page.indexOf(titles[1]) < page.indexOf(titles[2]));
-  for (const path of [basic.studies[0].image, basic.studies[2].image]) {
-    assert.ok(readFileSync(new URL('../'+path, import.meta.url)).length > 3000, 'Image must exist: '+path);
-    assert.ok(page.includes(path), 'Image must render: '+path);
+  assert.equal((page.match(/class="project(?: project--text-only)?"/g) ?? []).length, 7);
+  assert.equal((page.match(/class="project project--text-only"/g) ?? []).length, 3);
+  assert.equal((page.match(/class="project-visual"/g) ?? []).length, 4);
+  assert.ok(!page.includes('images/research/basic-exosome-neurosphere.webp'), 'Keep the earlier exosome image');
+  for (const title of titles) assert.ok(page.includes(title), 'Missing project: ' + title);
+  for (let i = 1; i < titles.length; i++) assert.ok(page.indexOf(titles[i-1]) < page.indexOf(titles[i]), 'Wrong project order');
+  for (const path of basic.studies.map(s=>s.image).filter(Boolean)) {
+    assert.ok(readFileSync(new URL('../' + path, import.meta.url)).length > 3000, 'Image must exist: ' + path);
+    assert.ok(page.includes(path), 'Image must render: ' + path);
   }
   assert.ok(basic.studies[0].description.includes('Using proteomics'));
   assert.ok(basic.studies[1].description.includes('the same patient'));
   assert.ok(basic.studies[2].description.includes('3D co-cultures'));
+  assert.ok(basic.studies[3].description.includes('primary cultures of Schwann cells and myoblasts'));
+  assert.ok(basic.studies[4].description.includes('rat sciatic nerve gap model'));
+  assert.ok(basic.studies[5].description.includes('patient-to-patient variability'));
+  assert.ok(basic.studies[6].description.includes("the body's own nerve proteins"));
+  assert.equal(titles.filter(t => t.startsWith('Adipose-Derived')).length, 1, 'Avoid duplicate adipose study');
   const researchCSS = readFileSync(new URL('../src/styles/pages/research.css', import.meta.url), 'utf8');
   assert.ok(researchCSS.includes('#page-research-basic .project-visual .visual-frame > img {'));
   assert.ok(researchCSS.includes('object-fit: contain;'));
@@ -184,13 +198,28 @@ test('Basic Science projects follow the requested order with two uncropped micro
   assert.ok(frameStart >= 0 && imageStart >= 0, 'Both Basic Science image rules must exist');
   const frameRules = responsiveCSS.slice(frameStart, responsiveCSS.indexOf('}', frameStart));
   const imageRules = responsiveCSS.slice(imageStart, responsiveCSS.indexOf('}', imageStart));
-  for (const rule of ['aspect-ratio: auto;', 'background: transparent;', 'border: 0;', 'box-shadow: none;']) {
-    assert.ok(frameRules.includes(rule), 'Missing frame rule: ' + rule);
-  }
-  for (const rule of ['height: auto;', 'object-fit: contain;', 'border: 0;', 'box-shadow: none;']) {
-    assert.ok(imageRules.includes(rule), 'Missing image rule: ' + rule);
-  }
-  assert.ok(!responsiveCSS.includes('#page-research-clinical .project-visual .visual-frame:has(> img)'), 'Clinical photos keep their original framing');
-  assert.ok(!page.includes('images/research/basic-microvascular-patches.jpg'));
+  for (const rule of ['aspect-ratio: auto;', 'background: transparent;', 'border: 0;', 'box-shadow: none;']) assert.ok(frameRules.includes(rule));
+  for (const rule of ['height: auto;', 'object-fit: contain;', 'border: 0;', 'box-shadow: none;']) assert.ok(imageRules.includes(rule));
+  assert.ok(!responsiveCSS.includes('#page-research-clinical .project-visual .visual-frame:has(> img)'));
   assert.ok(!page.includes('images/research/basic-denervated-tissue.jpg'));
+});
+
+test('Basic Science descriptions link the exact requested text without exposing raw markup or changing Clinical Studies', () => {
+  const clinicalUrl = 'https://depts.washington.edu/uwnerve/#research-clinical';
+  const expected = [
+    [1, 'collect human nerve and muscle specimens during peripheral nerve surgery', clinicalUrl],
+    [3, 'human nerve and muscle tissue collected during peripheral nerve surgery', clinicalUrl],
+    [4, 'Dr. Samuel Rayner', 'https://sites.uw.edu/raynerlab/'],
+    [5, 'fluid collected during liposuction surgeries', clinicalUrl],
+    [6, 'Dr. Aakanksha Jain', 'https://www.jainlab-uw.com/'],
+    [6, 'neuroma tissue collected during peripheral nerve surgery', clinicalUrl],
+  ];
+  const page = render(basic);
+  for (const [i, phrase, url] of expected) {
+    assert.equal(basic.studies[i].descriptionLinks[phrase], url);
+    assert.ok(basic.studies[i].description.includes(phrase), 'Phrase absent from project description: ' + phrase);
+    assert.ok(page.includes(`href="${url}" target="_blank" rel="noopener noreferrer">${phrase}</a>`), 'Missing inline link: ' + phrase);
+  }
+  assert.equal((page.match(/<a href="https:\/\/depts\.washington\.edu\/uwnerve\/#research-clinical"/g) || []).length, 4);
+  assert.ok(!render(clinical).includes('human nerve and muscle tissue collected during peripheral nerve surgery'));
 });

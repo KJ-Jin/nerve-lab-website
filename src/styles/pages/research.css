@@ -197,3 +197,15 @@
 #page-research-basic .project-visual .visual-frame > img {
   object-fit: contain;
 }
+
+/* Inline collaborator and clinic links in Basic Science descriptions. */
+#page-research-basic .project-content .copy a {
+  color: #dfcafa;
+  text-decoration: underline;
+  text-decoration-color: var(--uw-gold-muted);
+  text-underline-offset: 3px;
+}
+#page-research-basic .project-content .copy a:hover,
+#page-research-basic .project-content .copy a:focus-visible {
+  color: #fff;
+}

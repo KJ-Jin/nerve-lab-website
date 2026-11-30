@@ -4,6 +4,22 @@ import { ArrowIcon } from './arrow-icon.js';
 
 const ART_CYCLE = ['axon', 'nmj', 'vascular'];
 
+/** Render exact phrase links without injecting raw HTML into research descriptions. */
+function linkedDescription(description, descriptionLinks = {}) {
+  let parts = [paragraphs(description)];
+  for (const [label, href] of Object.entries(descriptionLinks)) {
+    parts = parts.flatMap((part) => {
+      if (typeof part !== 'string') return [part];
+      const chunks = part.split(label);
+      return chunks.flatMap((chunk, i) =>
+        i === 0 ? [chunk] : [html`<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`, chunk]
+      );
+    });
+  }
+  return parts;
+}
+
+
 /** One study / project on a research area page. Image and text sides alternate. */
 export function StudyCard(study, index, { showNumber = true } = {}) {
   const {
@@ -12,6 +28,7 @@ export function StudyCard(study, index, { showNumber = true } = {}) {
     principalInvestigator,
     status,
     description,
+    descriptionLinks = {},
     questions = [],
     methods,
     sourceUrl,
@@ -43,7 +60,7 @@ export function StudyCard(study, index, { showNumber = true } = {}) {
           <p class="study-pi"><span class="study-pi-label">Principal Investigator:</span> <span class="study-pi-name">${principalInvestigator}</span></p>
         `}
         ${status && html`<p class="study-status">${status}</p>`}
-        <p class="copy multiline">${paragraphs(description)}</p>
+        <p class="copy multiline">${linkedDescription(description, descriptionLinks)}</p>
         ${trialUrl && html`<a class="study-source study-trial-link" href="${trialUrl}" target="_blank" rel="noopener noreferrer">View trial details on ClinicalTrials.gov ${ArrowIcon('up-right')}</a>`}
         ${questions.length > 0 && html`
           <h4>Questions we explore</h4>
