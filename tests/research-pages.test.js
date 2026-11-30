@@ -175,6 +175,10 @@ test('Basic Science projects follow the requested order with two uncropped micro
   const researchCSS = readFileSync(new URL('../src/styles/pages/research.css', import.meta.url), 'utf8');
   assert.ok(researchCSS.includes('#page-research-basic .project-visual .visual-frame > img {'));
   assert.ok(researchCSS.includes('object-fit: contain;'));
+  const responsiveCSS = readFileSync(new URL('../src/styles/photo-sizing.css', import.meta.url), 'utf8');
+  assert.match(responsiveCSS, /#page-research-basic \\.project-visual \\.visual-frame:has\\(> img\\)\\s*\\{[^}]*aspect-ratio:\\s*auto;[^}]*background:\\s*transparent;[^}]*border:\\s*0;/);
+  assert.match(responsiveCSS, /#page-research-basic \\.project-visual \\.visual-frame > img\\s*\\{[^}]*height:\\s*auto;[^}]*object-fit:\\s*contain;[^}]*border:\\s*0;/);
+  assert.ok(!responsiveCSS.includes('#page-research-clinical .project-visual .visual-frame:has(> img)'), 'Clinical photos keep their original framing');
   assert.ok(!page.includes('images/research/basic-microvascular-patches.jpg'));
   assert.ok(!page.includes('images/research/basic-denervated-tissue.jpg'));
 });

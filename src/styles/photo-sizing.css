@@ -446,3 +446,26 @@ body {
 .project-visual .image-note:empty {
   display: none;
 }
+
+/* Basic Science microscopy: no 4:3 letterboxing or artificial visual frame.
+ * Use the source image's own aspect ratio to preserve the complete science
+ * image and scale bar. Clinical Studies retains its existing image styling. */
+#page-research-basic .project-visual .visual-frame:has(> img) {
+  aspect-ratio: auto;
+  height: auto;
+  overflow: visible;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+}
+#page-research-basic .project-visual .visual-frame > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+}
