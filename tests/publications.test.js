@@ -76,3 +76,11 @@ test('Crowe citations are included once and submitted work has no invented link'
   assert.equal(submitted.pmid, undefined);
   assert.equal(submitted.url, undefined);
 });
+
+test('Every Crowe and PLANeT author citation is underlined', () => {
+  const page = String(PublicationsPage());
+  for (const [name, count] of [['Crowe CS', 22], ['PLANeT Study Group', 3]]) {
+    assert.equal(page.split('<u class="pub-crowe">'+name+'</u>').length - 1, count);
+    assert.equal(page.split(name).length - 1, count);
+  }
+});
