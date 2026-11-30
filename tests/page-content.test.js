@@ -199,7 +199,8 @@ test('Home page uses updated research and innovation heading without NDRG', asyn
 
 test('News gallery captions use Dr. Liu talk descriptions and retain session details', async () => {
   const { default: news } = await import('../src/content/news.js');
-  const photos = news.gallery.photos;
+  assert.equal(news.gallery.photos.length, 6, 'Four event photos plus two new archive-only clinic milestones');
+  const photos = news.gallery.photos.filter(photo => photo.caption.startsWith('Dr. Liu speaks on “'));
   assert.equal(photos.length, 4);
   for (const photo of photos) {
     assert.ok(photo.caption.startsWith('Dr. Liu speaks on “'));
