@@ -110,8 +110,7 @@ export default {
         {
           name: 'Yusha “Katie” Liu, MD, PhD',
           role: 'Surgery',
-          photo: 'images/team/clinical-pis-sprite.webp',
-          photoPosition: '0%',
+          photo: 'images/team/clinical-pis/katie-liu.webp',
           profileUrl: 'https://www.uwmedicine.org/bios/yusha-katie-liu',
         },
         {
