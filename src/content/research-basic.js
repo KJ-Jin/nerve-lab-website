@@ -31,6 +31,9 @@ export default {
       title: 'Developing Complementary In Vitro and In Vivo Approaches to Model and Study the Neuromuscular Junction',
       description:
         'The neuromuscular junction (NMJ), the connection between a motor nerve and muscle, is essential for movement. After nerve injury, its breakdown during prolonged denervation is a major barrier to recovering function. We are developing new methods to model and study the NMJ in vitro and in vivo. Through close collaborations within the Neuromuscular Disease Research Group, we are creating 3D co-cultures of human iPSC-derived motor neuron neurospheres with engineered skeletal muscle tissue to study how NMJs form and function in a dish. In parallel, we are developing novel in vivo techniques to study the NMJ in a living system. Together, these approaches will help identify ways to preserve and restore neuromuscular connections after nerve injury.',
+      descriptionLinks: {
+        'Neuromuscular Disease Research Group': 'https://ndrg.uw.edu/',
+      },
       image: 'images/research/basic-nmj-imaging.webp',
       imageAlt: 'Fluorescence microscopy showing green striated muscle fibers and a magenta-stained structure.',
     },

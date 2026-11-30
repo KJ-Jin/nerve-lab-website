@@ -208,6 +208,7 @@ test('Basic Science descriptions link the exact requested text without exposing 
   const clinicalUrl = 'https://depts.washington.edu/uwnerve/#research-clinical';
   const expected = [
     [1, 'collect human nerve and muscle specimens during peripheral nerve surgery', clinicalUrl],
+    [2, 'Neuromuscular Disease Research Group', 'https://ndrg.uw.edu/'],
     [3, 'human nerve and muscle tissue collected during peripheral nerve surgery', clinicalUrl],
     [4, 'Dr. Samuel Rayner', 'https://sites.uw.edu/raynerlab/'],
     [5, 'fluid collected during liposuction surgeries', clinicalUrl],
