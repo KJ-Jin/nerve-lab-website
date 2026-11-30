@@ -67,7 +67,7 @@ test('requested clinical source links and study numbers stay removed', () => {
   assert.ok(!render(basic).includes('class="project-index"'));
 });
 
-test('Clinical Studies has the four requested projects before the unchanged active clinical trials', () => {
+test('Clinical Studies keeps the eight requested projects before the industry-funded trials', () => {
   const page = render(clinical);
   const titles = [
     'Surgical Tissue Donation for Peripheral Nerve Injury Research',
@@ -87,22 +87,23 @@ test('Clinical Studies has the four requested projects before the unchanged acti
   assert.ok(page.includes('RESEARCH'));
   assert.ok(page.includes('CLINICAL STUDIES'));
   assert.ok(!page.includes('<h1 class="display">Clinical Studies</h1>'));
-  assert.ok(page.includes('Active Clinical Trials'));
+  assert.ok(page.includes('Industry Funded Clinical Trials'));
   assert.equal(clinical.activeTrials.length, 3);
-  for (const title of ['Neuraptive Phase III', 'Neuraptive Expanded Access', 'FASTR-TEN']) {
+  const trialTitles = ["Phase 3 Study Evaluating the Safety and Efficacy of NTX-001 in the Treatment of Upper Extremity Transected Nerves Requiring Surgical Repair","FASTR-TEN: Function And Speed of Transection Recovery After Therapeutic Electrostimulation of Nerves","An Open-Label Study Using NTX-001 to Repair Peripheral Nerve Transection(s)"];
+  assert.deepEqual(clinical.activeTrials.map(s => s.title), trialTitles);
+  for (const title of trialTitles) {
     assert.ok(!clinical.studies.some(s => s.title === title), 'Trials should remain in their own section: ' + title);
-    assert.equal(clinical.activeTrials.filter(s => s.title === title).length, 1);
   }
   for (let i = 1; i < titles.length; i++) {
     assert.ok(page.indexOf(titles[i-1]) < page.indexOf(titles[i]), 'Wrong clinical study order');
   }
   assert.ok(page.indexOf(titles[3]) < page.indexOf('active-trials-heading'));
-  assert.ok(page.indexOf('active-trials-heading') < page.indexOf('Neuraptive Phase III'));
-  assert.ok(page.indexOf('FASTR-TEN') > page.indexOf('active-trials-heading'));
+  assert.ok(page.indexOf('active-trials-heading') < page.indexOf(clinical.activeTrials[0].title));
+  assert.ok(page.indexOf(clinical.activeTrials[1].title) > page.indexOf('active-trials-heading'));
   assert.ok(!page.includes('class="collaborator-section"'));
   assert.ok(page.includes('class="active-trials-divider"'));
   assert.equal((page.match(/class="project(?: project--text-only)?"/g) || []).length, 11);
-  assert.equal((page.match(/class="project project--text-only"/g) || []).length, 7);
+  assert.equal((page.match(/class="project project--text-only"/g) || []).length, 8);
   assert.ok(!page.includes('Cutaneous Thermography for Diagnosis of Nerve Injury and Recovery'));
   assert.ok(!page.includes('images/research/clinical-thermography.jpg'));
   assert.ok(page.includes('PLANeT (Prospective Longitudinal Assessment of Nerve Trauma) Study'));
@@ -163,20 +164,41 @@ test('Four additional clinical research projects display in order with their req
   assert.ok(css.includes('max-width: min(100%, 380px)'));
 });
 
-test('Each active trial links its title and description to the supplied ClinicalTrials.gov record', () => {
-  const urls = new Map([
-    ['Neuraptive Phase III', 'https://clinicaltrials.gov/study/NCT06616025'],
-    ['Neuraptive Expanded Access', 'https://clinicaltrials.gov/study/NCT05565846'],
-    ['FASTR-TEN', 'https://clinicaltrials.gov/study/NCT06867185'],
-  ]);
+test('Industry-funded clinical trials retain their ClinicalTrials.gov links with sponsor labels and no graphics', async () => {
+  const { readFileSync } = await import('node:fs');
+  const titles = ["Phase 3 Study Evaluating the Safety and Efficacy of NTX-001 in the Treatment of Upper Extremity Transected Nerves Requiring Surgical Repair","FASTR-TEN: Function And Speed of Transection Recovery After Therapeutic Electrostimulation of Nerves","An Open-Label Study Using NTX-001 to Repair Peripheral Nerve Transection(s)"];
+  const sponsors = ['Neuraptive Therapeutics Inc.', 'Checkpoint Surgical Inc.', 'Neuraptive Therapeutics Inc.'];
+  const urls = ['NCT06616025', 'NCT06867185', 'NCT05565846'];
   const page = render(clinical);
-  for (const [title, url] of urls) {
-    const study = clinical.activeTrials.find(s => s.title === title);
-    assert.ok(study);
-    assert.ok(study.trialUrl.startsWith(url));
-    assert.equal((page.match(new RegExp(url.replaceAll('/', '\\/'), 'g')) || []).length, 2);
+  const section = page.slice(page.indexOf('class="active-trials-section"'));
+  const heading = page.indexOf('Industry Funded Clinical Trials');
+  assert.ok(heading >= 0);
+  assert.ok(!page.includes('Active Clinical Trials'));
+  assert.deepEqual(clinical.activeTrials.map(s => s.title), titles);
+  assert.deepEqual(clinical.activeTrials.map(s => s.sponsor), sponsors);
+  assert.equal(clinical.activeTrials.length, 3);
+  assert.ok(clinical.activeTrials.every(s => s.hideVisual === true && !s.image && !s.art));
+  assert.ok(!section.includes('class="project-visual"'));
+  assert.ok(!section.includes('Principal Investigator:'));
+  assert.ok(!section.includes('Yusha Katie Liu'));
+  assert.equal((section.match(/Sponsor:<\/span>/g) || []).length, 3);
+  assert.ok(section.indexOf(titles[0]) < section.indexOf(titles[1]));
+  assert.ok(section.indexOf(titles[1]) < section.indexOf(titles[2]));
+  for (let i = 0; i < urls.length; i++) {
+    const study = clinical.activeTrials[i];
+    assert.ok(study.trialUrl.includes(urls[i]));
+    assert.equal((section.match(new RegExp(urls[i], 'g')) || []).length, 2);
+    assert.ok(section.includes(study.title));
+    assert.ok(section.includes(study.sponsor));
   }
-  assert.equal((page.match(/View trial details on ClinicalTrials.gov/g) || []).length, 3);
+  assert.equal((section.match(/View trial details on ClinicalTrials.gov/g) || []).length, 3);
+  assert.ok(clinical.activeTrials[0].description.includes('within 48 hours of injury'));
+  assert.ok(clinical.activeTrials[1].description.includes('within 1 month of nerve injury'));
+  assert.ok(clinical.activeTrials[2].description.includes('expanded access program'));
+  const typeStyles = readFileSync(new URL('../src/styles/photo-sizing.css', import.meta.url), 'utf8');
+  assert.ok(typeStyles.includes('#page-research-clinical .active-trials-heading'));
+  assert.ok(typeStyles.includes('font-size: 40px'));
+  assert.ok(typeStyles.includes('font-size: 36px'));
 });
 
 test('Research dropdown prioritizes Clinical Studies while overview order stays unchanged', async () => {
@@ -192,16 +214,18 @@ test('Research dropdown prioritizes Clinical Studies while overview order stays 
   assert.ok(!main.includes("'research-translational':"));
 });
 
-test('Neuraptive trials are text-only with unchanged study details and external links', () => {
-  const neuraptive = clinical.activeTrials.filter(s => s.title.startsWith('Neuraptive'));
-  assert.equal(neuraptive.length, 2);
-  for (const trial of neuraptive) {
+test('All three industry-funded clinical trials use text-only sponsor cards', () => {
+  const trials = clinical.activeTrials;
+  assert.equal(trials.length, 3);
+  for (const trial of trials) {
     assert.equal(trial.hideVisual, true);
     assert.ok(!trial.image);
+    assert.ok(!trial.principalInvestigator);
+    assert.ok(trial.sponsor);
     assert.ok(trial.trialUrl.startsWith('https://clinicaltrials.gov/study/'));
   }
   const page = render(clinical);
-  assert.equal((page.match(/class="project project--text-only"/g) ?? []).length, 7);
+  assert.equal((page.match(/class="project project--text-only"/g) ?? []).length, 8);
   assert.ok(!page.includes('images/research/clinical-neuraptive.png'));
   assert.ok(page.includes('NTX-001'));
   assert.ok(page.includes('View trial details on ClinicalTrials.gov'));

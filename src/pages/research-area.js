@@ -25,7 +25,7 @@ export function ResearchAreaPage({ banner, studies, activeTrials = [], showStudy
       <section class="active-trials-section" aria-labelledby="active-trials-heading">
         <div class="shell">
           <div class="active-trials-divider" aria-hidden="true"></div>
-          <h2 id="active-trials-heading" class="active-trials-heading">Active Clinical Trials</h2>
+          <h2 id="active-trials-heading" class="active-trials-heading">Industry Funded Clinical Trials</h2>
           <div class="active-trials-list">
             ${activeTrials.map((study, index) => StudyCard(study, index, { showNumber: showStudyNumbers }))}
           </div>

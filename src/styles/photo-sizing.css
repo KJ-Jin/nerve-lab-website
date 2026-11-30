@@ -494,3 +494,15 @@ body {
 #page-research-clinical .study-list img[src$="clinical-planet.webp"] {
   max-width: min(100%, 330px);
 }
+
+/* Industry-funded clinical trials: strong hierarchy below the eight research studies.
+ * Breakpoint-specific title scale is kept bigger than each study title (32px). */
+#page-research-clinical .active-trials-heading {
+  font-size: 40px;
+  line-height: 1.18;
+}
+@media (max-width: 640px) {
+  #page-research-clinical .active-trials-heading {
+    font-size: 36px;
+  }
+}

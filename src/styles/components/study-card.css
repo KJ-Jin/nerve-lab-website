@@ -202,3 +202,11 @@
 .study-pi + .study-pi--uw-lead {
   margin-top: -12px;
 }
+
+/* In industry-funded trials, sponsor text is upright rather than an italic PI name. */
+#page-research-clinical .active-trials-list .study-sponsor {
+  font-style: normal;
+}
+#page-research-clinical .active-trials-list .study-sponsor .study-pi-name {
+  font-style: normal;
+}

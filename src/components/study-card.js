@@ -27,6 +27,7 @@ export function StudyCard(study, index, { showNumber = true } = {}) {
     subtitle,
     principalInvestigator,
     uwLeadInvestigator,
+    sponsor,
     status,
     description,
     descriptionLinks = {},
@@ -62,6 +63,9 @@ export function StudyCard(study, index, { showNumber = true } = {}) {
         `}
         ${uwLeadInvestigator && html`
           <p class="study-pi study-pi--uw-lead"><span class="study-pi-label">UW Lead Investigator:</span> <span class="study-pi-name">${uwLeadInvestigator}</span></p>
+        `}
+        ${sponsor && html`
+          <p class="study-pi study-sponsor"><span class="study-pi-label">Sponsor:</span> <span class="study-pi-name">${sponsor}</span></p>
         `}
         ${status && html`<p class="study-status">${status}</p>`}
         <p class="copy multiline">${linkedDescription(description, descriptionLinks)}</p>
