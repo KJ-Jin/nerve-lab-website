@@ -55,7 +55,7 @@ test('Member cards appear on Basic Science and only PI cards appear on Clinical 
   assert.ok(!clinic.includes('images/team/joyce-liu.png'));
   assert.ok(!clinic.includes('Joyce Liu'));
   assert.ok(!clinic.includes('Haneul Ryou'));
-  assert.ok(clinic.includes('Clinical Studies Collaborators'));
+  assert.ok(clinic.includes('Clinical Research Collaborators'));
   for (const page of [basics, clinic]) {
     assert.ok(page.includes('href="#people"'));
     assert.ok(!page.includes('New member'));
@@ -93,9 +93,12 @@ test('Clinical PIs keep their portraits in the requested W layout order', () => 
     'Sarah M. Smith, MD',
     'Christopher S. Crowe, MD',
     'Whitney M. Morean, PhD',
-  ];  for (let i=0; i<names.length; i++) {
+  ];
+  const departments = ['Surgery', 'Rehabilitation Medicine', 'Neurosurgery', 'Surgery', 'Rehabilitation Medicine', 'Surgery', 'Rehabilitation Psychology'];
+  for (let i=0; i<names.length; i++) {
     assert.equal(clinical.principalInvestigators[i].name, names[i]);
-    assert.equal(clinical.principalInvestigators[i].role, 'Principal Investigator');
+    assert.equal(clinical.principalInvestigators[i].role, departments[i]);
+    assert.ok(page.includes(`<div class="member-role">${departments[i]}</div>`));
     assert.equal(clinical.principalInvestigators[i].photo, 'images/team/clinical-pis-sprite.webp');
     assert.equal(clinical.principalInvestigators[i].photoPosition, ['66.666667%', '16.666667%', '33.333333%', '0%', '83.333333%', '50%', '100%'][i]);
     assert.ok(page.includes(names[i]));
@@ -104,8 +107,8 @@ test('Clinical PIs keep their portraits in the requested W layout order', () => 
   assert.ok(page.includes('Principal Investigators'));
   assert.ok(!page.includes('class="team-members-section"'));
   assert.equal((page.match(/class="member-card"/g) || []).length, 7);
-  assert.equal(clinical.collaborators.items.length, 2);
-  assert.deepEqual(clinical.collaborators.items.map(c=>c.name), ['Chris Dy','David Brogan']);
+  assert.equal(clinical.collaborators.items.length, 3);
+  assert.deepEqual(clinical.collaborators.items.map(c=>c.name), ['Christopher Dy, MD, MPH', 'David Brogan, MD', 'Wesley Thayer, MD, PhD']);
 });
 
 

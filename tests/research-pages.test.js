@@ -16,16 +16,19 @@ test('Clinical Studies collaborators appear after clinical team members, not on 
   const group = team.groups.find(group => group.id === 'clinical');
   const page = String(TeamGroupPage(group));
   const research = render(clinical);
-  const collaborators = ['Chris Dy', 'David Brogan'];
+  const collaborators = ['Christopher Dy, MD, MPH', 'David Brogan, MD', 'Wesley Thayer, MD, PhD'];
   const urls = [
     'https://www.uwmedicine.org/bios/christopher-crowe',
     'https://www.uwmedicine.org/bios/jeffrey-friedrich',
     'https://www.uwmedicine.org/bios/benjamin-grannan',
     'https://nerveresearch.wustl.edu/',
+    'https://surgery.vcu.edu/divisions/plastic-and-reconstructive/',
   ];
-  assert.ok(page.includes('Clinical Studies Collaborators'));
-  assert.equal((page.match(/class="collaborator-card"/g) ?? []).length, 2);
+  assert.ok(page.includes('Clinical Research Collaborators'));
+  assert.ok(page.includes('Clinician scientists partnering with us on collaborative multi-institutional studies'));
+  assert.equal((page.match(/class="collaborator-card"/g) ?? []).length, 3);
   assert.equal((page.match(/Washington University in St. Louis/g) ?? []).length, 2);
+  assert.ok(page.includes('Virginia Commonwealth University'));
   for (const name of collaborators) assert.ok(page.includes(name), `Missing ${name}`);
   for (const url of urls) assert.ok(page.includes(url), `Missing ${url}`);
   assert.ok(page.indexOf('class="shell collaborator-section"') > page.lastIndexOf('class="member-card"'));
