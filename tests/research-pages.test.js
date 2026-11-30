@@ -95,13 +95,13 @@ test('Each active trial links its title and description to the supplied Clinical
   assert.equal((page.match(/View trial details on ClinicalTrials.gov/g) || []).length, 3);
 });
 
-test('Research overview and navigation show Basic Science first, Clinical Studies second, no Translational', async () => {
+test('Research dropdown prioritizes Clinical Studies while overview order stays unchanged', async () => {
   const { ResearchPage } = await import('../src/pages/research.js');
   const { readFileSync } = await import('node:fs');
   const overview = String(ResearchPage());
   const nav = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const main = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
-  assert.ok(nav.indexOf('>Basic Science</a>') < nav.indexOf('>Clinical Studies</a>'));
+  assert.ok(nav.indexOf('>Clinical Studies</a>') < nav.indexOf('>Basic Science</a>'));
   assert.ok(!nav.includes('data-page="research-translational"'));
   assert.ok(overview.indexOf('Basic Science') < overview.indexOf('Clinical Studies'));
   assert.ok(!overview.includes('Translational'));
