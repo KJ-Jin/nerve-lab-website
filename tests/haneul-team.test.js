@@ -99,8 +99,8 @@ test('Clinical PIs keep their portraits in the requested W layout order', () => 
     assert.equal(clinical.principalInvestigators[i].name, names[i]);
     assert.equal(clinical.principalInvestigators[i].role, departments[i]);
     assert.ok(page.includes(`<div class="member-role">${departments[i]}</div>`));
-    assert.equal(clinical.principalInvestigators[i].photo, 'images/team/clinical-pis-sprite.webp');
-    assert.equal(clinical.principalInvestigators[i].photoPosition, ['66.666667%', '16.666667%', '33.333333%', '0%', '83.333333%', '50%', '100%'][i]);
+    assert.equal(clinical.principalInvestigators[i].photo, i === 3 ? 'images/team/clinical-pis/katie-liu.webp' : 'images/team/clinical-pis-sprite.webp');
+    assert.equal(clinical.principalInvestigators[i].photoPosition, ['66.666667%', '16.666667%', '33.333333%', undefined, '83.333333%', '50%', '100%'][i]);
     assert.ok(page.includes(names[i]));
   }
   assert.deepEqual(clinical.members, []);
@@ -184,13 +184,16 @@ test('Clinical PI portraits use the original screenshot framing and undistorted 
   const sprite = 'images/team/clinical-pis-sprite.webp';
   assert.ok(statSync(new URL('../'+sprite, import.meta.url)).size > 20000);
   const page = String(TeamGroupPage(clinical));
-  const positions = ['66.666667%', '16.666667%', '33.333333%', '0%', '83.333333%', '50%', '100%'];
+  const positions = ['66.666667%', '16.666667%', '33.333333%', undefined, '83.333333%', '50%', '100%'];
   assert.equal(clinical.principalInvestigators.length, positions.length);
-  assert.equal((page.match(/src="images\/team\/clinical-pis-sprite.webp"/g) || []).length, 7);
+  assert.equal((page.match(/src="images\/team\/clinical-pis-sprite.webp"/g) || []).length, 6);
+  const katie = 'images/team/clinical-pis/katie-liu.webp';
+  assert.ok(statSync(new URL('../'+katie, import.meta.url)).size > 0);
+  assert.equal((page.match(/src="images\/team\/clinical-pis\/katie-liu.webp"/g) || []).length, 1);
   for (const [i, pi] of clinical.principalInvestigators.entries()) {
-    assert.equal(pi.photo, sprite);
+    assert.equal(pi.photo, i === 3 ? katie : sprite);
     assert.equal(pi.photoPosition, positions[i]);
-    assert.ok(page.includes(`object-position: ${positions[i]} center`));
+    if (positions[i]) assert.ok(page.includes(`object-position: ${positions[i]} center`));
   }
   const css = readFileSync(new URL('../src/styles/components/member-card.css', import.meta.url), 'utf8');
   assert.match(css, /\.member-card \.portrait\s*\{\s*aspect-ratio:\s*1;/);
