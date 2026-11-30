@@ -25,6 +25,7 @@ test('Clinical Studies collaborators appear after clinical team members, not on 
     'https://surgery.vcu.edu/divisions/plastic-and-reconstructive/',
   ];
   assert.ok(page.includes('Clinical Research Collaborators'));
+  assert.ok(!page.includes('WORKING TOGETHER'));
   assert.ok(page.includes('Clinician scientists partnering with us on collaborative multi-institutional studies'));
   assert.equal((page.match(/class="collaborator-card"/g) ?? []).length, 3);
   assert.equal((page.match(/Washington University in St. Louis/g) ?? []).length, 2);
@@ -43,6 +44,7 @@ test('Basic Sciences collaborators appear below basic sciences team members, not
     assert.ok(page.includes(name), `Missing ${name}`);
   }
   assert.ok(page.includes('Basic Science Collaborators'));
+  assert.ok(!page.includes('WORKING TOGETHER'));
   assert.ok(page.includes('Scientists partnering with us on fundamental questions of nerve and muscle biology and regeneration'));
   assert.equal((page.match(/class="collaborator-card"/g) ?? []).length, 7);
   const collaboratorsSection = page.slice(page.indexOf('class="shell collaborator-section"'));

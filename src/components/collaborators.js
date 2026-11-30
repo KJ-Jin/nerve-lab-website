@@ -19,7 +19,6 @@ export function Collaborators({ title = "Collaborators", intro, items }) {
     <section class="shell collaborator-section" aria-label="${title}">
       <div class="collaborator-top">
         <div>
-          <div class="eyebrow">WORKING TOGETHER</div>
           <h2 class="section-title">${title}</h2>
         </div>
         <p class="copy">${intro}</p>
