@@ -51,6 +51,9 @@ test('Research and Team detail pages use a bold purple breadcrumb as the only vi
   assert.ok(!detailPages[1][2].includes('Learn about our team’s current research studies'));
   const style = readFileSync(new URL('../src/styles/components/page-banner.css', import.meta.url), 'utf8');
   assert.ok(style.includes('font: 800 clamp(18px, 1.65vw, 22px)/1.45 var(--sans)'));
+  assert.ok(style.includes('color: #eddefc;'));
+  assert.ok(style.includes('color: var(--uw-lavender);'));
+  assert.ok(style.includes('color: #937ca9;'));
 });
 
 test('Translational Research page shows its title without draft projects or empty placeholders', () => {

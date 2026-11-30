@@ -5,6 +5,21 @@ import { Collaborators } from '../components/collaborators.js';
 import { ArrowIcon } from '../components/arrow-icon.js';
 import team from '../content/team.js';
 
+/** Render approved inline biography links while escaping all ordinary text. */
+function PiBiography(pi) {
+  let parts = [paragraphs(pi.bio)];
+  for (const [label, href] of Object.entries(pi.bioLinks || {})) {
+    parts = parts.flatMap(part => {
+      if (typeof part !== 'string') return [part];
+      const segments = part.split(label);
+      return segments.flatMap((segment, i) =>
+        i === 0 ? [segment] : [html`<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`, segment]
+      );
+    });
+  }
+  return html`${parts}`;
+}
+
 function BasicSciencePI(pi) {
   return html`
     <section class="team-basic-principal" aria-label="Principal Investigator">
@@ -15,7 +30,7 @@ function BasicSciencePI(pi) {
           <div class="eyebrow">${pi.role}</div>
           <h3>${pi.name}</h3>
           <div class="pi-title">${pi.title}</div>
-          <p class="copy multiline">${paragraphs(pi.bio)}</p>
+          <p class="copy multiline">${PiBiography(pi)}</p>
           <a class="text-link" href="${pi.profileUrl}" target="_blank" rel="noopener noreferrer">Faculty profile ${ArrowIcon('up-right')}</a>
         </div>
       </div>

@@ -36,13 +36,15 @@ test('Clinical Studies collaborators appear after clinical team members, not on 
 test('Basic Sciences collaborators appear below basic sciences team members, not on Research', () => {
   const group = team.groups.find(group => group.id === 'basic');
   const page = String(TeamGroupPage(group));
-  for (const name of ['Mark Bothwell', 'David Mack', 'Alec Smith', 'Shao-En Ong', 'Samuel Rayner', 'David Brogan']) {
+  for (const name of ['Mark Bothwell, PhD', 'David Mack, PhD', 'Alec Smith, PhD', 'Shao-En Ong, PhD', 'Samuel Rayner, MD', 'David Brogan, MD', 'Aakanksha Jain, PhD']) {
     assert.ok(page.includes(name), `Missing ${name}`);
   }
-  assert.ok(page.includes('Basic Sciences Collaborators'));
-  assert.equal((page.match(/class="collaborator-card"/g) ?? []).length, 6);
+  assert.ok(page.includes('Basic Science Collaborators'));
+  assert.ok(page.includes('Scientists partnering with us on fundamental questions of nerve and muscle biology and regeneration'));
+  assert.equal((page.match(/class="collaborator-card"/g) ?? []).length, 7);
   const collaboratorsSection = page.slice(page.indexOf('class="shell collaborator-section"'));
-  assert.equal((collaboratorsSection.match(/University of Washington/g) || []).length, 5);
+  assert.equal((collaboratorsSection.match(/University of Washington/g) || []).length, 6);
+  assert.ok(page.includes('https://www.jainlab-uw.com/'));
   assert.ok(page.includes('Washington University in St. Louis'));
   assert.ok(page.includes('https://nerveresearch.wustl.edu/'));
   assert.ok(page.includes('https://ndrg.uw.edu/'));

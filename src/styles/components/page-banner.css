@@ -46,11 +46,14 @@
   word-break: normal;
 }
 .page-banner--breadcrumb-only .eyebrow-title .research-breadcrumb {
-  color: inherit;
+  color: #eddefc; /* Brighter section label: RESEARCH / TEAM */
+}
+.page-banner--breadcrumb-only .eyebrow-title > span[aria-hidden] {
+  color: #937ca9; /* Muted divider, subordinate to section label */
 }
 .page-banner--breadcrumb-only .eyebrow-title .research-breadcrumb:hover,
 .page-banner--breadcrumb-only .eyebrow-title .research-breadcrumb:focus-visible {
-  color: #d6c8e1;
+  color: #fff;
 }
 @media (max-width: 640px) {
   .page-banner--breadcrumb-only {

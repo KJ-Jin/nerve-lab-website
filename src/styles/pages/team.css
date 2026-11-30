@@ -91,6 +91,16 @@
   margin: 25px 0;
   font-size: 15px;
 }
+.pi-text .copy a {
+  color: #dfcafa;
+  text-decoration: underline;
+  text-decoration-color: var(--uw-gold-muted);
+  text-underline-offset: 3px;
+}
+.pi-text .copy a:hover,
+.pi-text .copy a:focus-visible {
+  color: #fff;
+}
 
 /* Member groups (Lab Members, Clinical Team, …) */
 

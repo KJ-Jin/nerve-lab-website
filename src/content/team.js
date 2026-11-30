@@ -13,7 +13,12 @@ export default {
     role: 'Principal Investigator',
     name: 'Yusha “Katie” Liu, MD, PhD',
     title: 'Assistant Professor · Division of Plastic Surgery, Department of Surgery',
-    bio: 'Dr. Yusha “Katie” Liu is a board-certified hand and peripheral nerve surgeon and an Assistant Professor in the University of Washington Division of Plastic Surgery. She leads basic science research on nerve and muscle regeneration within the Institute for Stem Cell & Regenerative Medicine and conducts clinical and translational peripheral nerve injury research through the UW Department of Surgery.',
+    bio: 'Dr. Yusha “Katie” Liu is a surgeon scientist whose clinical practice and research efforts focus specifically on peripheral nerve injury. She leads the basic science laboratory team on projects examining axonal injury, muscle denervation and reinnervation, and regeneration, utilizing a range of molecular and cell culture-based methods to animal models of peripheral nerve injury. Dr. Liu is a PI within the highly collaborative UW Neuromuscular Disease Research Group and core faculty in the UW Institute for Stem Cell and Regenerative Medicine. She also conducts clinical research and leads several multi-institutional clinical trials.',
+    bioLinks: {
+      'UW Neuromuscular Disease Research Group': 'https://ndrg.uw.edu/',
+      'UW Institute for Stem Cell and Regenerative Medicine': 'https://iscrm.uw.edu/',
+      'clinical research': 'https://depts.washington.edu/uwnerve/#research-clinical',
+    },
     // A full biography was found in the old editor data but is not shown on the current site:
     // 'Dr. Katie Liu is a hand and peripheral nerve surgeon scientist in the Division of Plastic Surgery who cares deeply about helping people regain function after life-changing nerve injuries. She spearheaded the creation of the Northwest Institute for Nerve Injury at Harborview Medical Center, a multidisciplinary clinic providing comprehensive care for patients from diagnosis to surgery to rehabilitation. Her research program includes her basic science laboratory within the UW Institute for Stem Cell & Regenerative Medicine, focusing on molecular and cellular mechanisms of nerve and muscle degradation and regeneration, as well as translational studies and multi-institutional clinical trials exploring new ways to improve recovery after peripheral nerve injury. Dr. Liu enjoys spending quality time with her husband and two sons when she’s not in surgery or in the laboratory.'
     photo: 'images/team/yusha-katie-liu.jpg',
@@ -61,16 +66,17 @@ export default {
         },
       ],
       collaborators: {
-        title: 'Basic Sciences Collaborators',
-        intro: 'Scientific partners working with us on fundamental questions of nerve and muscle regeneration.',
+        title: 'Basic Science Collaborators',
+        intro: 'Scientists partnering with us on fundamental questions of nerve and muscle biology and regeneration',
         // Each collaborator: { name, affiliation, role, link, image }
         items: [
-          { name: "Mark Bothwell", affiliation: "University of Washington", role: "Neuromuscular Disease Research Group", link: "https://ndrg.uw.edu/" },
-          { name: "David Mack", affiliation: "University of Washington", role: "Neuromuscular Disease Research Group", link: "https://ndrg.uw.edu/" },
-          { name: "Alec Smith", affiliation: "University of Washington", role: "Neuromuscular Disease Research Group", link: "https://ndrg.uw.edu/" },
-          { name: "Shao-En Ong", affiliation: "University of Washington", link: "https://www.quantbiology.org/" },
-          { name: "Samuel Rayner", affiliation: "University of Washington", link: "https://sites.uw.edu/raynerlab/" },
-          { name: "David Brogan", affiliation: "Washington University in St. Louis", link: "https://nerveresearch.wustl.edu/" },
+          { name: "Mark Bothwell, PhD", affiliation: "University of Washington", role: "Neuromuscular Disease Research Group", link: "https://ndrg.uw.edu/" },
+          { name: "David Mack, PhD", affiliation: "University of Washington", role: "Neuromuscular Disease Research Group", link: "https://ndrg.uw.edu/" },
+          { name: "Alec Smith, PhD", affiliation: "University of Washington", role: "Neuromuscular Disease Research Group", link: "https://ndrg.uw.edu/" },
+          { name: "Shao-En Ong, PhD", affiliation: "University of Washington", link: "https://www.quantbiology.org/" },
+          { name: "Samuel Rayner, MD", affiliation: "University of Washington", link: "https://sites.uw.edu/raynerlab/" },
+          { name: "David Brogan, MD", affiliation: "Washington University in St. Louis", link: "https://nerveresearch.wustl.edu/" },
+          { name: "Aakanksha Jain, PhD", affiliation: "University of Washington", link: "https://www.jainlab-uw.com/" },
         ],
       },
     },

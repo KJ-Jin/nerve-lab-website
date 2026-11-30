@@ -71,6 +71,15 @@ test('Basic Sciences details begin with Katie as PI followed by five members', (
   assert.equal(team.pi.photo, 'images/team/yusha-katie-liu.jpg');
   assert.ok(page.includes('images/team/yusha-katie-liu.jpg'));
   assert.ok(!page.includes('images/team/clinical-pis-sprite.webp'));
+  assert.ok(page.includes('Dr. Yusha “Katie” Liu is a surgeon scientist'));
+  assert.ok(page.includes('projects examining axonal injury, muscle denervation and reinnervation, and regeneration'));
+  assert.ok(page.includes('molecular and cell culture-based methods to animal models of peripheral nerve injury'));
+  for (const [label, href] of Object.entries(team.pi.bioLinks)) {
+    assert.ok(page.includes(`href="${href}"`), `Missing biography link for ${label}`);
+    assert.ok(page.includes(`>${label}</a>`), `Link label missing: ${label}`);
+  }
+  assert.equal((page.match(/href="https:\/\/ndrg\.uw\.edu\/"/g) || []).length >= 1, true);
+  assert.ok(!page.includes('([https://'));
 });
 
 test('Clinical PIs keep their portraits in the requested W layout order', () => {
