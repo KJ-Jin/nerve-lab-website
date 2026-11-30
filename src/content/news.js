@@ -54,12 +54,6 @@ export default {
       url: 'https://www.assh.org/annualmeeting/general-information/awards',
     },
     {
-      date: 'OCTOBER 2026',
-      title: 'Tietze Research Award recognizes Dr. Liu’s research',
-      description: 'ISCRM announced that Yusha (Katie) Liu and Mark Bothwell received awards from the John H. Tietze Foundation Trust to support their research.',
-      url: 'https://iscrm.uw.edu/mark-bothwell-and-yusha-katie-liu-receive-tietze-research-awards/',
-    },
-    {
       date: 'JUNE 2026',
       title: 'Dr. Crowe honored with Educator of the Year award',
       description: 'Dr. Christopher Crowe was named the inaugural Educator of the Year by the University of Washington Hand and Microvascular Surgery Fellowship. Chosen by the hand and microvascular surgery fellows, the new award honors the hand faculty member who has made the greatest impact on trainee education.',
@@ -70,15 +64,21 @@ export default {
       description: 'Dr. Aakanksha Jain received an NIH R03 grant through the HEAL Initiative. This funding supports a collaboration with Dr. Katie Liu examining the role of T cells in painful human neuromas.',
     },
     {
+      date: 'MAY 2026',
+      title: 'Award from the John H. Tietze Foundation Trust recognizes Dr. Liu’s research',
+      description: 'UW ISCRM announced that Dr. Yusha Katie Liu is the 2026 recipient of the prestigious Jaconette L. Tietze Young Scientist Award for her work on adipose-derived stem cells to promote recovery after nerve injury. Dr. Mark Bothwell, a close collaborator, was also recognized with the 2026 John H. Tietze Stem Cell Scientist Award for research on the neuromuscular junction.',
+      url: 'https://iscrm.uw.edu/mark-bothwell-and-yusha-katie-liu-receive-tietze-research-awards/',
+    },
+    {
       date: 'FEBRUARY 2026',
       title: 'Harborview Medical Center joins FASTR-TEN study and enrolls first patient',
-      description: 'Checkpoint Surgical announced that UW Medicine’s Harborview Medical Center enrolled its first patient in FASTR-TEN, a multicenter trial studying brief electrical stimulation during peripheral nerve repair. Dr. Katie Liu is a participating investigator at Harborview.',
+      description: 'Checkpoint Surgical announced that UW Medicine’s Harborview Medical Center enrolled its first patient in FASTR-TEN, a multicenter randomized clinical trial studying brief electrical stimulation during peripheral nerve repair. Dr. Yusha Katie Liu is the lead investigator of this clinical study at the University of Washington.',
       url: 'https://checkpointsurgical.com/news/harborview-medical-center-fastr-ten-study-site',
     },
     {
       date: 'OCTOBER 2025',
       title: 'Neuraptive Therapeutics begins Phase 3 NTX-001 clinical trial',
-      description: 'Neuraptive Therapeutics announced the first patient enrollment in its Phase 3 clinical trial evaluating NTX-001 for traumatic upper-extremity nerve injuries. Dr. Katie Liu serves as a principal investigator at the University of Washington study site.',
+      description: 'Neuraptive Therapeutics announced the first patient enrollment in its Phase 3 multicenter randomized clinical trial evaluating NTX-001 in the surgical treatment of traumatic upper extremity peripheral nerve injuries. Dr. Yusha Katie Liu is the lead investigator of this clinical study at the University of Washington.',
       url: 'https://www.businesswire.com/news/home/20251002748937/en/Neuraptive-Therapeutics-Inc.-Announces-First-Patient-Enrolled-in-Phase-3-Clinical-Trial-Evaluating-the-Safety-and-Efficacy-of-NTX-001-Compared-to-Standard-of-Care-in-the-Treatment-of-Upper-Extremity-Transected-Nerves-Requiring-Surgical-Repair',
     },
     {
@@ -90,8 +90,8 @@ export default {
     },
     {
       date: 'OCTOBER 2024',
-      title: '2024 AFSH Basic Science Grant supports microvascular patch research',
-      description: 'The project “Patterned Microvascular Patches to Promote Angiogenesis in Nerve Surgery,” in collaboration with Dr. Samuel Rayner, received a 2024 American Foundation for Surgery of the Hand (AFSH) Basic Science Grant.',
+      title: 'Dr. Liu receives ASSH basic science grant funding',
+      description: 'Dr. Yusha Katie Liu, in collaboration with Dr. Sam Rayner, received a 2024 American Society for Surgery of the Hand basic science grant for their project, “Patterned Microvascular Patches to Promote Angiogenesis in Nerve Surgery.”',
       url: 'https://afsh.assh.org/s/basic-science-grants',
     },
     {

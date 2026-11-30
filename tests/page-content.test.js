@@ -78,7 +78,7 @@ test('Lab News includes external trial announcements and the locally hosted Vita
   assert.ok(!news.includes('Access may require a UW Medicine login'));
 });
 
-test('Lab News lists the two Goldner awards and the 2024 AFSH Basic Science Grant', () => {
+test('Lab News lists both Goldner awards and the 2024 ASSH basic science grant', () => {
   const news = String(NewsPage());
   const goldnerUrl = 'https://www.assh.org/annualmeeting/general-information/awards';
   const afshUrl = 'https://afsh.assh.org/s/basic-science-grants';
@@ -95,8 +95,10 @@ test('Lab News lists the two Goldner awards and the 2024 AFSH Basic Science Gran
   assert.equal(newsContent.news[1].url, goldnerUrl, 'Crowe Read More remains unchanged');
   assert.ok(news.includes('Patterned Microvascular Patches to Promote Angiogenesis in Nerve Surgery'));
   assert.equal(newsContent.news.filter(item => item.title.includes('Goldner Award') && item.date === 'OCTOBER 2026').length, 2);
-  assert.ok(news.includes('Samuel Rayner'));
-  assert.ok(news.indexOf('OCTOBER 2024') < news.indexOf('2024 AFSH Basic Science Grant'));
+  assert.ok(news.includes('Dr. Liu receives ASSH basic science grant funding'));
+  assert.ok(news.includes('Dr. Sam Rayner'));
+  assert.ok(news.includes('2024 American Society for Surgery of the Hand basic science grant'));
+  assert.equal(newsContent.news.find(item => item.title === 'Dr. Liu receives ASSH basic science grant funding')?.url, afshUrl);
 });
 
 test('June 2026 Crowe teaching award and Jain neuroma grant appear in chronological order', () => {
@@ -109,12 +111,13 @@ test('June 2026 Crowe teaching award and Jain neuroma grant appear in chronologi
   const titles = newsContent.news.map(item => item.title);
   const i1 = titles.indexOf('Dr. Crowe honored with Educator of the Year award');
   const i2 = titles.indexOf('NIH funding supports collaborative neuroma research');
-  assert.equal(i1, 3);
-  assert.equal(i2, 4);
+  assert.equal(i1, 2);
+  assert.equal(i2, 3);
   assert.equal(newsContent.news[i1].date, 'JUNE 2026');
   assert.equal(newsContent.news[i2].date, 'JUNE 2026');
   assert.ok(!('url' in newsContent.news[i1]), 'Do not invent an external Read More link');
   assert.ok(!('url' in newsContent.news[i2]), 'Do not invent an external Read More link');
+  assert.equal(newsContent.news[4].date, 'MAY 2026');
   assert.equal(newsContent.news[5].date, 'FEBRUARY 2026');
 });
 
@@ -249,13 +252,33 @@ test('News arrows use original colors, while photo dots and link underlines stay
   assert.match(publicationsCSS, /\.pub-pubmed \.site-arrow\s*\{[^}]*color:\s*var\(--uw-gold-muted\)/);
 });
 
-test('AFSH 2024 and Tietze 2026 News entries display their October dates', async () => {
-  const { default: newsContent } = await import('../src/content/news.js');
-  const afsh = newsContent.news.find(item => item.title.includes('2024 AFSH Basic Science Grant'));
-  const tietze = newsContent.news.find(item => item.title.includes('Tietze Research Award'));
-  assert.equal(afsh?.date, 'OCTOBER 2024');
-  assert.equal(tietze?.date, 'OCTOBER 2026');
+test('Updated News entries retain their dates, Read More URLs, and chronological order', () => {
+  const entries = newsContent.news;
+  const byTitle = title => entries.find(item => item.title === title);
+  const tietze = byTitle('Award from the John H. Tietze Foundation Trust recognizes Dr. Liu’s research');
+  const fast = byTitle('Harborview Medical Center joins FASTR-TEN study and enrolls first patient');
+  const neuraptive = byTitle('Neuraptive Therapeutics begins Phase 3 NTX-001 clinical trial');
+  const grant = byTitle('Dr. Liu receives ASSH basic science grant funding');
+  assert.equal(tietze?.date, 'MAY 2026');
+  assert.equal(grant?.date, 'OCTOBER 2024');
+  assert.equal(tietze?.url, 'https://iscrm.uw.edu/mark-bothwell-and-yusha-katie-liu-receive-tietze-research-awards/');
+  assert.equal(fast?.url, 'https://checkpointsurgical.com/news/harborview-medical-center-fastr-ten-study-site');
+  assert.ok(neuraptive?.url.includes('businesswire.com/news/home/20251002748937'));
+  assert.equal(grant?.url, 'https://afsh.assh.org/s/basic-science-grants');
+  assert.ok(tietze.description.includes('Jaconette L. Tietze Young Scientist Award'));
+  assert.ok(tietze.description.includes('Dr. Mark Bothwell, a close collaborator'));
+  assert.ok(fast.description.includes('multicenter randomized clinical trial'));
+  assert.ok(fast.description.includes('lead investigator of this clinical study at the University of Washington'));
+  assert.ok(neuraptive.description.includes('Phase 3 multicenter randomized clinical trial'));
+  assert.ok(neuraptive.description.includes('surgical treatment of traumatic upper extremity peripheral nerve injuries'));
+  assert.ok(grant.description.includes('Dr. Sam Rayner'));
+  const ordered = entries.map(item => item.date);
+  const dateValue = value => {
+    const [month, year] = value.split(' ');
+    return Number(year) * 12 + ['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'].indexOf(month);
+  };
+  assert.ok(ordered.every((value, i) => i === 0 || dateValue(ordered[i - 1]) >= dateValue(value)), 'News must remain reverse chronological');
   const markup = String(NewsPage());
+  assert.ok(markup.includes('MAY 2026'));
   assert.ok(markup.includes('OCTOBER 2024'));
-  assert.ok(markup.includes('OCTOBER 2026'));
 });
