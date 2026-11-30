@@ -61,7 +61,7 @@ test('Page text aligns to the optical left edge of the white nerve logo', () => 
 
 test('Donation heading is slightly smaller and the patient link remains clickable', () => {
   const css = textFile('src/styles/components/footer.css');
-  assert.ok(css.includes('clamp(25.5px, 2.5vw, 34px)'));
+  assert.ok(css.includes('clamp(24px, 2.1vw, 29px)'));
   const markup = String(HomePage());
   assert.match(markup, /<a href="#research-clinical"[^>]*>here<\/a>\./);
 });
