@@ -252,6 +252,14 @@ test('News arrows use original colors, while photo dots and link underlines stay
   assert.match(publicationsCSS, /\.pub-pubmed \.site-arrow\s*\{[^}]*color:\s*var\(--uw-gold-muted\)/);
 });
 
+test('January 2024 ISCRM introduction uses the updated title and blurb without changing its Read More link', () => {
+  const item = newsContent.news.find(entry => entry.date === 'JANUARY 2024');
+  assert.equal(item?.title, 'UW ISCRM introduces Dr. Yusha Katie Liu');
+  assert.equal(item?.description, 'A profile feature through the UW Institute for Stem Cell and Regenerative Medicine highlights Dr. Liu’s surgeon-scientist career and the research directions of her new laboratory.');
+  assert.equal(item?.url, 'https://iscrm.uw.edu/welcome-yusha-katie-liu/');
+  assert.ok(String(NewsPage()).includes('UW ISCRM introduces Dr. Yusha Katie Liu'));
+});
+
 test('Updated News entries retain their dates, Read More URLs, and chronological order', () => {
   const entries = newsContent.news;
   const byTitle = title => entries.find(item => item.title === title);
