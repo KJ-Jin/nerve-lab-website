@@ -3,14 +3,16 @@ import { PageBanner } from '../components/page-banner.js';
 import content from '../content/publications.js';
 import { ArrowIcon } from '../components/arrow-icon.js';
 
-// Underline lab PI author citations while keeping all author text HTML-escaped.
+// Underline lab PI and PLANeT Study Group author citations while keeping all author text HTML-escaped.
 export function FormatAuthors(authors) {
-  return authors.split(/\b(Liu YK|Liu Y|Crowe CS)\b/g).map((part) =>
+  return authors.split(/\b(Liu YK|Liu Y|Crowe CS|PLANeT Study Group)\b/g).map((part) =>
     part === 'Liu YK' || part === 'Liu Y'
       ? html`<u class="pub-katie">${part}</u>`
       : part === 'Crowe CS'
         ? html`<u class="pub-crowe">${part}</u>`
-        : part
+        : part === 'PLANeT Study Group'
+          ? html`<u class="pub-crowe">${part}</u>`
+          : part
   );
 }
 
