@@ -25,6 +25,9 @@
   /* Match page titles/content to the header logo's left edge. */
   --content-width: 1148px; /* 1260px header minus 56px on either side */
   --gutter: 56px;
+  /* The logo JPEG has a small black inset before its first visible white pixels.
+   * Match page text to that visible edge, not the JPEG's outer box. */
+  --logo-visible-inset: 16px;
 
   /* Header logo width */
   --logo-width: 295px;
@@ -39,11 +42,13 @@
 @media (max-width: 900px) {
   :root {
     --gutter: 30px;
+    --logo-visible-inset: 12px; /* smaller rendered logo */
   }
 }
 
 @media (max-width: 640px) {
   :root {
     --gutter: 23px;
+    --logo-visible-inset: 9px; /* narrow/mobile logo */
   }
 }

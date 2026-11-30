@@ -55,7 +55,15 @@ test('Page text aligns to the optical left edge of the white nerve logo', () => 
   const home = textFile('src/styles/pages/home.css');
   assert.match(layout, /\.shell,\s*\.shell-wide\s*\{[^}]*max-width:\s*1260px;[^}]*padding-inline:\s*calc\(var\(--gutter\) \+ 5px\)/);
   assert.match(header, /\.header-top\s*\{[^}]*max-width:\s*1260px;[^}]*padding:\s*26px var\(--gutter\) 24px/);
-  assert.match(home, /\.home-copy\s*\{\s*padding-left:\s*calc\(var\(--gutter\) \+ 5px\)/);
+  const tokens = textFile('src/styles/tokens.css');
+  assert.ok(tokens.includes('--logo-visible-inset: 16px'));
+  assert.ok(tokens.includes('--logo-visible-inset: 12px'));
+  assert.ok(tokens.includes('--logo-visible-inset: 9px'));
+  const sharedInset = 'padding-inline-start: calc(var(--gutter) + var(--logo-visible-inset))';
+  assert.ok(layout.includes(sharedInset));
+  assert.ok(home.includes(sharedInset));
+  assert.ok(home.lastIndexOf(sharedInset) > home.lastIndexOf('@media (max-width: 640px)'), 'optical correction must follow mobile padding resets');
+  assert.ok(home.lastIndexOf(sharedInset) > home.lastIndexOf('@media (max-width: 960px)'), 'optical correction must follow split-window padding resets');
   assert.ok(!layout.includes('100% - 2 * var(--gutter)'));
 });
 

@@ -123,7 +123,6 @@
 }
 .home-intro a:hover,
 .home-intro a:focus-visible { color: #fff; }
-.home-copy { padding-left: calc(var(--gutter) + 5px); }
 @media (max-width: 640px) {
   .home-intro { gap: 15px; }
   .home-hero .home-intro .copy { font-size: 16px; line-height: 1.55; }
@@ -249,4 +248,10 @@
     margin-top: 24px;
     font-size: 13px;
   }
+}
+
+/* This must follow the 960px and 640px padding shorthands above.
+ * Use the same optical left edge as .shell / .shell-wide on every viewport. */
+.home-copy {
+  padding-inline-start: calc(var(--gutter) + var(--logo-visible-inset));
 }
