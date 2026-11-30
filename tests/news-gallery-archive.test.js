@@ -49,7 +49,7 @@ test('Archive shows explicitly archived photos before ten recent photos, without
   assert.ok(!archive.includes('Older photos will appear here'));
   assert.ok(!archive.includes('Photos and memories from earlier'));
   assert.ok(!archive.includes('class="gallery-archive-intro"'));
-  assert.equal((archive.match(/class="gallery-archive-card"/g) ?? []).length, 1);
+  assert.equal((archive.match(/class="gallery-archive-card"/g) ?? []).length, 3);
   assert.ok(archive.includes('assh-2026-panel.jpg'));
   assert.ok(String(NewsPage()).includes('href="#gallery-archive"'));
 });
@@ -101,7 +101,31 @@ test('ASSH 2026 panel photo moves to Archive with unchanged caption; podium phot
   assert.ok(archive.includes('assh-2026-panel.jpg'));
   assert.ok(archive.includes(panel.caption));
   assert.ok(archive.includes(panel.date));
-  assert.equal((archive.match(/<figcaption>/g) || []).length, 1);
+  assert.equal((archive.match(/<figcaption>/g) || []).length, 3);
+});
+
+test('The two nerve clinic anniversary photos remain only in Archive with dates and linked captions', async () => {
+  const archive = String(GalleryArchivePage());
+  const recent = String(NewsGallery(newsContent.gallery));
+  const clinic = 'Northwest Institute for Nerve Injury at Harborview Medical Center';
+  const clinicUrl = 'https://www.uwmedicine.org/locations/northwest-nerve-injury-harborview';
+  for (const [filename, date] of [
+    ['nerve-clinic-two-year-2025.webp', 'October 2025'],
+    ['nerve-clinic-launch-2023.webp', 'October 2023'],
+  ]) {
+    assert.ok(archive.includes(filename), `Archive missing ${filename}`);
+    assert.ok(archive.includes(date));
+    assert.ok(!recent.includes(filename), `Archive-only photo leaked into carousel: ${filename}`);
+  }
+  assert.equal((archive.match(/class="gallery-archive-card"/g) || []).length, 3);
+  assert.equal((archive.match(/href="https:\/\/www.uwmedicine.org\/locations\/northwest-nerve-injury-harborview"/g) || []).length, 2);
+  assert.ok(archive.includes(`>${clinic}</a>`));
+  assert.ok(archive.includes('celebrates its two-year anniversary'));
+  assert.ok(archive.includes('multidisciplinary team'));
+  assert.ok(archive.includes('launches its first clinic'));
+  assert.ok(archive.indexOf('assh-2026-panel.jpg') < archive.indexOf('nerve-clinic-two-year-2025.webp'));
+  assert.ok(archive.indexOf('nerve-clinic-two-year-2025.webp') < archive.indexOf('nerve-clinic-launch-2023.webp'));
+  assert.equal(newsContent.gallery.photos.filter(p=>p.captionLinkUrl === clinicUrl).length, 2);
 });
 
 test('Photo dates are 25% larger in News and Archive', async () => {

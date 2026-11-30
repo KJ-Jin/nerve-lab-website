@@ -307,6 +307,16 @@
   font-size: 14px;
   line-height: 1.65;
 }
+.gallery-archive-card figcaption a {
+  color: #dfcafa;
+  text-decoration: underline;
+  text-decoration-color: var(--uw-gold-muted);
+  text-underline-offset: 3px;
+}
+.gallery-archive-card figcaption a:hover,
+.gallery-archive-card figcaption a:focus-visible {
+  color: #fff;
+}
 .gallery-archive-empty {
   padding: 40px 0;
   color: #bdb5c9;
