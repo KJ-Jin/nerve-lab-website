@@ -45,17 +45,19 @@ test('Page titles, main sections and hero text line up with the header logo at a
   assert.ok(tokens.includes('--gutter: 56px'));
   assert.match(tokens, /@media \(max-width: 900px\)[\s\S]*?--gutter: 30px/);
   assert.match(tokens, /@media \(max-width: 640px\)[\s\S]*?--gutter: 23px/);
+  assert.match(tokens, /@media \(max-width: 650px\)[\s\S]*?--logo-visible-inset: 16px/);
+  assert.match(tokens, /@media \(max-width: 640px\)[\s\S]*?--logo-visible-inset: clamp\(10px, 3\.5vw, 16px\)/);
   assert.match(layout, /\.shell,\s*\.shell-wide\s*\{[^}]*max-width:\s*1260px;[^}]*padding-inline:\s*calc\(var\(--gutter\) \+ 5px\);[^}]*padding-inline-start:\s*calc\(var\(--gutter\) \+ var\(--logo-visible-inset\)\)/);
   assert.match(header, /\.header-top\s*\{[^}]*max-width:\s*1260px;[^}]*padding:\s*26px var\(--gutter\) 24px/);
   assert.match(home, /\.home-copy\s*\{[^}]*max-width:\s*1260px;[^}]*padding:\s*78px var\(--gutter\) 85px/);
   assert.match(news, /\.news-gallery-section\s*\{[^}]*width:\s*min\(var\(--content-width\), calc\(100% - 2 \* var\(--gutter\)\)\)/);
   for (const viewport of [375, 640, 768, 900, 1024, 1280, 1440, 1920]) {
     const g = viewport <= 640 ? 23 : viewport <= 900 ? 30 : 56;
-    const inset = viewport <= 640 ? 9 : viewport <= 900 ? 12 : 16;
+    const inset = viewport <= 640 ? Math.min(16, Math.max(10, viewport * 0.035)) : viewport <= 650 ? 16 : viewport <= 900 ? 18 : 24;
     const logoWhiteEdge = (viewport - Math.min(viewport, 1260)) / 2 + g + inset;
     const commonContentLeft = (viewport - Math.min(viewport, 1260)) / 2 + g + inset;
     assert.equal(commonContentLeft, logoWhiteEdge, 'optical alignment at width ' + viewport);
-    assert.ok(inset <= 16, 'mobile insets scale with the logo and avoid excessive crowding');
+    assert.ok(inset <= 24, 'insets scale with logo width and stay within approved desktop artwork margin');
   }
 });
 

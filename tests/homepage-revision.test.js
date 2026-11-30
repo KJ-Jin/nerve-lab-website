@@ -56,9 +56,10 @@ test('Page text aligns to the optical left edge of the white nerve logo', () => 
   assert.match(layout, /\.shell,\s*\.shell-wide\s*\{[^}]*max-width:\s*1260px;[^}]*padding-inline:\s*calc\(var\(--gutter\) \+ 5px\)/);
   assert.match(header, /\.header-top\s*\{[^}]*max-width:\s*1260px;[^}]*padding:\s*26px var\(--gutter\) 24px/);
   const tokens = textFile('src/styles/tokens.css');
-  assert.ok(tokens.includes('--logo-visible-inset: 16px'));
-  assert.ok(tokens.includes('--logo-visible-inset: 12px'));
-  assert.ok(tokens.includes('--logo-visible-inset: 9px'));
+  assert.ok(tokens.includes('--logo-visible-inset: 24px'), 'desktop optical inset matches first white logo pixel');
+  assert.ok(tokens.includes('--logo-visible-inset: 18px'), 'tablet logo shrinks');
+  assert.ok(tokens.includes('--logo-visible-inset: 16px'), 'small desktop logo shrinks');
+  assert.ok(tokens.includes('--logo-visible-inset: clamp(10px, 3.5vw, 16px)'), 'phone optical alignment scales with actual logo width');
   const sharedInset = 'padding-inline-start: calc(var(--gutter) + var(--logo-visible-inset))';
   assert.ok(layout.includes(sharedInset));
   assert.ok(home.includes(sharedInset));

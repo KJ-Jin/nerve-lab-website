@@ -25,9 +25,10 @@
   /* Match page titles/content to the header logo's left edge. */
   --content-width: 1148px; /* 1260px header minus 56px on either side */
   --gutter: 56px;
-  /* The logo JPEG has a small black inset before its first visible white pixels.
-   * Match page text to that visible edge, not the JPEG's outer box. */
-  --logo-visible-inset: 16px;
+  /* Calibrated to the first visible white pixel of the nerve-logo symbol.
+   * The JPEG has a substantial black left border: align typography to the
+   * white artwork, not the image element's black canvas. */
+  --logo-visible-inset: 24px;
 
   /* Header logo width */
   --logo-width: 295px;
@@ -42,13 +43,20 @@
 @media (max-width: 900px) {
   :root {
     --gutter: 30px;
-    --logo-visible-inset: 12px; /* smaller rendered logo */
+    --logo-visible-inset: 18px; /* 215px-wide logo */
+  }
+}
+
+@media (max-width: 650px) {
+  :root {
+    --logo-visible-inset: 16px; /* 200px-wide logo */
   }
 }
 
 @media (max-width: 640px) {
   :root {
     --gutter: 23px;
-    --logo-visible-inset: 9px; /* narrow/mobile logo */
+    /* The logo can shrink to 43vw on phones: keep the optical edge proportional. */
+    --logo-visible-inset: clamp(10px, 3.5vw, 16px);
   }
 }
