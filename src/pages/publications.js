@@ -3,12 +3,14 @@ import { PageBanner } from '../components/page-banner.js';
 import content from '../content/publications.js';
 import { ArrowIcon } from '../components/arrow-icon.js';
 
-// Underline Katie's author citation while keeping all author text HTML-escaped.
+// Underline lab PI author citations while keeping all author text HTML-escaped.
 export function FormatAuthors(authors) {
-  return authors.split(/\b(Liu YK|Liu Y)\b/g).map((part) =>
+  return authors.split(/\b(Liu YK|Liu Y|Crowe CS)\b/g).map((part) =>
     part === 'Liu YK' || part === 'Liu Y'
       ? html`<u class="pub-katie">${part}</u>`
-      : part
+      : part === 'Crowe CS'
+        ? html`<u class="pub-crowe">${part}</u>`
+        : part
   );
 }
 
