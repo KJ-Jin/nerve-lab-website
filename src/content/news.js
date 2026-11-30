@@ -43,8 +43,8 @@ export default {
   news: [
     {
       date: 'OCTOBER 2026',
-      title: 'Dr. Katie Liu receives Goldner Award for basic science research',
-      description: 'Dr. Yusha (Katie) Liu received a Goldner Award for the basic science project “Induced pluripotent stem cells to model the neuromuscular junction.”',
+      title: 'Dr. Liu receives ASSH Goldner Award for basic science research',
+      description: 'Dr. Yusha Katie Liu received the 2026 J. Leonard Goldner Pioneer Research Award from the American Society for Surgery of the Hand for the highest ranking basic science research grant application for her project, “Induced Pluripotent Stem Cells to Model the Neuromuscular Junction.”',
       url: 'https://www.assh.org/annualmeeting/general-information/awards',
     },
     {

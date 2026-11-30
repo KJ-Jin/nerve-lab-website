@@ -84,7 +84,11 @@ test('Lab News lists the two Goldner awards and the 2024 AFSH Basic Science Gran
   const afshUrl = 'https://afsh.assh.org/s/basic-science-grants';
   assert.equal(news.split(goldnerUrl).length - 1, 2);
   assert.ok(news.includes(afshUrl));
-  assert.ok(news.includes('Induced pluripotent stem cells to model the neuromuscular junction'));
+  assert.ok(news.includes('Dr. Liu receives ASSH Goldner Award for basic science research'));
+  assert.ok(news.includes('Dr. Yusha Katie Liu received the 2026 J. Leonard Goldner Pioneer Research Award'));
+  assert.ok(news.includes('the highest ranking basic science research grant application'));
+  assert.ok(news.includes('Induced Pluripotent Stem Cells to Model the Neuromuscular Junction.'));
+  assert.equal(newsContent.news[0].url, goldnerUrl, 'Keep the original Read More destination');
   assert.ok(news.includes('Electrodiagnostic Features of Hyperselective Neurectomy in the Spastic Upper Limb'));
   assert.ok(news.includes('Patterned Microvascular Patches to Promote Angiogenesis in Nerve Surgery'));
   assert.equal(newsContent.news.filter(item => item.title.includes('Goldner Award') && item.date === 'OCTOBER 2026').length, 2);
