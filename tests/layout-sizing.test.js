@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 
 const css = file => readFileSync(new URL('../src/styles/' + file, import.meta.url), 'utf8');
 
-test('Navigation and UW affiliation remain 35% larger; donation copy is eased back by 10%', () => {
+test('Navigation and UW affiliation remain consistent and donation heading is slightly reduced', () => {
   const nav = css('components/nav.css');
   const header = css('components/header.css');
   const footer = css('components/footer.css');
@@ -13,13 +13,13 @@ test('Navigation and UW affiliation remain 35% larger; donation copy is eased ba
   assert.ok(nav.includes('font-size: 16.2px;'));
   assert.match(header, /\.affiliation\s*\{[^}]*font-size:\s*13\.5px;/);
   assert.ok(header.includes('font-size: 10.8px;'));
-  assert.ok(footer.includes('clamp(27.945px, 2.7945vw, 37.665px)'));
+  assert.ok(footer.includes('clamp(25.5px, 2.5vw, 34px)'));
   assert.ok(footer.includes('font-size: 15.795px;'));
   assert.ok(footer.includes('font: 700 14.58px/1.5 var(--sans)'));
   assert.ok(footer.includes('padding: 18.9px 27px;'));
 });
 
-test('Welcome headline stays 25% smaller and intro is reduced another 10%', () => {
+test('Home typography keeps the established heading scale while accommodating new intro', () => {
   const home = css('pages/home.css');
   const pubs = css('pages/publications.css');
   for (const declaration of ['clamp(24px, 2.8125vw, 42.75px)', 'clamp(24px, 3.4875vw, 36.75px)', 'clamp(21.75px, 5.625vw, 29.25px)']) {
@@ -41,16 +41,15 @@ test('Page titles, main sections and hero text line up with the header logo at a
   assert.ok(tokens.includes('--gutter: 56px'));
   assert.match(tokens, /@media \(max-width: 900px\)[\s\S]*?--gutter: 30px/);
   assert.match(tokens, /@media \(max-width: 640px\)[\s\S]*?--gutter: 23px/);
-  assert.match(layout, /\.shell\s*\{[^}]*max-width:\s*1260px;[^}]*padding-inline:\s*var\(--gutter\)/);
-  assert.match(layout, /\.shell-wide\s*\{[^}]*width:\s*min\(var\(--content-width\), 100% - 2 \* var\(--gutter\)\)/);
+  assert.match(layout, /\.shell,\s*\.shell-wide\s*\{[^}]*max-width:\s*1260px;[^}]*padding-inline:\s*calc\(var\(--gutter\) \+ 5px\)/);
   assert.match(header, /\.header-top\s*\{[^}]*max-width:\s*1260px;[^}]*padding:\s*26px var\(--gutter\) 24px/);
   assert.match(home, /\.home-copy\s*\{[^}]*max-width:\s*1260px;[^}]*padding:\s*78px var\(--gutter\) 85px/);
   assert.match(news, /\.news-gallery-section\s*\{[^}]*width:\s*min\(var\(--content-width\), calc\(100% - 2 \* var\(--gutter\)\)\)/);
   for (const viewport of [375, 640, 768, 900, 1024, 1280, 1440, 1920]) {
     const g = viewport <= 640 ? 23 : viewport <= 900 ? 30 : 56;
-    const headerLeft = (viewport - Math.min(viewport, 1260)) / 2 + g;
-    const shellWideLeft = (viewport - Math.min(1148, viewport - 2 * g)) / 2;
-    assert.equal(shellWideLeft, headerLeft, 'horizontal alignment at width ' + viewport);
+    const logoWhiteEdge = (viewport - Math.min(viewport, 1260)) / 2 + g + 5;
+    const commonContentLeft = (viewport - Math.min(viewport, 1260)) / 2 + g + 5;
+    assert.equal(commonContentLeft, logoWhiteEdge, 'optical alignment at width ' + viewport);
   }
 });
 

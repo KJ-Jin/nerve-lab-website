@@ -27,16 +27,15 @@
   }
 }
 
-/* Align logo, page titles, section content and hero text horizontally. */
-.shell {
-  max-width: 1260px;
-  margin: 0 auto;
-  padding-inline: var(--gutter);
-}
-
+/* Keep page content aligned with the visible white symbol in the header logo.
+ * Avoid an invalid width expression that could collapse the shell-wide inset.
+ */
+.shell,
 .shell-wide {
-  width: min(var(--content-width), 100% - 2 * var(--gutter));
+  width: 100%;
+  max-width: 1260px;
   margin-inline: auto;
+  padding-inline: calc(var(--gutter) + 5px);
 }
 
 .thin-rule {

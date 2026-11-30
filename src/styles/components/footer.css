@@ -74,7 +74,7 @@
 }
 .footer-donation-copy h2 {
   margin: 0 0 9px;
-  font: 400 clamp(27.945px, 2.7945vw, 37.665px)/1.2 var(--serif); /* 10% smaller */
+  font: 400 clamp(25.5px, 2.5vw, 34px)/1.2 var(--serif); /* Slightly smaller donation heading */
 }
 .site-footer .footer-donation-copy p {
   margin: 0;

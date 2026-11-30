@@ -6,14 +6,20 @@ export function HomePage() {
   const { heroImage, kicker, headline, intro, cta, patientNote } = content;
 
   return html`
-    <section class="home-hero" aria-label="Welcome to the Nerve Lab">
+    <section class="home-hero" aria-label="Advancing care through research and innovation">
       <div class="home-art">
         <img class="hero-image" src="${heroImage.src}" alt="${heroImage.alt}">
       </div>
       <div class="home-copy">
         <div class="home-kicker"><span>${kicker.text}</span></div>
         <h1 class="display">${headline}</h1>
-        <p class="copy">${intro}</p>
+        <div class="home-intro">
+          ${intro.map(paragraph => html`
+            <p class="copy">
+              ${paragraph.text ?? html`${paragraph.before}<a href="${paragraph.href}" ${externalLinkAttrs(paragraph.href)}>${paragraph.linkText}</a>${paragraph.after}`}
+            </p>
+          `)}
+        </div>
         <div class="home-actions">
           <a class="home-cta" href="${cta.href}"><span class="home-cta-label">${cta.label}</span> ${ArrowIcon('right')}</a>
         </div>

@@ -101,6 +101,33 @@
   color: #efeaf2;
 }
 
+/* Three paragraphs fit naturally inside the hero; maintain the original dark overlay. */
+.home-intro {
+  width: 100%;
+  max-width: 745px;
+  display: grid;
+  gap: 17px;
+}
+.home-hero .home-intro .copy {
+  max-width: 100%;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.55;
+}
+.home-intro a {
+  color: #edd7ff;
+  text-decoration: underline;
+  text-decoration-color: var(--uw-gold-muted);
+  text-underline-offset: 3px;
+}
+.home-intro a:hover,
+.home-intro a:focus-visible { color: #fff; }
+.home-copy { padding-left: calc(var(--gutter) + 5px); }
+@media (max-width: 640px) {
+  .home-intro { gap: 15px; }
+  .home-hero .home-intro .copy { font-size: 16px; line-height: 1.55; }
+}
 .home-actions {
   display: flex;
   align-items: center;
