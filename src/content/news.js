@@ -49,8 +49,8 @@ export default {
     },
     {
       date: 'OCTOBER 2026',
-      title: 'Dr. Christopher Crowe receives Goldner Award for clinical research',
-      description: 'Dr. Christopher Crowe received a Goldner Award for the clinical research project “Electrodiagnostic Features of Hyperselective Neurectomy in the Spastic Upper Limb.”',
+      title: 'Dr. Crowe receives ASSH Goldner Award for clinical research',
+      description: 'Dr. Christopher Crowe received the 2026 J. Leonard Goldner Pioneer Research Award from the American Society for Surgery of the Hand for the highest ranking clinical research grant application for his project, “Electrodiagnostic Features of Hyperselective Neurectomy in the Spastic Upper Limb.”',
       url: 'https://www.assh.org/annualmeeting/general-information/awards',
     },
     {
@@ -58,6 +58,16 @@ export default {
       title: 'Tietze Research Award recognizes Dr. Liu’s research',
       description: 'ISCRM announced that Yusha (Katie) Liu and Mark Bothwell received awards from the John H. Tietze Foundation Trust to support their research.',
       url: 'https://iscrm.uw.edu/mark-bothwell-and-yusha-katie-liu-receive-tietze-research-awards/',
+    },
+    {
+      date: 'JUNE 2026',
+      title: 'Dr. Crowe honored with Educator of the Year award',
+      description: 'Dr. Christopher Crowe was named the inaugural Educator of the Year by the University of Washington Hand and Microvascular Surgery Fellowship. Chosen by the hand and microvascular surgery fellows, the new award honors the hand faculty member who has made the greatest impact on trainee education.',
+    },
+    {
+      date: 'JUNE 2026',
+      title: 'NIH funding supports collaborative neuroma research',
+      description: 'Dr. Aakanksha Jain received an NIH R03 grant through the HEAL Initiative. This funding supports a collaboration with Dr. Katie Liu examining the role of T cells in painful human neuromas.',
     },
     {
       date: 'FEBRUARY 2026',

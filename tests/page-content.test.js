@@ -89,11 +89,33 @@ test('Lab News lists the two Goldner awards and the 2024 AFSH Basic Science Gran
   assert.ok(news.includes('the highest ranking basic science research grant application'));
   assert.ok(news.includes('Induced Pluripotent Stem Cells to Model the Neuromuscular Junction.'));
   assert.equal(newsContent.news[0].url, goldnerUrl, 'Keep the original Read More destination');
+  assert.ok(news.includes('Dr. Crowe receives ASSH Goldner Award for clinical research'));
+  assert.ok(news.includes('the highest ranking clinical research grant application'));
   assert.ok(news.includes('Electrodiagnostic Features of Hyperselective Neurectomy in the Spastic Upper Limb'));
+  assert.equal(newsContent.news[1].url, goldnerUrl, 'Crowe Read More remains unchanged');
   assert.ok(news.includes('Patterned Microvascular Patches to Promote Angiogenesis in Nerve Surgery'));
   assert.equal(newsContent.news.filter(item => item.title.includes('Goldner Award') && item.date === 'OCTOBER 2026').length, 2);
   assert.ok(news.includes('Samuel Rayner'));
   assert.ok(news.indexOf('OCTOBER 2024') < news.indexOf('2024 AFSH Basic Science Grant'));
+});
+
+test('June 2026 Crowe teaching award and Jain neuroma grant appear in chronological order', () => {
+  const page = String(NewsPage());
+  assert.ok(page.includes('Dr. Crowe honored with Educator of the Year award'));
+  assert.ok(page.includes('inaugural Educator of the Year by the University of Washington Hand and Microvascular Surgery Fellowship'));
+  assert.ok(page.includes('NIH funding supports collaborative neuroma research'));
+  assert.ok(page.includes('NIH R03 grant through the HEAL Initiative'));
+  assert.ok(page.includes('role of T cells in painful human neuromas'));
+  const titles = newsContent.news.map(item => item.title);
+  const i1 = titles.indexOf('Dr. Crowe honored with Educator of the Year award');
+  const i2 = titles.indexOf('NIH funding supports collaborative neuroma research');
+  assert.equal(i1, 3);
+  assert.equal(i2, 4);
+  assert.equal(newsContent.news[i1].date, 'JUNE 2026');
+  assert.equal(newsContent.news[i2].date, 'JUNE 2026');
+  assert.ok(!('url' in newsContent.news[i1]), 'Do not invent an external Read More link');
+  assert.ok(!('url' in newsContent.news[i2]), 'Do not invent an external Read More link');
+  assert.equal(newsContent.news[5].date, 'FEBRUARY 2026');
 });
 
 test('News photo carousel stays hidden until real event photos with captions exist', async () => {
