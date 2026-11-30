@@ -63,7 +63,7 @@ export function StudyCard(study, index, { showNumber = true } = {}) {
         ${uwLeadInvestigator && html`
           <p class="study-pi study-pi--uw-lead"><span class="study-pi-label">UW Lead Investigator:</span> <span class="study-pi-name">${uwLeadInvestigator}</span></p>
         `}
-        ${status && html`<p class="study-status">${status}</p>`
+        ${status && html`<p class="study-status">${status}</p>`}
         <p class="copy multiline">${linkedDescription(description, descriptionLinks)}</p>
         ${trialUrl && html`<a class="study-source study-trial-link" href="${trialUrl}" target="_blank" rel="noopener noreferrer">View trial details on ClinicalTrials.gov ${ArrowIcon('up-right')}</a>`}
         ${questions.length > 0 && html`
