@@ -81,9 +81,9 @@ test('Clinical Studies has the four requested projects before the unchanged acti
     'Jeffrey Friedrich, MD',
     'Christopher Crowe, MD',
   ];
-  assert.deepEqual(clinical.studies.map(s => s.title), titles);
-  assert.deepEqual(clinical.studies.map(s => s.principalInvestigator), investigators);
-  assert.ok(clinical.studies.every(s => s.hideVisual), 'No placeholder images for unillustrated projects');
+  assert.deepEqual(clinical.studies.slice(0,4).map(s => s.title), titles);
+  assert.deepEqual(clinical.studies.slice(0,4).map(s => s.principalInvestigator), investigators);
+  assert.ok(clinical.studies.slice(0,4).every(s => s.hideVisual), 'Keep existing four projects text-only');
   assert.ok(page.includes('RESEARCH'));
   assert.ok(page.includes('CLINICAL STUDIES'));
   assert.ok(!page.includes('<h1 class="display">Clinical Studies</h1>'));
@@ -101,11 +101,11 @@ test('Clinical Studies has the four requested projects before the unchanged acti
   assert.ok(page.indexOf('FASTR-TEN') > page.indexOf('active-trials-heading'));
   assert.ok(!page.includes('class="collaborator-section"'));
   assert.ok(page.includes('class="active-trials-divider"'));
-  assert.equal((page.match(/class="project(?: project--text-only)?"/g) || []).length, 7);
-  assert.equal((page.match(/class="project project--text-only"/g) || []).length, 6);
+  assert.equal((page.match(/class="project(?: project--text-only)?"/g) || []).length, 11);
+  assert.equal((page.match(/class="project project--text-only"/g) || []).length, 7);
   assert.ok(!page.includes('Cutaneous Thermography for Diagnosis of Nerve Injury and Recovery'));
   assert.ok(!page.includes('images/research/clinical-thermography.jpg'));
-  assert.ok(!page.includes('PLANeT Study'));
+  assert.ok(page.includes('PLANeT (Prospective Longitudinal Assessment of Nerve Trauma) Study'));
   const phrase = 'our basic science laboratory';
   const url = 'https://depts.washington.edu/uwnerve/#research-basic';
   assert.equal(clinical.studies[0].descriptionLinks[phrase], url);
@@ -114,6 +114,53 @@ test('Clinical Studies has the four requested projects before the unchanged acti
   assert.ok(clinical.studies[1].description.includes('threshold testing'));
   assert.ok(clinical.studies[2].description.includes('survey-based study'));
   assert.ok(clinical.studies[3].description.includes('hyperselective neurectomy'));
+});
+
+test('Four additional clinical research projects display in order with their requested photos and investigator roles', async () => {
+  const { readFileSync } = await import('node:fs');
+  const page = render(clinical);
+  const additional = clinical.studies.slice(4);
+  const expectedTitles = [
+    'Cutaneous Thermography Imaging for Nerve Injury and Recovery',
+    'Ultrasound Assessment of Nerves After Decompression',
+    'Patient Reported Outcome Measures for Brachial Plexus Injuries',
+    'Adipose-Derived Stem Cells from Discarded Lipoaspirate for Regenerative Medicine Research',
+  ];
+  assert.equal(clinical.studies.length, 8);
+  assert.deepEqual(additional.map(s => s.title), expectedTitles);
+  assert.deepEqual(additional.map(s => s.principalInvestigator), [
+    'Yusha Katie Liu, MD, PhD',
+    'Christopher Crowe, MD',
+    'Christopher Dy, MD, MPH',
+    'Yusha Katie Liu, MD, PhD',
+  ]);
+  assert.equal(additional[2].uwLeadInvestigator, 'Yusha Katie Liu, MD, PhD');
+  assert.ok(page.includes('UW Lead Investigator:</span> <span class="study-pi-name">Yusha Katie Liu, MD, PhD'));
+  assert.equal((page.match(/UW Lead Investigator:/g) || []).length, 1);
+  assert.equal(additional[1].hideVisual, true);
+  assert.equal(additional[1].image, undefined);
+  const imagePaths = [
+    'images/research/clinical-thermography-2026.webp',
+    'images/research/clinical-planet.webp',
+    'images/research/clinical-admsc-culture.webp',
+  ];
+  assert.deepEqual([additional[0].image, additional[2].image, additional[3].image], imagePaths);
+  for (const image of imagePaths) {
+    assert.ok(page.includes(image), 'Missing image in rendered study: ' + image);
+    assert.ok(readFileSync(new URL('../' + image, import.meta.url)).length > 3000, 'Uploaded image missing: ' + image);
+  }
+  for (let i = 0; i < expectedTitles.length; i++) {
+    assert.ok(page.includes(expectedTitles[i]));
+    if (i > 0) assert.ok(page.indexOf(expectedTitles[i-1]) < page.indexOf(expectedTitles[i]));
+  }
+  assert.ok(page.indexOf(expectedTitles[3]) < page.indexOf('active-trials-heading'));
+  assert.ok(additional[0].description.includes('small, noninvasive thermal camera'));
+  assert.ok(additional[1].description.includes('neuromuscular ultrasound at follow-up visits'));
+  assert.ok(additional[2].description.includes('for five years after surgery'));
+  assert.ok(additional[3].description.includes('fluid removed during a scheduled liposuction procedure'));
+  const css = readFileSync(new URL('../src/styles/photo-sizing.css', import.meta.url), 'utf8');
+  assert.ok(css.includes('#page-research-clinical .study-list .project-visual .visual-frame:has(> img)'));
+  assert.ok(css.includes('max-width: min(100%, 380px)'));
 });
 
 test('Each active trial links its title and description to the supplied ClinicalTrials.gov record', () => {
@@ -154,7 +201,7 @@ test('Neuraptive trials are text-only with unchanged study details and external 
     assert.ok(trial.trialUrl.startsWith('https://clinicaltrials.gov/study/'));
   }
   const page = render(clinical);
-  assert.equal((page.match(/class="project project--text-only"/g) ?? []).length, 6);
+  assert.equal((page.match(/class="project project--text-only"/g) ?? []).length, 7);
   assert.ok(!page.includes('images/research/clinical-neuraptive.png'));
   assert.ok(page.includes('NTX-001'));
   assert.ok(page.includes('View trial details on ClinicalTrials.gov'));

@@ -197,3 +197,8 @@
   font-size: 14px;
   line-height: 1.89;
 }
+
+/* Keep the lead investigator below the PI, not separated by a second large gap. */
+.study-pi + .study-pi--uw-lead {
+  margin-top: -12px;
+}

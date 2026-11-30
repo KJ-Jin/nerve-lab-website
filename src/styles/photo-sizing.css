@@ -469,3 +469,28 @@ body {
   outline: 0;
   box-shadow: none;
 }
+
+/* User-supplied clinical images: show the full image, without black
+ * 4:3 letterbox bands or decorative frames. Keep each source's proportions. */
+#page-research-clinical .study-list .project-visual .visual-frame:has(> img) {
+  aspect-ratio: auto;
+  height: auto;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+}
+#page-research-clinical .study-list .project-visual .visual-frame > img {
+  display: block;
+  width: auto;
+  max-width: min(100%, 380px);
+  height: auto;
+  margin-inline: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  border: 0;
+  box-shadow: none;
+}
+#page-research-clinical .study-list img[src$="clinical-planet.webp"] {
+  max-width: min(100%, 330px);
+}

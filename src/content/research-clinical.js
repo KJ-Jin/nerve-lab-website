@@ -49,6 +49,38 @@ export default {
         'This grant-supported group of studies looks at how neurectomy procedures, such as hyperselective neurectomy, work and how well they help patients with spasticity and related muscle overactivity after an upper motor neuron injury. The projects range from measuring nerve and muscle activity after neurectomy, including whether and how the nerve regrows, to how patients understand and describe their condition and treatment.',
       hideVisual: true,
     },
+    {
+      title: 'Cutaneous Thermography Imaging for Nerve Injury and Recovery',
+      principalInvestigator: 'Yusha Katie Liu, MD, PhD',
+      description:
+        'This study explores whether infrared thermal imaging can detect skin temperature differences associated with peripheral nerve injury, and whether thermography can be used over time to track recovery after peripheral nerve surgery. Participants are photographed with a small, noninvasive thermal camera during routine clinic visits.',
+      image: 'images/research/clinical-thermography-2026.webp',
+      imageAlt: 'Infrared thermographic image showing temperature differences in both forearms and hands.',
+    },
+    {
+      title: 'Ultrasound Assessment of Nerves After Decompression',
+      principalInvestigator: 'Christopher Crowe, MD',
+      description:
+        'Some patients still have symptoms after surgery to release a compressed nerve, and it can be hard to tell whether the nerve is recovering or still compressed. These studies use neuromuscular ultrasound at follow-up visits to measure the size and shape of the nerve after decompression. They then link those images to validated patient-reported outcomes.',
+      hideVisual: true,
+    },
+    {
+      title: 'Patient Reported Outcome Measures for Brachial Plexus Injuries',
+      principalInvestigator: 'Christopher Dy, MD, MPH',
+      uwLeadInvestigator: 'Yusha Katie Liu, MD, PhD',
+      description:
+        "Led by Dr. Christopher Dy at Washington University in St. Louis, the PLANeT (Prospective Longitudinal Assessment of Nerve Trauma) Study is a multicenter prospective cohort study of patients who have surgery for traumatic brachial plexus injuries. The goal is to identify the outcome measures that best capture the patient's perspective on function, pain, and quality of life. Participants complete surveys before surgery and at follow-up visits for five years after surgery about their ability to perform daily activities, any pain they experience, how they cope with their injury, and how it has affected their lives.",
+      image: 'images/research/clinical-planet.webp',
+      imageAlt: 'PLANeT logo for the Prospective Longitudinal Assessment of Nerve Trauma study.',
+    },
+    {
+      title: 'Adipose-Derived Stem Cells from Discarded Lipoaspirate for Regenerative Medicine Research',
+      principalInvestigator: 'Yusha Katie Liu, MD, PhD',
+      description:
+        'Adipose (fat) tissue contains stem cells that show promise for promoting the healing of other cells and tissues. In this study, with participants’ consent, we collect the fluid removed during a scheduled liposuction procedure that would otherwise be discarded. In our basic science laboratory, we isolate adipose-derived stem cells from this fluid and grow them in cell culture. We then study their potential to promote regeneration. Our goal is to develop new treatments to accelerate recovery after peripheral nerve injuries.',
+      image: 'images/research/clinical-admsc-culture.webp',
+      imageAlt: 'Fluorescence microscopy of cultured adipose-derived stem cells in green and blue.',
+    },
   ],
 
   activeTrials: [
