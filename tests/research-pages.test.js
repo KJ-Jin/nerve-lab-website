@@ -176,8 +176,19 @@ test('Basic Science projects follow the requested order with two uncropped micro
   assert.ok(researchCSS.includes('#page-research-basic .project-visual .visual-frame > img {'));
   assert.ok(researchCSS.includes('object-fit: contain;'));
   const responsiveCSS = readFileSync(new URL('../src/styles/photo-sizing.css', import.meta.url), 'utf8');
-  assert.match(responsiveCSS, /#page-research-basic \\.project-visual \\.visual-frame:has\\(> img\\)\\s*\\{[^}]*aspect-ratio:\\s*auto;[^}]*background:\\s*transparent;[^}]*border:\\s*0;/);
-  assert.match(responsiveCSS, /#page-research-basic \\.project-visual \\.visual-frame > img\\s*\\{[^}]*height:\\s*auto;[^}]*object-fit:\\s*contain;[^}]*border:\\s*0;/);
+  const frameSelector = '#page-research-basic .project-visual .visual-frame:has(> img) {';
+  const imageSelector = '#page-research-basic .project-visual .visual-frame > img {';
+  const frameStart = responsiveCSS.indexOf(frameSelector);
+  const imageStart = responsiveCSS.indexOf(imageSelector);
+  assert.ok(frameStart >= 0 && imageStart >= 0, 'Both Basic Science image rules must exist');
+  const frameRules = responsiveCSS.slice(frameStart, responsiveCSS.indexOf('}', frameStart));
+  const imageRules = responsiveCSS.slice(imageStart, responsiveCSS.indexOf('}', imageStart));
+  for (const rule of ['aspect-ratio: auto;', 'background: transparent;', 'border: 0;', 'box-shadow: none;']) {
+    assert.ok(frameRules.includes(rule), 'Missing frame rule: ' + rule);
+  }
+  for (const rule of ['height: auto;', 'object-fit: contain;', 'border: 0;', 'box-shadow: none;']) {
+    assert.ok(imageRules.includes(rule), 'Missing image rule: ' + rule);
+  }
   assert.ok(!responsiveCSS.includes('#page-research-clinical .project-visual .visual-frame:has(> img)'), 'Clinical photos keep their original framing');
   assert.ok(!page.includes('images/research/basic-microvascular-patches.jpg'));
   assert.ok(!page.includes('images/research/basic-denervated-tissue.jpg'));
