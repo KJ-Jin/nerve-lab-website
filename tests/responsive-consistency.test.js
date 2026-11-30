@@ -51,7 +51,9 @@ test('Centered half-window research images keep text readable and full-screen la
   assert.match(block, /\.project:not\(\.project--text-only\) \.project-content\s*\{[^}]*width:\s*min\(100%, 740px\);[^}]*margin-inline:\s*auto/);
   assert.match(block, /@media \(max-width: 640px\)[\s\S]*?\.project:not\(\.project--text-only\) \.project-visual\s*\{[^}]*width:\s*min\(100%, 320px\)/);
   assert.match(block, /\.project-visual \.image-note:empty\s*\{\s*display:\s*none/);
-  assert.ok(!block.includes('font-size:'), 'the chosen font sizes stay unchanged');
+  const halfWindowOnly = block.split('/* Industry-funded clinical trials:')[0];
+  assert.ok(!halfWindowOnly.includes('font-size:'), 'the existing split-window font scale stays unchanged');
+  assert.ok(block.includes('#page-research-clinical .active-trials-heading'), 'the new section heading has a local override');
 });
 
 test('Half-window photos fit the column and are centered with balanced height', () => {
