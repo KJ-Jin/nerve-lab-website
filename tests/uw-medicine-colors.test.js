@@ -22,9 +22,10 @@ test('Official UW Medicine colors are reserved for understated accents', () => {
   assert.ok(tokens.includes('--accent: var(--uw-lavender)'));
   assert.ok(nav.includes('background: var(--uw-purple-soft)'));
   assert.ok(tokens.includes('--uw-gold-muted: color-mix('));
-  assert.ok(footer.includes('background: var(--uw-gold-light)'));
-  assert.ok(footer.includes('border: 1px solid var(--uw-gold-light)'));
-  assert.ok(footer.includes('color: #220b36'));
+  assert.ok(footer.includes('border: 2px solid var(--uw-purple-soft)'));
+  assert.ok(footer.includes('background: transparent'));
+  assert.ok(footer.includes('color: var(--uw-gold-light)'));
+  assert.ok(footer.includes('border-color: var(--uw-lavender)'));
   assert.ok(!css('base.css').includes('background: var(--uw-charcoal)'));
 });
 

@@ -13,7 +13,11 @@ test('Navigation and UW affiliation remain consistent and donation heading is sl
   assert.ok(nav.includes('font-size: 16.2px;'));
   assert.match(header, /\.affiliation\s*\{[^}]*font-size:\s*13\.5px;/);
   assert.ok(header.includes('font-size: 10.8px;'));
-  assert.ok(footer.includes('clamp(25.5px, 2.5vw, 34px)'));
+  assert.ok(footer.includes('clamp(24px, 2.1vw, 29px)'));
+  assert.match(footer, /\.footer-inner\s*\{[^}]*--footer-text-size:\s*16px/);
+  assert.match(footer, /\.footer-identity-line\s*\{[^}]*font:\s*500 var\(--footer-text-size\)\/1\.65 var\(--sans\)/);
+  assert.match(footer, /\.footer-links a\s*\{[^}]*font-size:\s*var\(--footer-text-size\)/);
+  assert.match(footer, /\.footer-donation-link\s*\{[^}]*border:\s*2px solid var\(--uw-purple-soft\);[^}]*background:\s*transparent;[^}]*color:\s*var\(--uw-gold-light\)/);
   assert.ok(footer.includes('font-size: 15.795px;'));
   assert.ok(footer.includes('font: 700 14.58px/1.5 var(--sans)'));
   assert.ok(footer.includes('padding: 18.9px 27px;'));
