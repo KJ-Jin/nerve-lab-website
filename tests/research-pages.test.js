@@ -67,25 +67,53 @@ test('requested clinical source links and study numbers stay removed', () => {
   assert.ok(!render(basic).includes('class="project-index"'));
 });
 
-test('Clinical Studies separates active clinical trials from other studies without duplication', () => {
+test('Clinical Studies has the four requested projects before the unchanged active clinical trials', () => {
   const page = render(clinical);
+  const titles = [
+    'Surgical Tissue Donation for Peripheral Nerve Injury Research',
+    'Weighing Risk and Reward in Nerve Surgery',
+    'Utility of Rehabilitation Psychology in Peripheral Nerve Injury Care',
+    'Clinical and Electrodiagnostic Outcomes of Neurectomy for Spasticity',
+  ];
+  const investigators = [
+    'Yusha Katie Liu, MD, PhD',
+    'Christopher Crowe, MD',
+    'Jeffrey Friedrich, MD',
+    'Christopher Crowe, MD',
+  ];
+  assert.deepEqual(clinical.studies.map(s => s.title), titles);
+  assert.deepEqual(clinical.studies.map(s => s.principalInvestigator), investigators);
+  assert.ok(clinical.studies.every(s => s.hideVisual), 'No placeholder images for unillustrated projects');
   assert.ok(page.includes('RESEARCH'));
   assert.ok(page.includes('CLINICAL STUDIES'));
   assert.ok(!page.includes('<h1 class="display">Clinical Studies</h1>'));
   assert.ok(page.includes('Active Clinical Trials'));
-  assert.equal(clinical.studies.length, 5);
   assert.equal(clinical.activeTrials.length, 3);
-  const titles = ['Neuraptive Phase III', 'Neuraptive Expanded Access', 'FASTR-TEN'];
-  for (const title of titles) {
-    assert.ok(!clinical.studies.some(s => s.title === title), `Trial should no longer be in upper studies: ${title}`);
+  for (const title of ['Neuraptive Phase III', 'Neuraptive Expanded Access', 'FASTR-TEN']) {
+    assert.ok(!clinical.studies.some(s => s.title === title), 'Trials should remain in their own section: ' + title);
     assert.equal(clinical.activeTrials.filter(s => s.title === title).length, 1);
   }
-  assert.ok(page.indexOf('Cutaneous Thermography for Diagnosis') < page.indexOf('active-trials-heading'));
+  for (let i = 1; i < titles.length; i++) {
+    assert.ok(page.indexOf(titles[i-1]) < page.indexOf(titles[i]), 'Wrong clinical study order');
+  }
+  assert.ok(page.indexOf(titles[3]) < page.indexOf('active-trials-heading'));
   assert.ok(page.indexOf('active-trials-heading') < page.indexOf('Neuraptive Phase III'));
   assert.ok(page.indexOf('FASTR-TEN') > page.indexOf('active-trials-heading'));
   assert.ok(!page.includes('class="collaborator-section"'));
   assert.ok(page.includes('class="active-trials-divider"'));
-  assert.equal((page.match(/class="project(?: project--text-only)?"/g) || []).length, 8);
+  assert.equal((page.match(/class="project(?: project--text-only)?"/g) || []).length, 7);
+  assert.equal((page.match(/class="project project--text-only"/g) || []).length, 6);
+  assert.ok(!page.includes('Cutaneous Thermography for Diagnosis of Nerve Injury and Recovery'));
+  assert.ok(!page.includes('images/research/clinical-thermography.jpg'));
+  assert.ok(!page.includes('PLANeT Study'));
+  const phrase = 'our basic science laboratory';
+  const url = 'https://depts.washington.edu/uwnerve/#research-basic';
+  assert.equal(clinical.studies[0].descriptionLinks[phrase], url);
+  assert.ok(page.includes(`href="${url}" target="_blank" rel="noopener noreferrer">${phrase}</a>`));
+  assert.ok(clinical.studies[0].description.includes('Participants choose which of these uses they agree to.'));
+  assert.ok(clinical.studies[1].description.includes('threshold testing'));
+  assert.ok(clinical.studies[2].description.includes('survey-based study'));
+  assert.ok(clinical.studies[3].description.includes('hyperselective neurectomy'));
 });
 
 test('Each active trial links its title and description to the supplied ClinicalTrials.gov record', () => {
@@ -126,11 +154,11 @@ test('Neuraptive trials are text-only with unchanged study details and external 
     assert.ok(trial.trialUrl.startsWith('https://clinicaltrials.gov/study/'));
   }
   const page = render(clinical);
-  assert.equal((page.match(/class="project project--text-only"/g) ?? []).length, 2);
+  assert.equal((page.match(/class="project project--text-only"/g) ?? []).length, 6);
   assert.ok(!page.includes('images/research/clinical-neuraptive.png'));
   assert.ok(page.includes('NTX-001'));
   assert.ok(page.includes('View trial details on ClinicalTrials.gov'));
-  assert.ok(page.includes('images/research/clinical-thermography.jpg'));
+  assert.ok(!page.includes('images/research/clinical-thermography.jpg'));
 });
 
 test('Basic Science and Clinical Studies overview cards have no descriptive paragraphs', async () => {

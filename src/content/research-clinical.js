@@ -19,58 +19,35 @@ export default {
 
   studies: [
     {
-      title: 'PLANeT Study',
+      title: 'Surgical Tissue Donation for Peripheral Nerve Injury Research',
       principalInvestigator: 'Yusha Katie Liu, MD, PhD',
-      description: [
-        'The PLANeT (Prospective Longitudinal Assessment of Nerve Trauma) Study is a multicenter prospective cohort study for patients with traumatic brachial plexus injuries who undergo surgery. The goal is to identify the best outcome measures to use for patients with brachial plexus injuries that include a comprehensive patient perspective on function, pain, and quality of life.',
-        'If you participate in this study, we will complete surveys with you at your preoperative clinic visit, and then again at several time points after surgery. These surveys are regarding your ability to perform certain activities, any pain you experience, how you cope with your injury, and how your injury has affected your life.',
-      ],
-      // Hidden on the current site:
-      // sourceUrl: 'https://orthop.washington.edu/role-of-polyethylene-glycol-mediated-axonal-fusion-in-early-recovery-of-median-and-ulnar-nerve.html',
-      art: 'axon',
-      imageAlt: 'Conceptual nerve repair diagram',
-      caption: 'Conceptual illustration · replace with an approved figure',
+      description:
+        'The overarching goal of our basic science laboratory is to better understand the biology of peripheral nerve injury and regeneration. With participants’ consent, we collect tissue samples during scheduled nerve procedures. Samples may be nerve tissue that is frequently removed and discarded as part of the surgery, or sometimes a very small piece of muscle. In our lab, the tissue may be stained and examined under the microscope, or cells may be isolated and grown in culture. Participants choose which of these uses they agree to.',
+      descriptionLinks: {
+        'our basic science laboratory': 'https://depts.washington.edu/uwnerve/#research-basic',
+      },
+      hideVisual: true,
     },
     {
-      title: 'Mechanisms Underlying Peripheral Nerve Injury and Regeneration',
-      principalInvestigator: 'Yusha Katie Liu, MD, PhD',
-      description: [
-        'Our primary goal is to gain a deeper understanding of the biology of peripheral nerve injuries. To achieve this, we collect small samples of peripheral nerve and/or mixed nerve/muscle tissue during surgery. This is tissue that would typically be discarded, so we are utilizing something that would otherwise go to waste. We take this tissue into the lab to study further.',
-        'We aim to learn more about what happens to nerves when they are damaged, like how nerves break down, how they repair themselves, and how certain conditions like painful neuromas occur. By understanding these processes better, we can develop new treatments to help patients with nerve injuries. This study will provide valuable insights into the progression of nerve injury and recovery.',
-      ],
-      art: 'vascular',
-      imageAlt: 'Conceptual illustration of nerve injury outcomes',
-      caption: 'Conceptual illustration · replace with an approved figure',
+      title: 'Weighing Risk and Reward in Nerve Surgery',
+      principalInvestigator: 'Christopher Crowe, MD',
+      description:
+        'Nerve operations such as nerve grafting for brachial plexus injury or nerve transfer after spinal cord injury can restore function, but they also carry real risks. This project uses threshold testing to measure how much risk people with different nerve injuries will accept for a given benefit, and to identify what makes some patients more willing to take risks than others. The results will help surgeons tailor treatment discussions and explain risk in a way that fits each patient.',
+      hideVisual: true,
     },
     {
       title: 'Utility of Rehabilitation Psychology in Peripheral Nerve Injury Care',
       principalInvestigator: 'Jeffrey Friedrich, MD',
-      description: [
-        'Nerve injuries have huge impacts on people’s lives, their work, finances, and relationships. In our clinic, we seek to provide comprehensive care to the whole person and include rehabilitation psychologists as a part of our multidisciplinary team. We are conducting a study to understand the role of rehabilitation psychology in our peripheral nerve clinic. Patients who have had a nerve injury will be asked to evaluate their interactions with the rehabilitation psychologists in the clinic.',
-        'If you decide to be in this study, we will ask you to fill out a short survey with your thoughts about the role of rehabilitation psychologists in our clinic. The survey will take you about 5 minutes to complete.',
-      ],
-      art: 'nmj',
-      imageAlt: 'Conceptual illustration of sensory nerve pathways',
-      caption: 'Conceptual illustration · replace with an approved figure',
+      description:
+        "Nerve injuries can profoundly affect people's lives, work, finances, and relationships. Our clinic provides comprehensive, holistic care, and rehabilitation psychology is an integral part of our multidisciplinary team. This survey-based study aims to understand the role of rehabilitation psychology in treating patients with peripheral nerve injuries. We hope to learn which patients benefit most and which types of support are most needed.",
+      hideVisual: true,
     },
     {
-      title: 'Human Lipoaspirate for Regenerative Medicine',
-      principalInvestigator: 'Yusha Katie Liu, MD, PhD',
-      description: [
-        'Adipose tissue (fat cells) have been shown some promise in their ability to speed up the healing of other types of cells and tissues. If we can develop this into new treatments to aid in healing, patients who have sustained traumatic injuries could benefit.',
-        'If you agree to be in this study, we will ask you to allow us to collect any biological material, including cells and fluid, that was obtained through liposuction that will not be used in your surgery. This material would otherwise be thrown away. From some of the discarded cells that we collect, we would like to grow additional cells to help us further understand how these cells can help repair other damaged tissue in the future. This is called creating cell lines and these cells may grow in the lab indefinitely.',
-      ],
-      art: 'axon',
-    },
-    {
-      title: 'Cutaneous Thermography for Diagnosis of Nerve Injury and Recovery',
-      principalInvestigator: 'Yusha Katie Liu, MD, PhD',
-      description: [
-        'This study utilizes the FLIR ONE Series Thermal Imaging Camera to capture an infrared (IR) thermographic image of a limb affected by a peripheral nerve injury due to any cause, such as compression, trauma, and iatrogenic. IR imaging is a relatively quick, low-cost, no-contact method of objectively evaluating thermal differences present in a body part affected by peripheral neuropathy. We are investigating the utility of thermal imaging in diagnosing peripheral nerve injury and recovery.',
-        'If you agree to participate in this research study, a physician or research coordinator will use the FLIR ONE camera to scan your limb during your clinic visit at Harborview Medical Center. Using the camera will only add about 10 minutes to your clinic visit. We will take images again when you have scheduled clinic visits up to 1 year after your first FLIR imaging session. The investigators will analyze the photos to monitor changes in skin temperature, which may indicate healing of the affected nerve. We will collect information from your medical records such as the type of injury you had, history of other injuries, demographic information, medical history, and the results of other nerve tests you’ve had.',
-      ],
-      image: 'images/research/clinical-thermography.jpg',
-      imageAlt: 'Cutaneous Thermography for Diagnosis of Nerve Injury and Recovery',
+      title: 'Clinical and Electrodiagnostic Outcomes of Neurectomy for Spasticity',
+      principalInvestigator: 'Christopher Crowe, MD',
+      description:
+        'This grant-supported group of studies looks at how neurectomy procedures, such as hyperselective neurectomy, work and how well they help patients with spasticity and related muscle overactivity after an upper motor neuron injury. The projects range from measuring nerve and muscle activity after neurectomy, including whether and how the nerve regrows, to how patients understand and describe their condition and treatment.',
+      hideVisual: true,
     },
   ],
 
