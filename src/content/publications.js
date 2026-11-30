@@ -1,7 +1,7 @@
 // Publications page (#publications)
 // Publications supplied by the lab, ordered newest to oldest using publication dates.
 // Author initials follow the submitted citations; professional degree suffixes are omitted.
-// The accepted manuscript has no PubMed link yet.
+// Accepted and submitted manuscripts are labeled explicitly; published papers link to PubMed or the journal.
 
 export default {
   banner: {
@@ -21,10 +21,31 @@ export default {
     },
     {
       year: "2026",
+      authors: "Pino PA, Crowe CS, Sullivan M, Upper Extremity Spasticity Working Group, Rhee PC",
+      title: "Establishing a Framework for the Surgical Management of Spastic Elbow Deformities: A Delphi Study",
+      journal: "J Hand Surg Eur Vol (submitted)",
+      status: "Submitted for publication",
+    },
+    {
+      year: "2026",
       authors: "Vu SH, Lutgens J, Manolopoulos KR, Katt S, Smith SM, Bunnell AE, Liu YK",
       title: "Therapeutic uses of surface electromyography for rehabilitation: An emerging tool across clinical applications",
       journal: "PM&R (online ahead of print)",
       pmid: "42730966",
+    },
+    {
+      year: "2026",
+      authors: "Chen CJ, Zlotolow DA, Crowe CS, Park E, Kozin SH",
+      title: "Concordance and Discordance of Intraoperative Nerve Root Findings in Brachial Plexus Birth Injury",
+      journal: "J Pediatr Orthop, 46(10):e1045–e1051",
+      pmid: "42750340",
+    },
+    {
+      year: "2026",
+      authors: "Crowe CS, Williams N, Weingrad Z, Zlotolow DA, Kozin SH, Park E",
+      title: "Extensor Carpi Ulnaris to Extensor Carpi Radialis Brevis Tendon Transfer in Pediatric Patients with Cerebral Palsy",
+      journal: "Plast Reconstr Surg, 158(3):437–444",
+      pmid: "41364464",
     },
     {
       year: "2026",
@@ -63,6 +84,13 @@ export default {
     },
     {
       year: "2026",
+      authors: "Zlotolow DA, Chen CJ, Crowe CS, Park E, Kozin SH",
+      title: "A novel intraoperative classification for brachial plexus birth injury based on operative findings in 162 patients",
+      journal: "J Hand Surg Eur Vol, 51(4):499–508",
+      pmid: "41355077",
+    },
+    {
+      year: "2026",
       authors: "Blum E, Wright DJ, Liu YK, Dy CJ",
       title: "Current gaps and future directions in brachial plexus, upper-extremity and lower-extremity nerve injuries (Nerve SPACE 2025)",
       journal: "J Hand Surg Glob Online, 8(2):100935",
@@ -84,6 +112,13 @@ export default {
     },
     {
       year: "2025",
+      authors: "Strother CRC, Crowe CS, Zelenski ZA, Bishop AT, Spinner RJ, Shin AY",
+      title: "Unrecognized Distal Biceps Rupture Associated with Brachial Plexus Injury: A Report of 2 Cases",
+      journal: "JBJS Case Connect, 15(3):e24",
+      pmid: "40674459",
+    },
+    {
+      year: "2025",
       authors: "Dy CJ, DeMartini SJ, Sane E, Brogan DM, PLANeT Study Group",
       title: "Accuracy and reliability of video-based range-of-motion assessments in post-reconstruction brachial plexus patients",
       journal: "JB JS Open Access, 10(2):e25.00012",
@@ -98,10 +133,24 @@ export default {
     },
     {
       year: "2025",
+      authors: "Crowe CS, Rhee PC, Leclercq C",
+      title: "Comprehensive Examination of Upper-Extremity Spasticity",
+      journal: "J Hand Surg Am, S0363-5023(25)00196-0",
+      pmid: "40576600",
+    },
+    {
+      year: "2025",
       authors: "Crowe CS, Liu YK, Curtin CM, Hentz VR, Kozin SH, Fox IK, Berger MJ",
       title: "Surgical strategies for functional upper extremity reconstruction after spinal cord injury",
       journal: "Muscle Nerve, 71(5):802–815",
       pmid: "39936248",
+    },
+    {
+      year: "2025",
+      authors: "Bertelli JA, Crowe CS, Tahir M, Ghizoni MF",
+      title: "Preserved Finger Flexion in Brachial Plexus Total Lesion: A Study of 16 Cases Among 989 Surgical Patients",
+      journal: "J Hand Surg Am, S0363-5023(24)00612-9",
+      pmid: "39772344",
     },
     {
       year: "2024",
@@ -112,10 +161,38 @@ export default {
     },
     {
       year: "2024",
+      authors: "Crowe CS, Spinner RJ, Shin AY",
+      title: "Global trends and outcomes of nerve transfers for treatment of adult brachial plexus injuries",
+      journal: "J Hand Surg Eur Vol, 49(9):1147–1156",
+      pmid: "38372245",
+    },
+    {
+      year: "2024",
       authors: "Liu Y, Fox PM",
       title: "The role of electrical stimulation in peripheral nerve regeneration: current evidence and future directions",
       journal: "J Hand Surg Glob Online, 6(5):718–721",
       pmid: "39381378",
+    },
+    {
+      year: "2024",
+      authors: "Bardwell A, Crowe CS, Rhee PC",
+      title: "Limb spasticity and telemedicine consultation for reconstructive surgery: patient perspectives of surgical assessment",
+      journal: "J Osteopath Med, 124(9):393–397",
+      pmid: "38501736",
+    },
+    {
+      year: "2024",
+      authors: "Pino PA, Crowe CS, Wu KY, Rhee PC",
+      title: "Combined Wrist Extensor Tenodesis and Tendon Transfers for Severe Spastic Flexed Wrist Deformity: Surgical Technique and Case Series",
+      journal: "Tech Hand Up Extrem Surg, 28(3):154–159",
+      pmid: "38547039",
+    },
+    {
+      year: "2024",
+      authors: "Bertelli JA, Crowe CS",
+      title: "Extensor Carpi Radialis Brevis Tendon Transfer for Thumb and Finger Flexion Reconstruction after Failed Extensor Carpi Radialis Brevis Motor Branch Transfer in a Tetraplegic Patient",
+      journal: "J Hand Surg Asian Pac Vol, 29(4):365–369",
+      pmid: "39005185",
     },
     {
       year: "2024",
@@ -125,6 +202,13 @@ export default {
       pmid: "37646277",
     },
     {
+      year: "2024",
+      authors: "Bertelli JA, Shah HR, Crowe CS",
+      title: "Anconeus Muscle Transfer to Correct or Prevent Wrist Radial Deviation in Radial and Posterior Interosseous Nerve Injuries",
+      journal: "J Hand Surg Am, S0363-5023(23)00644-5",
+      pmid: "38219087",
+    },
+    {
       year: "2023",
       authors: "Mauch JT, Kao DS, Friedly JL, Liu Y",
       title: "Targeted muscle reinnervation and regenerative peripheral nerve interfaces for pain prophylaxis and treatment: a systematic review",
@@ -132,11 +216,60 @@ export default {
       pmid: "36965013",
     },
     {
+      year: "2023",
+      authors: "Crowe CS, Pino PA, Rhee PC, Upper Extremity Working Group",
+      title: "Expert Consensus on the Surgical Evaluation and Management of Upper Extremity Spasticity in Adults",
+      journal: "J Hand Surg Eur Vol, 48(10):986–997",
+      pmid: "37717178",
+    },
+    {
+      year: "2023",
+      authors: "Crowe CS, Pulos N, Spinner RJ, Bishop AT, Wigle DA, Shin AY",
+      title: "The Diagnostic Utility of Inspiratory-Expiratory Radiography for the Assessment of Phrenic Nerve Palsy Associated with Brachial Plexus Injury",
+      journal: "Acta Neurochir (Wien), 165(9):2589–2596",
+      pmid: "37198276",
+    },
+    {
+      year: "2023",
+      authors: "Yu JL, Crowe CS, Lipira AB, Sood RF",
+      title: "Lower extremity nerve transfers: an under-appreciated reconstructive approach",
+      journal: "Plast Aesthet Res, 10:14",
+      url: "https://doi.org/10.20517/2347-9264.2022.71",
+    },
+    {
+      year: "2023",
+      authors: "Crowe CS, Shin AY, Pulos NA",
+      title: "Iatrogenic Nerve Injuries of the Upper Extremity: A Critical Analysis Review",
+      journal: "JBJS Rev, 11(1)",
+      pmid: "36722824",
+    },
+    {
+      year: "2022",
+      authors: "Janes LE, Crowe CS, Shah N, Sasson D, Ko JH",
+      title: "Alternative Nerve Transfer for Shoulder Function: Thoracodorsal and Medial Triceps to Anterior Axillary Nerve",
+      journal: "Plast Reconstr Surg Glob Open, 10(10):e4614",
+      pmid: "36299819",
+    },
+    {
+      year: "2022",
+      authors: "Crowe CS, Pulos BP, Spinner RJ, Shin AY",
+      title: "Respiratory Failure after Supraclavicular Nerve Block in a Patient with a Contralateral Brachial Plexus Injury",
+      journal: "JBJS Case Connect, 12(4):e22",
+      pmid: "36206361",
+    },
+    {
       year: "2022",
       authors: "Liu Y, Silva RML, Friedrich JB, Kao DS, Mourad PD, Bunnell AE",
       title: "Surface electromyography-driven therapeutic gaming for rehabilitation of upper extremity weakness: a pilot study",
       journal: "Plast Reconstr Surg, 150(1):125–131",
       pmid: "35544314",
+    },
+    {
+      year: "2022",
+      authors: "Crowe CS, Mosca VS, Osorio M, Lewis S, Tse RW",
+      title: "Partial tibial nerve transfer for foot drop from deep peroneal palsy: Lessons from three pediatric cases",
+      journal: "Microsurgery, 42(1):71–75",
+      pmid: "32961004",
     },
     {
       year: "2021",
@@ -180,6 +313,13 @@ export default {
       title: "Shoulder release and tendon transfer following neonatal brachial plexus palsy: gains, losses, and midline function",
       journal: "Plast Reconstr Surg, 146(2):321–331",
       pmid: "32740582",
+    },
+    {
+      year: "2015",
+      authors: "Crowe CS, Liao J, Curtin C",
+      title: "Optical Biopsy of Peripheral Nerve Using Confocal Laser Endomicroscopy: A New Tool for Nerve Surgeons?",
+      journal: "Arch Plast Surg, 42(5):626–629",
+      pmid: "26430636",
     },
   ],
 };
