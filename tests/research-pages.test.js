@@ -62,7 +62,9 @@ test('requested clinical source links and study numbers stay removed', () => {
 
 test('Clinical Studies separates active clinical trials from other studies without duplication', () => {
   const page = render(clinical);
-  assert.ok(page.includes('Clinical Studies'));
+  assert.ok(page.includes('RESEARCH'));
+  assert.ok(page.includes('CLINICAL STUDIES'));
+  assert.ok(!page.includes('<h1 class="display">Clinical Studies</h1>'));
   assert.ok(page.includes('Active Clinical Trials'));
   assert.equal(clinical.studies.length, 5);
   assert.equal(clinical.activeTrials.length, 3);
