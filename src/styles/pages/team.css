@@ -277,6 +277,10 @@
 .clinical-pi-section .member-card:nth-child(7) {
   grid-column: 6 / span 2;
 }
+/* Katie uses her individual portrait; align her eyes and headroom with the other PI cards. */
+.clinical-pi-section .portrait img[src$="clinical-pis/katie-liu.webp"] {
+  object-position: center 10%;
+}
 .clinical-pi-section .member-role {
   margin-bottom: 10px;
 }
