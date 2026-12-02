@@ -3,17 +3,25 @@ import { PageBanner } from '../components/page-banner.js';
 import content from '../content/publications.js';
 import { ArrowIcon } from '../components/arrow-icon.js';
 
-// Underline lab PI and PLANeT Study Group author citations while keeping all author text HTML-escaped.
+// Clinical PI citation names, including Katie's alternate published initials.
+// Keep the PLANeT Study Group underlined as requested.
+const clinicalAuthorClasses = new Map([
+  ['Liu YK', 'pub-katie'],
+  ['Liu Y', 'pub-katie'],
+  ['Crowe CS', 'pub-crowe'],
+  ['Friedrich JB', 'pub-pi'],
+  ['Bunnell AE', 'pub-pi'],
+  ['Grannan BL', 'pub-pi'],
+  ['Smith SM', 'pub-pi'],
+  ['Morean WM', 'pub-pi'],
+  ['PLANeT Study Group', 'pub-crowe'],
+]);
+
 export function FormatAuthors(authors) {
-  return authors.split(/\b(Liu YK|Liu Y|Crowe CS|PLANeT Study Group)\b/g).map((part) =>
-    part === 'Liu YK' || part === 'Liu Y'
-      ? html`<u class="pub-katie">${part}</u>`
-      : part === 'Crowe CS'
-        ? html`<u class="pub-crowe">${part}</u>`
-        : part === 'PLANeT Study Group'
-          ? html`<u class="pub-crowe">${part}</u>`
-          : part
-  );
+  return authors.split(/\b(Liu YK|Liu Y|Crowe CS|Friedrich JB|Bunnell AE|Grannan BL|Smith SM|Morean WM|PLANeT Study Group)\b/g).map(part => {
+    const className = clinicalAuthorClasses.get(part);
+    return className ? html`<u class="${className}">${part}</u>` : part;
+  });
 }
 
 function PublicationCard(pub) {

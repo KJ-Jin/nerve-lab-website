@@ -84,3 +84,16 @@ test('Every Crowe and PLANeT author citation is underlined', () => {
     assert.equal(page.split(name).length - 1, count);
   }
 });
+
+test('All clinical PI citations are underlined without changing other authors', () => {
+  const names = ['Friedrich JB', 'Bunnell AE', 'Grannan BL', 'Smith SM', 'Morean WM'];
+  const page = String(PublicationsPage());
+  for (const name of names) {
+    const expected = publicationsContent.publications.filter(p => p.authors.split(', ').includes(name)).length;
+    assert.equal(page.split('<u class="pub-pi">' + name + '</u>').length - 1, expected);
+  }
+  const sample = String(html`<span>${FormatAuthors('Friedrich JB, Bunnell AE, Grannan BL, Smith SM, Morean WM, Smith AB, Dy CJ')}</span>`);
+  for (const name of names) assert.ok(sample.includes('<u class="pub-pi">' + name + '</u>'));
+  assert.ok(sample.includes(', Smith AB, Dy CJ'));
+  assert.ok(!sample.includes('<u class="pub-pi">Smith AB</u>'));
+});
