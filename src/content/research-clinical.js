@@ -78,8 +78,8 @@ export default {
       principalInvestigator: 'Yusha Katie Liu, MD, PhD',
       description:
         'Adipose (fat) tissue contains stem cells that show promise for promoting the healing of other cells and tissues. In this study, with participants’ consent, we collect the fluid removed during a scheduled liposuction procedure that would otherwise be discarded. In our basic science laboratory, we isolate adipose-derived stem cells from this fluid and grow them in cell culture. We then study their potential to promote regeneration. Our goal is to develop new treatments to accelerate recovery after peripheral nerve injuries.',
-      image: 'images/research/clinical-admsc-culture.webp',
-      imageAlt: 'Fluorescence microscopy of cultured adipose-derived stem cells in green and blue.',
+      image: 'images/research/clinical-admsc-svf.jpg',
+      imageAlt: 'Fluorescence microscopy of adipose-derived stromal vascular fraction cells with CD105 and CD34 staining and a 100 µm scale bar.',
     },
   ],
 

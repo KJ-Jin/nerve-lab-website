@@ -143,7 +143,7 @@ test('Four additional clinical research projects display in order with their req
   const imagePaths = [
     'images/research/clinical-thermography-2026.webp',
     'images/research/clinical-planet.webp',
-    'images/research/clinical-admsc-culture.webp',
+    'images/research/clinical-admsc-svf.jpg',
   ];
   assert.deepEqual([additional[0].image, additional[2].image, additional[3].image], imagePaths);
   for (const image of imagePaths) {
