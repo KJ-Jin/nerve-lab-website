@@ -10,6 +10,7 @@ const clinicalAuthorClasses = new Map([
   ['Liu Y', 'pub-katie'],
   ['Crowe CS', 'pub-crowe'],
   ['Friedrich JB', 'pub-pi'],
+  ['Friedrich J', 'pub-pi'],
   ['Bunnell AE', 'pub-pi'],
   ['Grannan BL', 'pub-pi'],
   ['Smith SM', 'pub-pi'],
@@ -18,7 +19,7 @@ const clinicalAuthorClasses = new Map([
 ]);
 
 export function FormatAuthors(authors) {
-  return authors.split(/\b(Liu YK|Liu Y|Crowe CS|Friedrich JB|Bunnell AE|Grannan BL|Smith SM|Morean WM|PLANeT Study Group)\b/g).map(part => {
+  return authors.split(/\b(Liu YK|Liu Y|Crowe CS|Friedrich JB|Friedrich J|Bunnell AE|Grannan BL|Smith SM|Morean WM|PLANeT Study Group)\b/g).map(part => {
     const className = clinicalAuthorClasses.get(part);
     return className ? html`<u class="${className}">${part}</u>` : part;
   });

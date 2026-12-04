@@ -20,6 +20,13 @@ export default {
       linkLabel: "View article PDF",
     },
     {
+      year: "In press",
+      authors: "Wang F, Kneib C, Friedrich JB",
+      title: "Tendon transfers for low median nerve palsy",
+      journal: "In: Hunt T, Hammert W, eds. Operative Techniques in Orthopedic Surgery, 3rd ed. Lippincott, Williams & Wilkins.",
+      status: "In press",
+    },
+    {
       year: "2026",
       authors: "Pino PA, Crowe CS, Sullivan M, Upper Extremity Spasticity Working Group, Rhee PC",
       title: "Establishing a Framework for the Surgical Management of Spastic Elbow Deformities: A Delphi Study",
@@ -165,6 +172,13 @@ export default {
       title: "Pain interference prior to and 1 year after surgery for adult traumatic brachial plexus injury",
       journal: "J Hand Surg Am, 49(12):1196–1202",
       pmid: "39297827",
+    },
+    {
+      year: "2024",
+      authors: "Christy M, Dy CJ, Friedrich J, PLANeT Study Group",
+      title: "Are Patients With Adult Traumatic Brachial Plexus Injuries Satisfied With Their Appearance?",
+      journal: "J Hand Surg Am, 49(11):1068–1077",
+      pmid: "38980234",
     },
     {
       year: "2024",
