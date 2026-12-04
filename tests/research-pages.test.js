@@ -236,8 +236,13 @@ test('Basic Science and Clinical Studies overview cards have no descriptive para
   const { ResearchPage } = await import('../src/pages/research.js');
   const overview = String(ResearchPage());
   assert.equal((overview.match(/class="research-area-link"/g) ?? []).length, 2);
-  assert.ok(overview.includes('Explore basic science'));
-  assert.ok(overview.includes('Explore clinical studies'));
+  assert.ok(overview.includes('<h2 class="eyebrow research-areas-heading">EXPLORE OUR WORK</h2>'));
+  assert.ok(!overview.includes('>Projects</h2>'));
+  assert.ok(overview.includes('<h3>Basic Science Projects</h3>'));
+  assert.ok(overview.includes('<h3>Clinical Studies</h3>'));
+  assert.equal((overview.match(/class="research-area-action">Learn more /g) ?? []).length, 2);
+  assert.ok(overview.includes('href="#research-basic"'));
+  assert.ok(overview.includes('href="#research-clinical"'));
   assert.ok(!overview.includes('Mechanisms of peripheral nerve regeneration, Schwann cell biology, and neuromuscular junction preservation.'));
   assert.ok(!overview.includes('Patient-oriented research and clinical trials on nerve injury and functional recovery.'));
   const grid = overview.slice(overview.indexOf('class="research-area-grid"'));

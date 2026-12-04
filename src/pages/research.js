@@ -3,7 +3,7 @@ import { PageBanner } from '../components/page-banner.js';
 import content from '../content/research.js';
 import { ArrowIcon } from '../components/arrow-icon.js';
 
-/** #research — overview text plus links to the three research areas. */
+/** #research — overview text plus links to the two research areas. */
 export function ResearchPage() {
   const { banner, overview, areas } = content;
 
@@ -17,8 +17,7 @@ export function ResearchPage() {
 
     <section class="research-areas">
       <div class="shell">
-        <div class="eyebrow">${areas.eyebrow}</div>
-        <h2 class="section-title">${areas.title}</h2>
+        <h2 class="eyebrow research-areas-heading">${areas.title}</h2>
         <div class="research-area-grid">
           ${areas.items.map((area, i) => html`
             <a class="research-area-link" href="${area.href}">

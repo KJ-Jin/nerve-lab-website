@@ -16,17 +16,16 @@ export default {
   },
 
   areas: {
-    eyebrow: 'EXPLORE OUR WORK',
-    title: 'Projects',
+    title: 'EXPLORE OUR WORK',
     items: [
       {
-        title: 'Basic Science',
-        linkText: 'Explore basic science',
+        title: 'Basic Science Projects',
+        linkText: 'Learn more',
         href: '#research-basic',
       },
       {
         title: 'Clinical Studies',
-        linkText: 'Explore clinical studies',
+        linkText: 'Learn more',
         href: '#research-clinical',
       },
     ],
