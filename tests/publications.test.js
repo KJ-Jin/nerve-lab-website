@@ -7,21 +7,21 @@ import { html } from '../src/lib/html.js';
 
 test('all selected publications appear in reverse chronological order', () => {
   const { publications } = publicationsContent;
-  assert.equal(publications.length, 44);
+  assert.equal(publications.length, 47);
   assert.equal(publications[0].year, 'Accepted');
   assert.equal(publications[0].title, 'Sonographic appearance of peri-procedural popliteal fossa nerve injuries');
   const years = publications.slice(1).map(p => Number(p.year));
   assert.deepEqual(years, [...years].sort((a,b) => b-a));
-  assert.equal(publications.filter(p => p.pmid).length, 40);
-  assert.equal(new Set(publications.map(p => p.pmid).filter(Boolean)).size, 40);
+  assert.equal(publications.filter(p => p.pmid).length, 43);
+  assert.equal(new Set(publications.map(p => p.pmid).filter(Boolean)).size, 43);
 });
 
 test('all linked publications show a working destination, with no invented accepted PMID', () => {
   const { publications } = publicationsContent;
   const html = String(PublicationsPage());
-  assert.equal((html.match(/class="publication"/g) || []).length, 42);
+  assert.equal((html.match(/class="publication"/g) || []).length, 45);
   assert.equal((html.match(/class="publication publication--accepted"/g) || []).length, 2);
-  assert.equal((html.match(/View on PubMed/g) || []).length, 40);
+  assert.equal((html.match(/View on PubMed/g) || []).length, 43);
   assert.ok(html.includes('https://doi.org/10.1080/17538068.2021.1994826'));
   assert.ok(html.includes('Accepted for publication'));
   assert.ok(!publications[0].pmid);
@@ -96,4 +96,20 @@ test('All clinical PI citations are underlined without changing other authors', 
   for (const name of names) assert.ok(sample.includes('<u class="pub-pi">' + name + '</u>'));
   assert.ok(sample.includes(', Smith AB, Dy CJ'));
   assert.ok(!sample.includes('<u class="pub-pi">Smith AB</u>'));
+});
+
+
+test('Three additional PubMed papers underline Bunnell and Grannan where listed', () => {
+  const { publications } = publicationsContent;
+  const page = String(PublicationsPage());
+  for (const pmid of ['43017650', '31452215', '30293624']) {
+    const matches = publications.filter(p => p.pmid === pmid);
+    assert.equal(matches.length, 1);
+    assert.ok(matches[0].authors.split(', ').includes('Bunnell AE'));
+    const start = page.indexOf('href="https://pubmed.ncbi.nlm.nih.gov/' + pmid + '/"');
+    assert.ok(start >= 0);
+    const card = page.slice(start, page.indexOf('</a>', start));
+    assert.ok(card.includes('<u class="pub-pi">Bunnell AE</u>'));
+    if (pmid === '43017650') assert.ok(card.includes('<u class="pub-pi">Grannan BL</u>'));
+  }
 });

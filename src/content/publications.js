@@ -28,6 +28,13 @@ export default {
     },
     {
       year: "2026",
+      authors: "Herron JA, Cho H, Robert-Gonzalez A, Bahadori-Nejad M, Wohns N, Friedman GN, Fu J, Bi P, D'Souza S, Anderson A, Wright DR, Bunnell AE, Mazwi N, Perlmutter SI, Creutzfeldt CJ, Tirschwell DL, Klein E, Weaver KE, Grannan BL, Ko AL, Moritz CT, Cramer SC, Ojemann JG",
+      title: "Single Center, Single-Group Trial to Evaluate the Safety and Feasibility of 50 Hz Stimulation to Enhance Stroke Recovery of Upper Limb Function: The Motor Recovery Through Plasticity-Inducing Cortical Stimulation Open-Loop Protocol",
+      journal: "Neurosurg Pract, 7(6):e000323",
+      pmid: "43017650",
+    },
+    {
+      year: "2026",
       authors: "Vu SH, Lutgens J, Manolopoulos KR, Katt S, Smith SM, Bunnell AE, Liu YK",
       title: "Therapeutic uses of surface electromyography for rehabilitation: An emerging tool across clinical applications",
       journal: "PM&R (online ahead of print)",
@@ -313,6 +320,20 @@ export default {
       title: "Shoulder release and tendon transfer following neonatal brachial plexus palsy: gains, losses, and midline function",
       journal: "Plast Reconstr Surg, 146(2):321–331",
       pmid: "32740582",
+    },
+    {
+      year: "2019",
+      authors: "Impastato DM, Impastato KA, Dabestani P, Ko JH, Bunnell AE",
+      title: "Prognostic value of needle electromyography in traumatic brachial plexus injury",
+      journal: "Muscle Nerve, 60(5):595–597",
+      pmid: "31452215",
+    },
+    {
+      year: "2018",
+      authors: "Bunnell AE, Kao DS",
+      title: "Planning Interventions to Treat Brachial Plexopathies",
+      journal: "Phys Med Rehabil Clin N Am, 29(4):689–700",
+      pmid: "30293624",
     },
     {
       year: "2015",
