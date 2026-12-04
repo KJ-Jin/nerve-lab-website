@@ -67,23 +67,25 @@ test('requested clinical source links and study numbers stay removed', () => {
   assert.ok(!render(basic).includes('class="project-index"'));
 });
 
-test('Clinical Studies keeps the eight requested projects before the industry-funded trials', () => {
+test('Clinical Studies keeps the nine requested projects before the industry-funded trials', () => {
   const page = render(clinical);
   const titles = [
     'Surgical Tissue Donation for Peripheral Nerve Injury Research',
     'Weighing Risk and Reward in Nerve Surgery',
     'Utility of Rehabilitation Psychology in Peripheral Nerve Injury Care',
+    'Nerve Transfers for Postoperative C5 Palsy',
     'Clinical and Electrodiagnostic Outcomes of Neurectomy for Spasticity',
   ];
   const investigators = [
     'Yusha Katie Liu, MD, PhD',
     'Christopher Crowe, MD',
     'Jeffrey Friedrich, MD',
+    'Benjamin Grannan, MD',
     'Christopher Crowe, MD',
   ];
-  assert.deepEqual(clinical.studies.slice(0,4).map(s => s.title), titles);
-  assert.deepEqual(clinical.studies.slice(0,4).map(s => s.principalInvestigator), investigators);
-  assert.ok(clinical.studies.slice(0,4).every(s => s.hideVisual), 'Keep existing four projects text-only');
+  assert.deepEqual(clinical.studies.slice(0,5).map(s => s.title), titles);
+  assert.deepEqual(clinical.studies.slice(0,5).map(s => s.principalInvestigator), investigators);
+  assert.ok(clinical.studies.slice(0,5).every(s => s.hideVisual), 'Keep first five projects text-only');
   assert.ok(page.includes('RESEARCH'));
   assert.ok(page.includes('CLINICAL STUDIES'));
   assert.ok(!page.includes('<h1 class="display">Clinical Studies</h1>'));
@@ -97,13 +99,13 @@ test('Clinical Studies keeps the eight requested projects before the industry-fu
   for (let i = 1; i < titles.length; i++) {
     assert.ok(page.indexOf(titles[i-1]) < page.indexOf(titles[i]), 'Wrong clinical study order');
   }
-  assert.ok(page.indexOf(titles[3]) < page.indexOf('active-trials-heading'));
+  assert.ok(page.indexOf(titles[4]) < page.indexOf('active-trials-heading'));
   assert.ok(page.indexOf('active-trials-heading') < page.indexOf(clinical.activeTrials[0].title));
   assert.ok(page.indexOf(clinical.activeTrials[1].title) > page.indexOf('active-trials-heading'));
   assert.ok(!page.includes('class="collaborator-section"'));
   assert.ok(page.includes('class="active-trials-divider"'));
-  assert.equal((page.match(/class="project(?: project--text-only)?"/g) || []).length, 11);
-  assert.equal((page.match(/class="project project--text-only"/g) || []).length, 8);
+  assert.equal((page.match(/class="project(?: project--text-only)?"/g) || []).length, 12);
+  assert.equal((page.match(/class="project project--text-only"/g) || []).length, 9);
   assert.ok(!page.includes('Cutaneous Thermography for Diagnosis of Nerve Injury and Recovery'));
   assert.ok(!page.includes('images/research/clinical-thermography.jpg'));
   assert.ok(page.includes('PLANeT (Prospective Longitudinal Assessment of Nerve Trauma) Study'));
@@ -114,20 +116,20 @@ test('Clinical Studies keeps the eight requested projects before the industry-fu
   assert.ok(clinical.studies[0].description.includes('Participants choose which of these uses they agree to.'));
   assert.ok(clinical.studies[1].description.includes('threshold testing'));
   assert.ok(clinical.studies[2].description.includes('survey-based study'));
-  assert.ok(clinical.studies[3].description.includes('hyperselective neurectomy'));
+  assert.ok(clinical.studies[4].description.includes('hyperselective neurectomy'));
 });
 
 test('Four additional clinical research projects display in order with their requested photos and investigator roles', async () => {
   const { readFileSync } = await import('node:fs');
   const page = render(clinical);
-  const additional = clinical.studies.slice(4);
+  const additional = clinical.studies.slice(5);
   const expectedTitles = [
     'Cutaneous Thermography Imaging for Nerve Injury and Recovery',
     'Ultrasound Assessment of Nerves After Decompression',
     'Patient Reported Outcome Measures for Brachial Plexus Injuries',
     'Adipose-Derived Stem Cells from Discarded Lipoaspirate for Regenerative Medicine Research',
   ];
-  assert.equal(clinical.studies.length, 8);
+  assert.equal(clinical.studies.length, 9);
   assert.deepEqual(additional.map(s => s.title), expectedTitles);
   assert.deepEqual(additional.map(s => s.principalInvestigator), [
     'Yusha Katie Liu, MD, PhD',
@@ -225,7 +227,7 @@ test('All three industry-funded clinical trials use text-only sponsor cards', ()
     assert.ok(trial.trialUrl.startsWith('https://clinicaltrials.gov/study/'));
   }
   const page = render(clinical);
-  assert.equal((page.match(/class="project project--text-only"/g) ?? []).length, 8);
+  assert.equal((page.match(/class="project project--text-only"/g) ?? []).length, 9);
   assert.ok(!page.includes('images/research/clinical-neuraptive.png'));
   assert.ok(page.includes('NTX-001'));
   assert.ok(page.includes('View trial details on ClinicalTrials.gov'));
@@ -344,4 +346,16 @@ test('Research overview hyperlinks the two named institutions without changing t
   }
   assert.equal((paragraph.match(/<a /g) || []).length, 2);
   assert.equal(paragraph.replace(/<\/?a\b[^>]*>/g, ''), content.overview.text.join('\n\n'));
+});
+
+
+test('C5 palsy study follows rehabilitation psychology and uses the provided PI and description', () => {
+  const study = {"title":"Nerve Transfers for Postoperative C5 Palsy","principalInvestigator":"Benjamin Grannan, MD","description":"Postoperative C5 palsy is an underrecognized complication of cervical spine surgery that can cause severe weakness in the shoulder and arm, which does not always recover spontaneously. Our nerve institute performs nerve transfers to help restore motor function in these patients. This study follows patients over time to understand how C5 palsy typically presents, which risk and prognostic factors influence recovery, and how patients do after nerve transfer surgery.","hideVisual":true};
+  assert.deepEqual(clinical.studies[3], study);
+  assert.equal(clinical.studies[2].title, 'Utility of Rehabilitation Psychology in Peripheral Nerve Injury Care');
+  assert.equal(clinical.studies[4].title, 'Clinical and Electrodiagnostic Outcomes of Neurectomy for Spasticity');
+  const page = render(clinical);
+  assert.ok(page.includes(study.title));
+  assert.ok(page.includes(study.principalInvestigator));
+  assert.ok(page.includes(study.description));
 });

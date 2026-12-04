@@ -43,6 +43,12 @@ export default {
       hideVisual: true,
     },
     {
+      title: 'Nerve Transfers for Postoperative C5 Palsy',
+      principalInvestigator: 'Benjamin Grannan, MD',
+      description: 'Postoperative C5 palsy is an underrecognized complication of cervical spine surgery that can cause severe weakness in the shoulder and arm, which does not always recover spontaneously. Our nerve institute performs nerve transfers to help restore motor function in these patients. This study follows patients over time to understand how C5 palsy typically presents, which risk and prognostic factors influence recovery, and how patients do after nerve transfer surgery.',
+      hideVisual: true,
+    },
+    {
       title: 'Clinical and Electrodiagnostic Outcomes of Neurectomy for Spasticity',
       principalInvestigator: 'Christopher Crowe, MD',
       description:

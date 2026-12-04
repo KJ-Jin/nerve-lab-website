@@ -78,6 +78,11 @@ export default {
     },
     {
       date: 'JUNE 2026',
+      title: 'Dr. Liu awarded NIH grant to examine surface EMG-driven rehabilitation for nerve injury',
+      description: 'Dr. Yusha Katie Liu received an NIH early career R03 grant through the National Center for Medical Rehabilitation Research to conduct a two-center randomized clinical trial using surface EMG biofeedback to accelerate functional recovery after peripheral nerve surgery.',
+    },
+    {
+      date: 'JUNE 2026',
       title: 'NIH funding supports collaborative neuroma research',
       description: 'Dr. Aakanksha Jain received an NIH R03 grant through the HEAL Initiative. This funding supports a collaboration with Dr. Katie Liu examining the role of T cells in painful human neuromas.',
     },
@@ -117,6 +122,11 @@ export default {
       title: 'UW ISCRM introduces Dr. Yusha Katie Liu',
       description: 'A profile feature through the UW Institute for Stem Cell and Regenerative Medicine highlights Dr. Liu’s surgeon-scientist career and the research directions of her new laboratory.',
       url: 'https://iscrm.uw.edu/welcome-yusha-katie-liu/',
+    },
+    {
+      date: 'JANUARY 2023',
+      title: 'Dr. Grannan is named 2023 Neurosurgeon Research Career Development Program Scholar',
+      description: 'Dr. Benjamin Grannan has been selected to receive a highly competitive K12 award funded by the National Institutes of Health. This premier career development grant supports top early-career academic neurosurgeons nationwide as they establish independent, high-impact research programs.',
     },
   ],
 };

@@ -112,13 +112,13 @@ test('June 2026 Crowe teaching award and Jain neuroma grant appear in chronologi
   const i1 = titles.indexOf('Dr. Crowe honored with Educator of the Year award');
   const i2 = titles.indexOf('NIH funding supports collaborative neuroma research');
   assert.equal(i1, 2);
-  assert.equal(i2, 3);
+  assert.equal(i2, 4);
   assert.equal(newsContent.news[i1].date, 'JUNE 2026');
   assert.equal(newsContent.news[i2].date, 'JUNE 2026');
   assert.ok(!('url' in newsContent.news[i1]), 'Do not invent an external Read More link');
   assert.ok(!('url' in newsContent.news[i2]), 'Do not invent an external Read More link');
-  assert.equal(newsContent.news[4].date, 'MAY 2026');
-  assert.equal(newsContent.news[5].date, 'FEBRUARY 2026');
+  assert.equal(newsContent.news[5].date, 'MAY 2026');
+  assert.equal(newsContent.news[6].date, 'FEBRUARY 2026');
 });
 
 test('News photo carousel stays hidden until real event photos with captions exist', async () => {
@@ -290,4 +290,20 @@ test('Updated News entries retain their dates, Read More URLs, and chronological
   const markup = String(NewsPage());
   assert.ok(markup.includes('MAY 2026'));
   assert.ok(markup.includes('OCTOBER 2024'));
+});
+
+
+test('New NIH awards appear in the requested order with supplied descriptions', () => {
+  const entries = newsContent.news;
+  const page = String(NewsPage());
+  const liu = {"date":"JUNE 2026","title":"Dr. Liu awarded NIH grant to examine surface EMG-driven rehabilitation for nerve injury","description":"Dr. Yusha Katie Liu received an NIH early career R03 grant through the National Center for Medical Rehabilitation Research to conduct a two-center randomized clinical trial using surface EMG biofeedback to accelerate functional recovery after peripheral nerve surgery."};
+  const grannan = {"date":"JANUARY 2023","title":"Dr. Grannan is named 2023 Neurosurgeon Research Career Development Program Scholar","description":"Dr. Benjamin Grannan has been selected to receive a highly competitive K12 award funded by the National Institutes of Health. This premier career development grant supports top early-career academic neurosurgeons nationwide as they establish independent, high-impact research programs."};
+  assert.deepEqual(entries[3], liu);
+  assert.deepEqual(entries.at(-1), grannan);
+  assert.equal(entries[2].title, 'Dr. Crowe honored with Educator of the Year award');
+  assert.equal(entries[4].title, 'NIH funding supports collaborative neuroma research');
+  for (const item of [liu, grannan]) {
+    assert.ok(page.includes(item.title));
+    assert.ok(page.includes(item.description));
+  }
 });
