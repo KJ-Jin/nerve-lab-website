@@ -1,24 +1,8 @@
-import { html, paragraphs } from '../lib/html.js';
+import { html, linkedDescription } from '../lib/html.js';
 import { PlaceholderArt } from './placeholder-art.js';
 import { ArrowIcon } from './arrow-icon.js';
 
 const ART_CYCLE = ['axon', 'nmj', 'vascular'];
-
-/** Render exact phrase links without injecting raw HTML into research descriptions. */
-function linkedDescription(description, descriptionLinks = {}) {
-  let parts = [paragraphs(description)];
-  for (const [label, href] of Object.entries(descriptionLinks)) {
-    parts = parts.flatMap((part) => {
-      if (typeof part !== 'string') return [part];
-      const chunks = part.split(label);
-      return chunks.flatMap((chunk, i) =>
-        i === 0 ? [chunk] : [html`<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`, chunk]
-      );
-    });
-  }
-  return parts;
-}
-
 
 /** One study / project on a research area page. Image and text sides alternate. */
 export function StudyCard(study, index, { showNumber = true } = {}) {

@@ -47,3 +47,18 @@ export function paragraphs(text) {
 export function externalLinkAttrs(href) {
   return href.startsWith('#') ? '' : html`target="_blank" rel="noopener noreferrer"`;
 }
+
+/** Render exact phrase links without injecting raw HTML into research descriptions. */
+export function linkedDescription(description, descriptionLinks = {}) {
+  let parts = [paragraphs(description)];
+  for (const [label, href] of Object.entries(descriptionLinks)) {
+    parts = parts.flatMap((part) => {
+      if (typeof part !== 'string') return [part];
+      const chunks = part.split(label);
+      return chunks.flatMap((chunk, i) =>
+        i === 0 ? [chunk] : [html`<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`, chunk]
+      );
+    });
+  }
+  return parts;
+}

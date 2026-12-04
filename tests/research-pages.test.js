@@ -328,3 +328,20 @@ test('Basic Science descriptions link the exact requested text without exposing 
   assert.equal((page.match(/<a href="https:\/\/depts\.washington\.edu\/uwnerve\/#research-clinical"/g) || []).length, 4);
   assert.ok(!render(clinical).includes('human nerve and muscle tissue collected during peripheral nerve surgery'));
 });
+
+
+test('Research overview hyperlinks the two named institutions without changing the paragraph', async () => {
+  const { ResearchPage } = await import('../src/pages/research.js');
+  const { default: content } = await import('../src/content/research.js');
+  const page = String(ResearchPage());
+  const paragraph = page.match(/<p class="multiline">([\s\S]*?)<\/p>/)[1];
+  const links = {
+  "UW Institute for Stem Cell and Regenerative Medicine": "https://iscrm.uw.edu/",
+  "Northwest Institute for Nerve Injury at Harborview Medical Center": "https://www.uwmedicine.org/locations/northwest-nerve-injury-harborview"
+};
+  for (const [label, href] of Object.entries(links)) {
+    assert.ok(paragraph.includes(`<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`));
+  }
+  assert.equal((paragraph.match(/<a /g) || []).length, 2);
+  assert.equal(paragraph.replace(/<\/?a\b[^>]*>/g, ''), content.overview.text.join('\n\n'));
+});

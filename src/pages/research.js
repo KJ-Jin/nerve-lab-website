@@ -1,4 +1,4 @@
-import { html, paragraphs } from '../lib/html.js';
+import { html, linkedDescription } from '../lib/html.js';
 import { PageBanner } from '../components/page-banner.js';
 import content from '../content/research.js';
 import { ArrowIcon } from '../components/arrow-icon.js';
@@ -12,7 +12,7 @@ export function ResearchPage() {
 
     <section class="shell-wide research-overview">
       <h2>${overview.title}</h2>
-      <p class="multiline">${paragraphs(overview.text)}</p>
+      <p class="multiline">${linkedDescription(overview.text, overview.links)}</p>
     </section>
 
     <section class="research-areas">
