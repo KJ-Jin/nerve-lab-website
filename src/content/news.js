@@ -13,6 +13,13 @@ export default {
     intervalMs: 6000,
     photos: [
       {
+        src: "images/news/events/crowe-2026-10-09-cadaver-course.webp",
+        alt: "Faculty and participants working together at a cadaveric surgery course",
+        caption: "Dr. Crowe serves as faculty for the “Surgery of the Spastic Elbow and Hand Cadaveric Course” at the Checkpoint Surgical Nerve Master Series in Chicago, IL.",
+        date: "October 9–10, 2026",
+        talkId: "2026-10-09",
+      },
+      {
         src: 'images/news/events/aanem-2026.jpg',
         alt: '2026 AANEM Annual Meeting presentation screen and conference attendees',
         caption: 'Dr. Liu speaks on “Surgical Strategies for Functional Upper Extremity Reconstruction After Spinal Cord Injury” at the American Association of Neuromuscular & Electrodiagnostic Medicine Annual Meeting in Orlando, FL.',
@@ -30,6 +37,34 @@ export default {
         alt: 'Speaker at the podium during the 2026 ASSH Annual Meeting',
         caption: 'Dr. Liu speaks on “Does Free Functional Muscle Transfer Outperform Nerve-Based Hand Reconstruction?” at the American Society for Surgery of the Hand Annual Meeting, during CCC15: Adult Brachial Plexus Reconstruction: Controversies in Strategy and Priorities, in Boston, MA.',
         date: 'September 19, 2026',
+      },
+      {
+        src: "images/news/events/crowe-2026-09-16-assh.webp",
+        alt: "Presentation screen and conference audience at the ASSH Annual Meeting",
+        caption: "Dr. Crowe speaks on “Nerve Transfer for Wrist Extension and Hand Opening” during the Pre-Course: Nerve and Tendon Transfers for Peripheral Nerve and Spinal Cord Injuries at the American Society for Surgery of the Hand Annual Meeting in Boston, MA.",
+        date: "September 16, 2026",
+        talkId: "2026-09-16",
+      },
+      {
+        src: "images/news/events/crowe-2026-09-06-ascip.webp",
+        alt: "Speaker at a podium beside a presentation on surgical reconstruction in tetraplegia",
+        caption: "Dr. Crowe speaks on “Principles of Surgical Reconstruction in Tetraplegia” during the Pre-Course: Upper Extremity Reconstruction for Spinal Cord Injury at the American Spinal Cord Injury Professionals Annual Conference and Expo in Salt Lake City, Utah.",
+        date: "September 6, 2026",
+        talkId: "2026-09-06",
+      },
+      {
+        src: "images/news/events/crowe-2026-05-21-dublin-presentation.webp",
+        alt: "Presentation screen showing Standardized Spasticity Examination and Decision-Making Principles",
+        caption: "Dr. Crowe speaks on “Standardized Spasticity Examination and Decision-Making Principles” at the 6th International Symposium on Surgery of the Spastic Upper Limb in Dublin, Ireland.",
+        date: "May 21, 2026",
+        talkId: "2026-05-21",
+      },
+      {
+        src: "images/news/events/crowe-2026-05-22-dublin-colleagues.webp",
+        alt: "Group photograph of three colleagues at the Dublin symposium",
+        caption: "Dr. Crowe with colleagues during the 6th International Symposium on Surgery of the Spastic Upper Limb in Dublin, Ireland.",
+        date: "May 21, 2026",
+        talkId: "2026-05-21",
       },
       {
         src: 'images/news/events/nerve-clinic-two-year-2025.webp',
@@ -57,6 +92,90 @@ export default {
       },
     ],
   },
+
+  // Dr. Crowe’s speaking engagements, newest first. Photos link by talkId.
+  speakingEngagements: [
+    {
+      "id": "2026-11-14",
+      "date": "November 14, 2026",
+      "title": "Surgical Techniques for Functional Limb Restoration in Spinal Cord Injury",
+      "event": "American Association of Physical Medicine and Rehabilitation Annual Assembly",
+      "location": "Orlando, FL"
+    },
+    {
+      "id": "2026-11-05",
+      "date": "November 5, 2026",
+      "title": "Building Bridges in Spasticity Care: The Interdisciplinary Approach",
+      "event": "Harborview Medical Center Occupational Therapy Grand Grounds",
+      "location": "Seattle, WA"
+    },
+    {
+      "id": "2026-10-28",
+      "date": "October 28, 2026",
+      "title": "Current Concepts in Spasticity Surgery",
+      "event": "Washington State Hand Study Group",
+      "location": "Seattle, WA"
+    },
+    {
+      "id": "2026-10-09",
+      "date": "October 9–10, 2026",
+      "title": "Surgery of the Spastic Elbow and Hand Cadaveric Course (faculty)",
+      "event": "Checkpoint Surgical Nerve Master Series",
+      "location": "Chicago, IL"
+    },
+    {
+      "id": "2026-09-16",
+      "date": "September 16, 2026",
+      "title": "Nerve Transfer for Wrist Extension and Hand Opening",
+      "event": "American Society for Surgery of the Hand Annual Meeting",
+      "location": "Boston, MA",
+      "session": "Pre-Course: Nerve and Tendon Transfers for Peripheral Nerve and Spinal Cord Injuries"
+    },
+    {
+      "id": "2026-09-07",
+      "date": "September 7, 2026",
+      "title": "Spasticity Surgery: Preoperative Evaluation and Patient Selection",
+      "event": "American Spinal Cord Injury Professionals Annual Conference and Expo",
+      "location": "Salt Lake City, Utah",
+      "session": "Pre-Course: Surgical Management of Upper Extremity Spasticity"
+    },
+    {
+      "id": "2026-09-06",
+      "date": "September 6, 2026",
+      "title": "Principles of Surgical Reconstruction in Tetraplegia",
+      "event": "American Spinal Cord Injury Professionals Annual Conference and Expo",
+      "location": "Salt Lake City, Utah",
+      "session": "Pre-Course: Upper Extremity Reconstruction for Spinal Cord Injury"
+    },
+    {
+      "id": "2026-08-15",
+      "date": "August 15, 2026",
+      "title": "Reconstruction of the Neurogenic Shoulder after Failed Reinnervation",
+      "event": "Checkpoint Surgical Inc, Nerve Summit",
+      "location": "Cleveland, OH"
+    },
+    {
+      "id": "2026-08-14",
+      "date": "August 14, 2026",
+      "title": "Hyperselective Neurectomy for Equinovarus Deformity",
+      "event": "Checkpoint Surgical Inc, Nerve Summit",
+      "location": "Cleveland, OH"
+    },
+    {
+      "id": "2026-05-21",
+      "date": "May 21, 2026",
+      "title": "Standardized Spasticity Examination and Decision-Making Principles",
+      "event": "6th International Symposium on Surgery of the Spastic Upper Limb",
+      "location": "Dublin, Ireland"
+    },
+    {
+      "id": "2026-01-17",
+      "date": "January 17, 2026",
+      "title": "The Role of Hyperselective Neurectomy in Spasticity Care",
+      "event": "Association for Surgery of the Peripheral Nerve",
+      "location": "Chula Vista, CA"
+    }
+  ],
 
   news: [
     {

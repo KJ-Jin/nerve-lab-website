@@ -93,7 +93,7 @@ test('ASSH 2026 panel photo moves to Archive with unchanged caption; podium phot
   assert.ok(getArchivedPhotos(newsContent.gallery).includes(panel));
   assert.ok(getRecentPhotos(newsContent.gallery).includes(podium));
   assert.ok(!getRecentPhotos(newsContent.gallery).includes(panel));
-  assert.equal(getRecentPhotos(newsContent.gallery).length, 3);
+  assert.equal(getRecentPhotos(newsContent.gallery).length, 8);
   const carousel = String(NewsGallery(newsContent.gallery));
   const archive = String(GalleryArchivePage(newsContent.gallery));
   assert.ok(carousel.includes('assh-2026-presentation.jpg'));

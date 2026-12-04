@@ -5,7 +5,7 @@ import { ArrowIcon } from '../components/arrow-icon.js';
 import { NewsGallery } from '../components/news-gallery.js';
 
 export function NewsPage() {
-  const { banner, gallery, news } = content;
+  const { banner, gallery, news, speakingEngagements = [] } = content;
 
   return html`
     ${PageBanner(banner)}
@@ -23,6 +23,30 @@ export function NewsPage() {
         </article>
       `)}
     </section>
+
+    ${speakingEngagements.length > 0 && html`
+      <section class="shell-wide speaking-engagements" aria-labelledby="speaking-engagements-heading">
+        <h2 id="speaking-engagements-heading" class="section-title">Dr. Crowe’s Speaking Engagements</h2>
+        ${speakingEngagements.map(talk => {
+          const photos = gallery.photos.filter(photo => photo.talkId === talk.id);
+          return html`
+            <article class="news-entry speaking-engagement">
+              <span class="news-date">${talk.date}</span>
+              <div>
+                <h3>${talk.title}</h3>
+                ${talk.session && html`<p class="speaking-session">${talk.session}</p>`}
+                <p>${talk.event}<br>${talk.location}</p>
+                ${photos.length > 0 && html`
+                  <div class="speaking-photos">
+                    ${photos.map(photo => html`<figure><img src="${photo.src}" alt="${photo.alt}" loading="lazy" decoding="async"><figcaption>${photo.caption}</figcaption></figure>`)}
+                  </div>
+                `}
+              </div>
+            </article>
+          `;
+        })}
+      </section>
+    `}
 
     <section class="shell-wide news-archive-link">
       <div>

@@ -343,3 +343,15 @@
 .news-archive-link .text-link {
   border-bottom-color: var(--uw-gold-muted);
 }
+
+/* Speaking engagements share News typography and retain complete, uncropped event photographs. */
+.speaking-engagements { padding: 0 0 85px; }
+.speaking-engagements > .section-title { margin: 0 0 28px; font-size: clamp(25px, 2.7vw, 36px); }
+.speaking-engagement h3 { font: 400 clamp(21px, 2.2vw, 26px)/1.3 var(--serif); margin: 0 0 9px; }
+.speaking-engagement .news-date { text-transform: uppercase; }
+.speaking-engagement .speaking-session { margin-bottom: 5px; }
+.speaking-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 18px; max-width: 760px; margin-top: 16px; }
+.speaking-photos figure { margin: 0; min-width: 0; }
+.speaking-photos img { display: block; width: 100%; height: clamp(180px, 22vw, 270px); object-fit: contain; background: #08090d; }
+.speaking-photos figcaption { padding-top: 8px; font-size: 12px; line-height: 1.6; color: #c6c0d0; }
+@media(max-width:640px) { .speaking-engagements { padding-bottom: 65px; } }

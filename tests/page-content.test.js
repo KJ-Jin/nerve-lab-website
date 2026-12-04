@@ -156,10 +156,10 @@ test('News photo carousel stays hidden until real event photos with captions exi
   assert.ok(!liveNews.includes('cats-eating-together.webp'));
   assert.ok(!liveNews.includes('cat-on-tree.webp'));
   assert.ok(!liveNews.includes('close-up-cat.webp'));
-  assert.equal((liveNews.match(/data-news-gallery-slide/g) || []).length, 3);
-  assert.equal((liveNews.match(/data-news-gallery-caption/g) || []).length, 3);
+  assert.equal((liveNews.match(/data-news-gallery-slide/g) || []).length, 8);
+  assert.equal((liveNews.match(/data-news-gallery-caption/g) || []).length, 8);
   assert.ok(liveNews.includes('data-position="previous"'));
-  assert.equal((liveNews.match(/data-news-gallery-dot=/g) || []).length, 3);
+  assert.equal((liveNews.match(/data-news-gallery-dot=/g) || []).length, 8);
   assert.ok(!liveNews.includes('assh-2026-panel.jpg'));
 });
 
@@ -199,7 +199,7 @@ test('Home page uses updated research and innovation heading without NDRG', asyn
 
 test('News gallery captions use Dr. Liu talk descriptions and retain session details', async () => {
   const { default: news } = await import('../src/content/news.js');
-  assert.equal(news.gallery.photos.length, 6, 'Four event photos plus two new archive-only clinic milestones');
+  assert.equal(news.gallery.photos.length, 11, 'Existing six photos plus five Crowe conference photos');
   const photos = news.gallery.photos.filter(photo => photo.caption.startsWith('Dr. Liu speaks on “'));
   assert.equal(photos.length, 4);
   for (const photo of photos) {
@@ -305,5 +305,32 @@ test('New NIH awards appear in the requested order with supplied descriptions', 
   for (const item of [liu, grannan]) {
     assert.ok(page.includes(item.title));
     assert.ok(page.includes(item.description));
+  }
+});
+
+
+test('Crowe talks are date-aligned with real uploaded photos and remain newest first', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { speakingEngagements, gallery } = newsContent;
+  assert.equal(speakingEngagements.length, 11);
+  const ids = speakingEngagements.map(t => t.id);
+  assert.deepEqual(ids, [...ids].sort().reverse());
+  const photos = gallery.photos.filter(p => p.talkId);
+  assert.equal(photos.length, 5);
+  const expected = {"images/news/events/crowe-2026-10-09-cadaver-course.webp":"2026-10-09","images/news/events/crowe-2026-09-16-assh.webp":"2026-09-16","images/news/events/crowe-2026-09-06-ascip.webp":"2026-09-06","images/news/events/crowe-2026-05-21-dublin-presentation.webp":"2026-05-21","images/news/events/crowe-2026-05-22-dublin-colleagues.webp":"2026-05-21"};
+  const page = String(NewsPage());
+  for (const photo of photos) {
+    assert.equal(photo.talkId, expected[photo.src]);
+    assert.ok(ids.includes(photo.talkId));
+    assert.ok(readFileSync(new URL('../'+photo.src, import.meta.url)).length > 3000);
+  }
+  const section = page.slice(page.indexOf('class="shell-wide speaking-engagements"'));
+  const cards = section.split('class="news-entry speaking-engagement"').slice(1);
+  assert.equal(cards.length, 11);
+  for (let i=0;i<cards.length;i++) {
+    const talk = speakingEngagements[i];
+    assert.ok(cards[i].includes(talk.title));
+    assert.ok(cards[i].includes(talk.date));
+    for (const photo of photos) assert.equal(cards[i].includes(photo.src), photo.talkId === talk.id);
   }
 });
