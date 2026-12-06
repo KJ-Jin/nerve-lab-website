@@ -26,7 +26,6 @@ export function NewsPage() {
 
     <section class="shell-wide news-archive-link">
       <div>
-        <div class="eyebrow">MORE MOMENTS</div>
         <h2>Gallery Archive</h2>
       </div>
       <a class="text-link" href="#gallery-archive">Explore Gallery Archive ${ArrowIcon('right')}</a>

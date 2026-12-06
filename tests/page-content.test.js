@@ -339,3 +339,11 @@ test('Gallery Archive callout preserves the shared logo-aligned shell padding', 
   assert.doesNotMatch(rules, /\bpadding\s*:/);
   assert.ok(String(NewsPage()).includes('class="shell-wide news-archive-link"'));
 });
+
+
+test('Gallery Archive callout has no More Moments eyebrow', () => {
+  const page = String(NewsPage());
+  assert.ok(!page.includes('MORE MOMENTS'));
+  assert.ok(page.includes('<h2>Gallery Archive</h2>'));
+  assert.ok(page.includes('Explore Gallery Archive'));
+});
