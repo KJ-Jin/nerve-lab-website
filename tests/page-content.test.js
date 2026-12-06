@@ -329,3 +329,13 @@ test('Crowe talks are date-aligned with real uploaded photos and remain newest f
   assert.ok(page.includes('class="shell-wide news-archive-link"'));
   for (const photo of photos) assert.ok(page.includes(photo.src), 'Keep Crowe’s photos in the existing gallery');
 });
+
+
+test('Gallery Archive callout preserves the shared logo-aligned shell padding', async () => {
+  const { readFileSync } = await import('node:fs');
+  const css = readFileSync(new URL('../src/styles/pages/news.css', import.meta.url), 'utf8');
+  const rules = css.match(/\.news-archive-link\s*\{([^}]+)\}/)[1];
+  assert.match(rules, /padding-block:\s*30px;/);
+  assert.doesNotMatch(rules, /\bpadding\s*:/);
+  assert.ok(String(NewsPage()).includes('class="shell-wide news-archive-link"'));
+});
