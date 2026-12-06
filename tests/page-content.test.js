@@ -324,13 +324,8 @@ test('Crowe talks are date-aligned with real uploaded photos and remain newest f
     assert.ok(ids.includes(photo.talkId));
     assert.ok(readFileSync(new URL('../'+photo.src, import.meta.url)).length > 3000);
   }
-  const section = page.slice(page.indexOf('class="shell-wide speaking-engagements"'));
-  const cards = section.split('class="news-entry speaking-engagement"').slice(1);
-  assert.equal(cards.length, 11);
-  for (let i=0;i<cards.length;i++) {
-    const talk = speakingEngagements[i];
-    assert.ok(cards[i].includes(talk.title));
-    assert.ok(cards[i].includes(talk.date));
-    for (const photo of photos) assert.equal(cards[i].includes(photo.src), photo.talkId === talk.id);
-  }
+  assert.ok(!page.includes('Dr. Crowe’s Speaking Engagements'));
+  assert.ok(!page.includes('class="shell-wide speaking-engagements"'));
+  assert.ok(page.includes('class="shell-wide news-archive-link"'));
+  for (const photo of photos) assert.ok(page.includes(photo.src), 'Keep Crowe’s photos in the existing gallery');
 });
