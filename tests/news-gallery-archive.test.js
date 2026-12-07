@@ -51,7 +51,9 @@ test('Archive shows explicitly archived and older photos after nine recent photo
   assert.ok(!archive.includes('class="gallery-archive-intro"'));
   assert.equal((archive.match(/class="gallery-archive-card"/g) ?? []).length, 4);
   assert.ok(archive.includes('assh-2026-panel.jpg'));
-  assert.ok(archive.includes('assh-2025-presentation.jpg'));
+  assert.ok(!archive.includes('assh-2025-presentation.jpg'));
+  assert.ok(String(NewsPage()).includes('assh-2025-presentation.jpg'));
+  assert.ok(archive.includes('crowe-2026-10-16-pstm-colleagues.webp'));
   assert.ok(String(NewsPage()).includes('href="#gallery-archive"'));
 });
 
