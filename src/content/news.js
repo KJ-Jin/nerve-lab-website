@@ -76,8 +76,9 @@ export default {
       },
       {
         src: "images/news/events/crowe-2026-05-22-dublin-colleagues.webp",
+        archiveOnly: true,
         alt: "Group photograph of three colleagues at the Dublin symposium",
-        caption: "Dr. Crowe with colleagues during the 6th International Symposium on Surgery of the Spastic Upper Limb in Dublin, Ireland.",
+        caption: "Dr. Crowe at the “Standardized Spasticity Examination and Decision-Making Principles” presentation during the 6th International Symposium on Surgery of the Spastic Upper Limb in Dublin, Ireland.",
         date: "May 21, 2026",
         talkId: "2026-05-21",
       },

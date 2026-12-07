@@ -43,13 +43,13 @@ test('only nine newest captioned photos appear in carousel, older photos move to
   assert.ok(archive.includes('Back to News'));
 });
 
-test('Archive shows explicitly archived and older photos after nine recent photos, without placeholders', () => {
+test('Archive shows explicitly archived photos without placeholders', () => {
   const archive = String(GalleryArchivePage());
   assert.ok(archive.includes('Gallery Archive'));
   assert.ok(!archive.includes('Older photos will appear here'));
   assert.ok(!archive.includes('Photos and memories from earlier'));
   assert.ok(!archive.includes('class="gallery-archive-intro"'));
-  assert.equal((archive.match(/class="gallery-archive-card"/g) ?? []).length, 4);
+  assert.equal((archive.match(/class="gallery-archive-card"/g) ?? []).length, 5);
   assert.ok(archive.includes('assh-2026-panel.jpg'));
   assert.ok(!archive.includes('assh-2025-presentation.jpg'));
   assert.ok(String(NewsPage()).includes('assh-2025-presentation.jpg'));
@@ -96,7 +96,7 @@ test('ASSH 2026 panel photo moves to Archive with unchanged caption; podium phot
   assert.ok(getArchivedPhotos(newsContent.gallery).includes(panel));
   assert.ok(getRecentPhotos(newsContent.gallery).includes(podium));
   assert.ok(!getRecentPhotos(newsContent.gallery).includes(panel));
-  assert.equal(getRecentPhotos(newsContent.gallery).length, 9);
+  assert.equal(getRecentPhotos(newsContent.gallery).length, 8);
   const carousel = String(NewsGallery(newsContent.gallery));
   const archive = String(GalleryArchivePage(newsContent.gallery));
   assert.ok(carousel.includes('assh-2026-presentation.jpg'));
@@ -104,7 +104,7 @@ test('ASSH 2026 panel photo moves to Archive with unchanged caption; podium phot
   assert.ok(archive.includes('assh-2026-panel.jpg'));
   assert.ok(archive.includes(panel.caption));
   assert.ok(archive.includes(panel.date));
-  assert.equal((archive.match(/<figcaption>/g) || []).length, 4);
+  assert.equal((archive.match(/<figcaption>/g) || []).length, 5);
 });
 
 test('The two nerve clinic anniversary photos remain only in Archive with dates and linked captions', async () => {
@@ -120,7 +120,7 @@ test('The two nerve clinic anniversary photos remain only in Archive with dates 
     assert.ok(archive.includes(date));
     assert.ok(!recent.includes(filename), `Archive-only photo leaked into carousel: ${filename}`);
   }
-  assert.equal((archive.match(/class="gallery-archive-card"/g) || []).length, 4);
+  assert.equal((archive.match(/class="gallery-archive-card"/g) || []).length, 5);
   assert.equal((archive.match(/href="https:\/\/www.uwmedicine.org\/locations\/northwest-nerve-injury-harborview"/g) || []).length, 2);
   assert.ok(archive.includes(`>${clinic}</a>`));
   assert.ok(archive.includes('celebrates its two-year anniversary'));
@@ -152,4 +152,23 @@ test('October 16 PSTM group photo is archive-only with talk caption', () => {
   assert.ok(archive.includes(photo.src));
   assert.ok(archive.includes(photo.caption));
   assert.ok(!String(NewsPage()).includes(photo.src));
+});
+
+
+test('Dublin group photo is archive-only with talk caption while presentation photos remain recent', () => {
+  const gallery = newsContent.gallery;
+  const group = gallery.photos.find(p => p.src.endsWith('dublin-colleagues.webp'));
+  assert.equal(group.archiveOnly, true);
+  assert.equal(group.date, 'May 21, 2026');
+  assert.equal(group.caption, "Dr. Crowe at the “Standardized Spasticity Examination and Decision-Making Principles” presentation during the 6th International Symposium on Surgery of the Spastic Upper Limb in Dublin, Ireland.");
+  assert.ok(getArchivedPhotos(gallery).includes(group));
+  assert.ok(!getRecentPhotos(gallery).includes(group));
+  const archive = String(GalleryArchivePage(gallery));
+  assert.ok(archive.includes(group.src));
+  assert.ok(archive.includes(group.caption));
+  const page = String(NewsPage());
+  assert.ok(!page.includes(group.src));
+  assert.ok(page.includes('crowe-2026-05-21-dublin-presentation.webp'));
+  assert.ok(page.includes('assh-2025-presentation.jpg'));
+  assert.ok(page.includes('crowe-2026-10-16-pstm-presentation.webp'));
 });
