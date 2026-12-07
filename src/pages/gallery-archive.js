@@ -1,7 +1,7 @@
 import { html } from '../lib/html.js';
 import { PageBanner } from '../components/page-banner.js';
 import content from '../content/news.js';
-import { getArchivedPhotos } from '../lib/news-photos.js';
+import { getArchivedPhotos, getNewsPhotos } from '../lib/news-photos.js';
 import { ArrowIcon } from '../components/arrow-icon.js';
 
 /** Link an approved organization name without injecting raw HTML into captions. */
@@ -13,16 +13,32 @@ function ArchiveCaption(photo) {
   return html`${pieces.map((part, index) => html`${index > 0 && html`<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`}${part}`)}`;
 }
 
-/** Archive sections preserve newest-first order within each category. */
-function ArchiveSection(title, id, photos) {
-  if (!photos.length) return '';
+/** A featured card starts when any photo of that talk enters the archive.
+ * Include companion images even while they remain in Recent Happenings. */
+function PresentationCards(archived, allPhotos) {
+  const groups = new Set();
+  return archived.flatMap(photo => {
+    const key = photo.archiveGroup;
+    if (!key) return [{ photo, images: [photo] }];
+    if (groups.has(key)) return [];
+    groups.add(key);
+    const images = allPhotos.filter(p => p.archiveCategory !== 'team' && p.archiveGroup === key);
+    return [{ photo, images }];
+  });
+}
+
+/** Archive sections preserve newest-first order and share one caption per card. */
+function ArchiveSection(title, id, cards) {
+  if (!cards.length) return '';
   return html`
     <section class="gallery-archive-section" aria-labelledby="${id}">
       <h2 class="team-heading" id="${id}">${title}</h2>
       <div class="gallery-archive-grid">
-        ${photos.map(photo => html`
-          <figure class="gallery-archive-card">
-            <img src="${photo.src}" alt="${photo.alt || photo.caption}" loading="lazy" decoding="async">
+        ${cards.map(({ photo, images }) => html`
+          <figure class="gallery-archive-card" data-photo-count="${images.length}">
+            <div class="gallery-archive-images">
+              ${images.map(image => html`<img src="${image.src}" alt="${image.alt || image.caption}" loading="lazy" decoding="async">`)}
+            </div>
             <figcaption>
               ${photo.date && html`<span class="news-gallery-date">${photo.date}</span>`}
               <span>${ArchiveCaption(photo)}</span>
@@ -34,15 +50,15 @@ function ArchiveSection(title, id, photos) {
   `;
 }
 
-/** #gallery-archive — team gatherings first; archived faculty presentations retain their event captions. */
+/** #gallery-archive — team gatherings first, followed by grouped faculty presentations. */
 export function GalleryArchivePage(gallery = content.gallery) {
   const photos = getArchivedPhotos(gallery);
-  const team = photos.filter(photo => photo.archiveCategory === 'team');
-  const presentations = photos.filter(photo => photo.archiveCategory !== 'team');
+  const team = photos.filter(photo => photo.archiveCategory === 'team').map(photo => ({ photo, images: [photo] }));
+  const presentations = PresentationCards(photos.filter(photo => photo.archiveCategory !== 'team'), getNewsPhotos(gallery));
   return html`
     ${PageBanner({ title: 'Gallery Archive' })}
     <section class="shell-wide gallery-archive-wrap">
-      ${ArchiveSection('Team Photos', 'archive-team-photos', team)}
+      ${ArchiveSection('Team Highlights', 'archive-team-photos', team)}
       ${ArchiveSection('Featured Presentations', 'archive-featured-presentations', presentations)}
       <a class="text-link gallery-archive-back" href="#news">Back to News ${ArrowIcon('right')}</a>
     </section>

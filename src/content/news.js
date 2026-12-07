@@ -11,11 +11,14 @@ export default {
   // The newest nine eligible photos appear in Recent Happenings; older photos go to Gallery Archive.
   // Use archiveOnly: true and archiveCategory: 'team' for clinic/lab gatherings.
   // Archived photos without a team category appear under Featured Presentations.
+  // Give photos of the same talk a unique archiveGroup to share one event card.
+  // When any photo in a group is archived, the card includes all photos in that group.
   gallery: {
     intervalMs: 6000,
     photos: [
       {
         src: "images/news/events/crowe-2026-10-16-pstm-presentation.webp",
+        archiveGroup: 'crowe-2026-10-16-pstm',
         alt: "Conference presentation with Northwest Institute for Nerve Injury slide and panel of speakers",
         caption: "Dr. Crowe speaks on “Management of Severe, Delayed Ulnar Neuropathy” at Plastic Surgery: The Meeting 2026 in Houston, Texas.",
         date: "October 16, 2026",
@@ -23,6 +26,7 @@ export default {
       },
       {
         src: "images/news/events/crowe-2026-10-16-pstm-colleagues.webp",
+        archiveGroup: 'crowe-2026-10-16-pstm',
         archiveOnly: true,
         alt: "Five conference speakers posing together in front of the podium",
         caption: "Dr. Crowe at the “Management of Severe, Delayed Ulnar Neuropathy” presentation during Plastic Surgery: The Meeting 2026 in Houston, Texas.",
@@ -44,6 +48,7 @@ export default {
       },
       {
         src: 'images/news/events/assh-2026-panel.jpg',
+        archiveGroup: 'liu-2026-09-19-assh',
         archiveOnly: true, // Keep this panel photo and its original description in Gallery Archive.
         alt: 'Panel discussion at the 2026 American Society for Surgery of the Hand Annual Meeting',
         caption: 'Dr. Liu speaks on “Does Free Functional Muscle Transfer Outperform Nerve-Based Hand Reconstruction?” at the American Society for Surgery of the Hand Annual Meeting, during CCC15: Adult Brachial Plexus Reconstruction: Controversies in Strategy and Priorities, in Boston, MA.',
@@ -51,6 +56,7 @@ export default {
       },
       {
         src: 'images/news/events/assh-2026-presentation.jpg',
+        archiveGroup: 'liu-2026-09-19-assh',
         alt: 'Speaker at the podium during the 2026 ASSH Annual Meeting',
         caption: 'Dr. Liu speaks on “Does Free Functional Muscle Transfer Outperform Nerve-Based Hand Reconstruction?” at the American Society for Surgery of the Hand Annual Meeting, during CCC15: Adult Brachial Plexus Reconstruction: Controversies in Strategy and Priorities, in Boston, MA.',
         date: 'September 19, 2026',
@@ -71,6 +77,7 @@ export default {
       },
       {
         src: "images/news/events/crowe-2026-05-21-dublin-presentation.webp",
+        archiveGroup: 'crowe-2026-05-21-dublin',
         alt: "Presentation screen showing Standardized Spasticity Examination and Decision-Making Principles",
         caption: "Dr. Crowe speaks on “Standardized Spasticity Examination and Decision-Making Principles” at the 6th International Symposium on Surgery of the Spastic Upper Limb in Dublin, Ireland.",
         date: "May 21, 2026",
@@ -78,6 +85,7 @@ export default {
       },
       {
         src: "images/news/events/crowe-2026-05-22-dublin-colleagues.webp",
+        archiveGroup: 'crowe-2026-05-21-dublin',
         archiveOnly: true,
         alt: "Group photograph of three colleagues at the Dublin symposium",
         caption: "Dr. Crowe at the “Standardized Spasticity Examination and Decision-Making Principles” presentation during the 6th International Symposium on Surgery of the Spastic Upper Limb in Dublin, Ireland.",

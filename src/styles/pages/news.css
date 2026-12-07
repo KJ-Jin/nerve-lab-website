@@ -271,7 +271,7 @@
   margin-bottom: 3px;
 }
 
-/* Archive is a grid of individual photos and their original event captions. */
+/* Archive cards contain one event and its photos, with a shared caption. */
 .gallery-archive-wrap {
   padding-block: 25px 110px;
 }
@@ -300,6 +300,18 @@
   margin: 0;
   border: 1px solid var(--line);
   background: #0d0c10;
+}
+.gallery-archive-card:not([data-photo-count="1"]) {
+  grid-column: 1 / -1;
+}
+.gallery-archive-images {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  background: #08090d;
+}
+.gallery-archive-card[data-photo-count="1"] .gallery-archive-images {
+  grid-template-columns: 1fr;
 }
 .gallery-archive-card img {
   display: block;
@@ -344,6 +356,7 @@
     margin-bottom: 70px;
   }
   .gallery-archive-grid { grid-template-columns: 1fr; }
+  .gallery-archive-images { grid-template-columns: 1fr; }
   .gallery-archive-card img { height: 270px; }
 }
 

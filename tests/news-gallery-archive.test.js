@@ -175,8 +175,9 @@ test('Dublin group photo is archive-only with talk caption while presentation ph
 });
 
 
-test('Team Photos precede Featured Presentations and both categories retain dates and captions', () => {
+test('Team Highlights precede Featured Presentations and both categories retain dates and captions', () => {
   const archive = String(GalleryArchivePage());
+  assert.ok(archive.includes('>Team Highlights</h2>'));
   const teamStart = archive.indexOf('id="archive-team-photos"');
   const presentationsStart = archive.indexOf('id="archive-featured-presentations"');
   assert.ok(teamStart >= 0 && presentationsStart > teamStart);
@@ -208,4 +209,28 @@ test('Future lab gatherings and rotating presentation overflow automatically ent
   assert.ok(archive.includes('Lab team lunch'));
   assert.ok(archive.includes('Event 10 caption'));
   assert.equal(getRecentPhotos(gallery).length, 9);
+});
+
+
+test('Each paired presentation has one card and caption, even when a companion remains in the carousel', () => {
+  const archive = String(GalleryArchivePage());
+  const recent = String(NewsGallery(newsContent.gallery));
+  const cards = archive.match(/<figure class="gallery-archive-card"[\s\S]*?<\/figure>/g) || [];
+  for (const [a,b] of [
+    ['crowe-2026-10-16-pstm-colleagues.webp','crowe-2026-10-16-pstm-presentation.webp'],
+    ['assh-2026-panel.jpg','assh-2026-presentation.jpg'],
+    ['crowe-2026-05-22-dublin-colleagues.webp','crowe-2026-05-21-dublin-presentation.webp']
+  ]) {
+    const card = cards.find(c => c.includes(a));
+    assert.ok(card && card.includes(b));
+    assert.ok(card.includes('data-photo-count="2"'));
+    assert.equal((card.match(/<figcaption>/g) || []).length, 1);
+    assert.ok(recent.includes(b));
+    assert.ok(!recent.includes(a));
+    assert.equal(cards.filter(c => c.includes(b)).length, 1);
+  }
+  const gallery = {photos: newsContent.gallery.photos.map(p => ({...p, archiveOnly:true}))};
+  const allArchived = String(GalleryArchivePage(gallery));
+  assert.equal((allArchived.match(/data-photo-count="2"/g) || []).length, 3);
+  assert.equal((allArchived.match(/class="gallery-archive-card"/g) || []).length, 10);
 });
