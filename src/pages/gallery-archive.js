@@ -34,7 +34,7 @@ function ArchiveSection(title, id, photos) {
   `;
 }
 
-/** #gallery-archive — team gatherings first, then archived faculty presentations. */
+/** #gallery-archive — team gatherings first; archived faculty presentations retain their event captions. */
 export function GalleryArchivePage(gallery = content.gallery) {
   const photos = getArchivedPhotos(gallery);
   const team = photos.filter(photo => photo.archiveCategory === 'team');
