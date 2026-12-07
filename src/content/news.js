@@ -21,8 +21,9 @@ export default {
       },
       {
         src: "images/news/events/crowe-2026-10-16-pstm-colleagues.webp",
+        archiveOnly: true,
         alt: "Five conference speakers posing together in front of the podium",
-        caption: "Dr. Crowe with colleagues at Plastic Surgery: The Meeting 2026 in Houston, Texas, where he spoke on “Management of Severe, Delayed Ulnar Neuropathy.”",
+        caption: "Dr. Crowe at the “Management of Severe, Delayed Ulnar Neuropathy” presentation during Plastic Surgery: The Meeting 2026 in Houston, Texas.",
         date: "October 16, 2026",
         talkId: "2026-10-16",
       },

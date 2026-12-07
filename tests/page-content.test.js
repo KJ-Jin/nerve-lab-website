@@ -326,7 +326,12 @@ test('Crowe talks are date-aligned with real uploaded photos and remain newest f
   assert.ok(!page.includes('Dr. Crowe’s Speaking Engagements'));
   assert.ok(!page.includes('class="shell-wide speaking-engagements"'));
   assert.ok(page.includes('class="shell-wide news-archive-link"'));
-  for (const photo of photos) assert.ok(page.includes(photo.src), 'Keep Crowe’s photos in the existing gallery');
+  const { GalleryArchivePage } = await import('../src/pages/gallery-archive.js');
+  const archive = String(GalleryArchivePage(gallery));
+  for (const photo of photos) {
+    assert.ok((photo.archiveOnly ? archive : page).includes(photo.src), 'Keep Crowe’s photos in the appropriate gallery');
+    if (photo.archiveOnly) assert.ok(!page.includes(photo.src));
+  }
 });
 
 

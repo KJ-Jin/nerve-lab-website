@@ -102,7 +102,7 @@ test('ASSH 2026 panel photo moves to Archive with unchanged caption; podium phot
   assert.ok(archive.includes('assh-2026-panel.jpg'));
   assert.ok(archive.includes(panel.caption));
   assert.ok(archive.includes(panel.date));
-  assert.equal((archive.match(/<figcaption>/g) || []).length, 3);
+  assert.equal((archive.match(/<figcaption>/g) || []).length, 4);
 });
 
 test('The two nerve clinic anniversary photos remain only in Archive with dates and linked captions', async () => {
@@ -133,4 +133,21 @@ test('Photo dates are 25% larger in News and Archive', async () => {
   const { readFileSync } = await import('node:fs');
   const css = readFileSync(new URL('../src/styles/pages/news.css', import.meta.url), 'utf8');
   assert.match(css, /\.news-gallery-date\s*\{[^}]*font:\s*700 12\.5px\/1\.5/);
+});
+
+
+test('October 16 PSTM group photo is archive-only with talk caption', () => {
+  const gallery = newsContent.gallery;
+  const photo = gallery.photos.find(p => p.src.endsWith('pstm-colleagues.webp'));
+  const presentation = gallery.photos.find(p => p.src.endsWith('pstm-presentation.webp'));
+  assert.equal(photo.archiveOnly, true);
+  assert.equal(photo.caption, "Dr. Crowe at the “Management of Severe, Delayed Ulnar Neuropathy” presentation during Plastic Surgery: The Meeting 2026 in Houston, Texas.");
+  assert.equal(photo.date, 'October 16, 2026');
+  assert.ok(getArchivedPhotos(gallery).includes(photo));
+  assert.ok(!getRecentPhotos(gallery).includes(photo));
+  assert.ok(getRecentPhotos(gallery).includes(presentation));
+  const archive = String(GalleryArchivePage(gallery));
+  assert.ok(archive.includes(photo.src));
+  assert.ok(archive.includes(photo.caption));
+  assert.ok(!String(NewsPage()).includes(photo.src));
 });
