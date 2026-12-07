@@ -26,10 +26,10 @@ test('Team landing page has two vertically stacked clickable group-photo slots, 
   assert.ok(!landing.includes('class="collaborator-card"'));
 });
 
-test('Haneul Ryou is on both teams and Joyce Liu remains on Basic Science only', () => {
+test('Haneul Ryou and Joyce Liu are on both teams', () => {
   assert.ok(basic.members.some(member => member.name === 'Haneul Ryou'));
   assert.ok(basic.members.some(member => member.name === 'Joyce Liu'));
-  assert.equal(clinical.members.length, 4);
+  assert.equal(clinical.members.length, 5);
   const haneul = basic.members.find(person => person.name === 'Haneul Ryou');
   assert.equal(haneul.role, 'Medical Student Research Fellow');
   assert.equal(haneul.photo, 'images/team/haneul-ryou.webp');
@@ -39,21 +39,21 @@ test('Haneul Ryou is on both teams and Joyce Liu remains on Basic Science only',
   assert.equal(joyce.photo, 'images/team/joyce-liu.png');
   assert.match(joyce.bio, /cardiovascular research/);
   assert.equal(basic.members.length, 5);
-  assert.equal(clinical.members.length, 4);
+  assert.equal(clinical.members.length, 5);
 });
 
 test('Member cards appear on both teams, with clinical PIs unchanged', () => {
   const basics = String(TeamGroupPage(basic));
   const clinic = String(TeamGroupPage(clinical));
   assert.equal((basics.match(/class="member-card"/g) || []).length, 5);
-  assert.equal((clinic.match(/class="member-card"/g) || []).length, 11);
+  assert.equal((clinic.match(/class="member-card"/g) || []).length, 12);
   assert.ok(basics.includes('Team Members'));
   assert.ok(basics.includes('images/team/haneul-ryou.webp'));
   assert.ok(basics.includes('images/team/joyce-liu.png'));
   assert.ok(clinic.includes('class="team-members-section"'));
   assert.ok(clinic.includes('images/team/haneul-ryou.webp'));
-  assert.ok(!clinic.includes('images/team/joyce-liu.png'));
-  assert.ok(!clinic.includes('Joyce Liu'));
+  assert.ok(clinic.includes('images/team/joyce-liu.png'));
+  assert.ok(clinic.includes('Joyce Liu'));
   assert.ok(clinic.includes('Haneul Ryou'));
   assert.ok(clinic.includes('Clinical Research Collaborators'));
   for (const page of [basics, clinic]) {
@@ -103,10 +103,10 @@ test('Clinical PIs keep their portraits in the requested W layout order', () => 
     assert.equal(clinical.principalInvestigators[i].photoPosition, ['66.666667%', '16.666667%', '33.333333%', undefined, '83.333333%', '50%', '100%'][i]);
     assert.ok(page.includes(names[i]));
   }
-  assert.equal(clinical.members.length, 4);
+  assert.equal(clinical.members.length, 5);
   assert.ok(page.includes('Principal Investigators'));
   assert.ok(page.includes('class="team-members-section"'));
-  assert.equal((page.match(/class="member-card"/g) || []).length, 11);
+  assert.equal((page.match(/class="member-card"/g) || []).length, 12);
   assert.equal(clinical.collaborators.items.length, 3);
   assert.deepEqual(clinical.collaborators.items.map(c=>c.name), ['Christopher Dy, MD, MPH', 'David Brogan, MD', 'Wesley Thayer, MD, PhD']);
 });
@@ -238,9 +238,15 @@ test('Clinical team members precede collaborators with manager first, alphabetiz
     "name": "Jose Segura-Bermudez",
     "role": "Medical Student Research Fellow",
     "photo": "images/team/clinical-team-jose-segura-bermudez.webp"
+  },
+  {
+    "name": "Joyce Liu",
+    "role": "Research Scientist",
+    "photo": "images/team/joyce-liu.png"
   }
 ];
   assert.deepEqual(clinical.members, expected);
+  assert.equal(clinical.members.at(-1).photo, basic.members.find(p => p.name === 'Joyce Liu').photo);
   assert.equal(clinical.members[2].photo, basic.members.find(p => p.name === 'Haneul Ryou').photo);
   const sectionStart = page.indexOf('class="shell-wide team-group-detail clinical-team-members"');
   const collaboratorStart = page.indexOf('Clinical Research Collaborators');
@@ -249,7 +255,7 @@ test('Clinical team members precede collaborators with manager first, alphabetiz
   assert.ok(page.indexOf('class="shell-wide team-group-return"') > collaboratorStart);
   const section = page.slice(sectionStart, page.indexOf('class="shell collaborator-section"', sectionStart));
   assert.ok(section.includes('<h2 class="team-heading">Team Members</h2>'));
-  assert.equal((section.match(/class="member-card"/g) || []).length, 4);
+  assert.equal((section.match(/class="member-card"/g) || []).length, 5);
   assert.ok(!section.includes('member-description'));
   for (const p of expected) {
     assert.ok(statSync(new URL('../' + p.photo, import.meta.url)).size > 3000);

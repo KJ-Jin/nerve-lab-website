@@ -154,6 +154,11 @@ export default {
           role: 'Medical Student Research Fellow',
           photo: 'images/team/clinical-team-jose-segura-bermudez.webp',
         },
+        {
+          name: 'Joyce Liu',
+          role: 'Research Scientist',
+          photo: 'images/team/joyce-liu.png',
+        },
       ],
       collaborators: {
         title: 'Clinical Research Collaborators',
