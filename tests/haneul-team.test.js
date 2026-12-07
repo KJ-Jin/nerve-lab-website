@@ -215,7 +215,7 @@ test('Clinical PI portraits use the exact original screenshot grid size and W ar
 });
 
 
-test('Clinical team members appear at the bottom with manager first, alphabetized fellows and real portraits', async () => {
+test('Clinical team members precede collaborators with manager first, alphabetized fellows and real portraits', async () => {
   const { statSync, readFileSync } = await import('node:fs');
   const page = String(TeamGroupPage(clinical));
   const expected = [
@@ -243,8 +243,11 @@ test('Clinical team members appear at the bottom with manager first, alphabetize
   assert.deepEqual(clinical.members, expected);
   assert.equal(clinical.members[2].photo, basic.members.find(p => p.name === 'Haneul Ryou').photo);
   const sectionStart = page.indexOf('class="shell-wide team-group-detail clinical-team-members"');
-  assert.ok(sectionStart > page.indexOf('Clinical Research Collaborators'));
-  const section = page.slice(sectionStart, page.indexOf('class="shell-wide team-group-return"', sectionStart));
+  const collaboratorStart = page.indexOf('Clinical Research Collaborators');
+  assert.ok(sectionStart > page.indexOf('class="clinical-pi-section"'));
+  assert.ok(collaboratorStart > sectionStart);
+  assert.ok(page.indexOf('class="shell-wide team-group-return"') > collaboratorStart);
+  const section = page.slice(sectionStart, page.indexOf('class="shell collaborator-section"', sectionStart));
   assert.ok(section.includes('<h2 class="team-heading">Team Members</h2>'));
   assert.equal((section.match(/class="member-card"/g) || []).length, 4);
   assert.ok(!section.includes('member-description'));

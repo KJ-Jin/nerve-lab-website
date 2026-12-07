@@ -58,7 +58,6 @@ export function TeamGroupPage(group) {
         </div>
       `}
     </section>
-    ${group.collaborators?.items?.length > 0 && Collaborators(group.collaborators)}
     ${group.id === 'clinical' && group.members?.length > 0 && html`
       <section class="shell-wide team-group-detail clinical-team-members" aria-label="Team Members">
         <div class="team-members-section">
@@ -67,6 +66,7 @@ export function TeamGroupPage(group) {
         </div>
       </section>
     `}
+    ${group.collaborators?.items?.length > 0 && Collaborators(group.collaborators)}
     <div class="shell-wide team-group-return">
       <a class="text-link" href="#people">${ArrowIcon('right')} Back to Team</a>
     </div>
