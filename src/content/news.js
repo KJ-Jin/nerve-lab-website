@@ -8,7 +8,9 @@ export default {
   },
 
   // Add new conference/event photos to images/news/events/ and list NEWEST FIRST.
-  // The newest nine appear in Recent Happenings; older photos go to Gallery Archive.
+  // The newest nine eligible photos appear in Recent Happenings; older photos go to Gallery Archive.
+  // Use archiveOnly: true and archiveCategory: 'team' for clinic/lab gatherings.
+  // Archived photos without a team category appear under Featured Presentations.
   gallery: {
     intervalMs: 6000,
     photos: [
@@ -85,6 +87,7 @@ export default {
       {
         src: 'images/news/events/nerve-clinic-two-year-2025.webp',
         archiveOnly: true,
+        archiveCategory: 'team',
         alt: 'Northwest Institute for Nerve Injury multidisciplinary team gathered to celebrate the clinic’s second anniversary',
         caption: 'The Northwest Institute for Nerve Injury at Harborview Medical Center celebrates its two-year anniversary. Our multidisciplinary team is comprised of surgeons, rehabilitation medicine physicians, psychologists, hand and physical therapists, and radiologists. Our clinical staff, including nurses, medical assistants, referral coordinators, and surgery schedulers, work together to provide streamlined care for our patients.',
         captionLinkText: 'Northwest Institute for Nerve Injury at Harborview Medical Center',
@@ -100,6 +103,7 @@ export default {
       {
         src: 'images/news/events/nerve-clinic-launch-2023.webp',
         archiveOnly: true,
+        archiveCategory: 'team',
         alt: 'Northwest Institute for Nerve Injury team together at the launch of the first clinic',
         caption: 'The Northwest Institute for Nerve Injury at Harborview Medical Center launches its first clinic to provide comprehensive care for patients with peripheral nerve injuries, from diagnosis to surgery to rehabilitation.',
         captionLinkText: 'Northwest Institute for Nerve Injury at Harborview Medical Center',

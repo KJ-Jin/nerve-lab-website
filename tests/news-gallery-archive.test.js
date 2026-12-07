@@ -35,9 +35,10 @@ test('only nine newest captioned photos appear in carousel, older photos move to
   assert.ok(!recent.includes('Event 10 caption'));
   assert.equal((archive.match(/class="gallery-archive-card"/g) ?? []).length, 3);
   assert.ok(archive.includes('photo-10.webp'));
-  assert.ok(!archive.includes('Event 10 caption'));
+  assert.ok(archive.includes('Event 10 caption'));
   assert.ok(!archive.includes('Event 9 caption'));
-  assert.ok(!archive.includes('<figcaption>'));
+  assert.equal((archive.match(/<figcaption>/g) || []).length, 3);
+  assert.ok(archive.includes('Featured Presentations'));
   assert.ok(!archive.includes('Photos and memories from earlier'));
 
   assert.ok(archive.includes('Back to News'));
@@ -126,7 +127,7 @@ test('The two nerve clinic anniversary photos remain only in Archive with dates 
   assert.ok(archive.includes('celebrates its two-year anniversary'));
   assert.ok(archive.includes('multidisciplinary team'));
   assert.ok(archive.includes('launches its first clinic'));
-  assert.ok(archive.indexOf('assh-2026-panel.jpg') < archive.indexOf('nerve-clinic-two-year-2025.webp'));
+  assert.ok(archive.indexOf('nerve-clinic-two-year-2025.webp') < archive.indexOf('assh-2026-panel.jpg'));
   assert.ok(archive.indexOf('nerve-clinic-two-year-2025.webp') < archive.indexOf('nerve-clinic-launch-2023.webp'));
   assert.equal(newsContent.gallery.photos.filter(p=>p.captionLinkUrl === clinicUrl).length, 2);
 });
@@ -171,4 +172,40 @@ test('Dublin group photo is archive-only with talk caption while presentation ph
   assert.ok(page.includes('crowe-2026-05-21-dublin-presentation.webp'));
   assert.ok(page.includes('assh-2025-presentation.jpg'));
   assert.ok(page.includes('crowe-2026-10-16-pstm-presentation.webp'));
+});
+
+
+test('Team Photos precede Featured Presentations and both categories retain dates and captions', () => {
+  const archive = String(GalleryArchivePage());
+  const teamStart = archive.indexOf('id="archive-team-photos"');
+  const presentationsStart = archive.indexOf('id="archive-featured-presentations"');
+  assert.ok(teamStart >= 0 && presentationsStart > teamStart);
+  const team = archive.slice(teamStart, presentationsStart);
+  const presentations = archive.slice(presentationsStart);
+  assert.equal((team.match(/class="gallery-archive-card"/g) || []).length, 2);
+  assert.equal((presentations.match(/class="gallery-archive-card"/g) || []).length, 3);
+  for (const filename of ['nerve-clinic-two-year-2025.webp','nerve-clinic-launch-2023.webp']) {
+    assert.ok(team.includes(filename));
+    assert.ok(!presentations.includes(filename));
+  }
+  for (const filename of ['crowe-2026-10-16-pstm-colleagues.webp','assh-2026-panel.jpg','crowe-2026-05-22-dublin-colleagues.webp']) {
+    assert.ok(presentations.includes(filename));
+    assert.ok(!team.includes(filename));
+  }
+  assert.ok(presentations.indexOf('crowe-2026-10-16-pstm-colleagues.webp') < presentations.indexOf('assh-2026-panel.jpg'));
+  assert.ok(presentations.indexOf('assh-2026-panel.jpg') < presentations.indexOf('crowe-2026-05-22-dublin-colleagues.webp'));
+  assert.ok(presentations.includes('September 19, 2026'));
+  assert.ok(String(NewsPage()).includes('assh-2026-presentation.jpg'));
+});
+
+test('Future lab gatherings and rotating presentation overflow automatically enter their archive sections', () => {
+  const teamPhoto = {src:'team-lunch.webp', caption:'Lab team lunch', date:'November 2026', archiveOnly:true, archiveCategory:'team'};
+  const gallery = {photos:[teamPhoto,...photos]};
+  const archive = String(GalleryArchivePage(gallery));
+  const section = archive.indexOf('id="archive-featured-presentations"');
+  assert.ok(archive.indexOf('team-lunch.webp') < section);
+  assert.ok(archive.indexOf('photo-10.webp') > section);
+  assert.ok(archive.includes('Lab team lunch'));
+  assert.ok(archive.includes('Event 10 caption'));
+  assert.equal(getRecentPhotos(gallery).length, 9);
 });

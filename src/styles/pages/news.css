@@ -275,6 +275,14 @@
 .gallery-archive-wrap {
   padding-block: 25px 110px;
 }
+.gallery-archive-section > .team-heading {
+  margin: 0 0 25px;
+}
+.gallery-archive-section + .gallery-archive-section {
+  margin-top: clamp(36px, 5vw, 64px);
+  padding-top: clamp(25px, 3vw, 40px);
+  border-top: 1px solid var(--line);
+}
 .gallery-archive-intro {
   color: #bdb5c9;
   font-size: 14px;
