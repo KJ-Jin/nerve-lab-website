@@ -111,14 +111,14 @@ test('June 2026 Crowe teaching award and Jain neuroma grant appear in chronologi
   const titles = newsContent.news.map(item => item.title);
   const i1 = titles.indexOf('Dr. Crowe honored with Educator of the Year award');
   const i2 = titles.indexOf('NIH funding supports collaborative neuroma research');
-  assert.equal(i1, 2);
-  assert.equal(i2, 4);
+  assert.equal(i1, 3);
+  assert.equal(i2, 5);
   assert.equal(newsContent.news[i1].date, 'JUNE 2026');
   assert.equal(newsContent.news[i2].date, 'JUNE 2026');
   assert.ok(!('url' in newsContent.news[i1]), 'Do not invent an external Read More link');
   assert.ok(!('url' in newsContent.news[i2]), 'Do not invent an external Read More link');
-  assert.equal(newsContent.news[5].date, 'MAY 2026');
-  assert.equal(newsContent.news[6].date, 'FEBRUARY 2026');
+  assert.equal(newsContent.news[6].date, 'MAY 2026');
+  assert.equal(newsContent.news[7].date, 'FEBRUARY 2026');
 });
 
 test('News photo carousel stays hidden until real event photos with captions exist', async () => {
@@ -148,7 +148,6 @@ test('News photo carousel stays hidden until real event photos with captions exi
   for (const [fileName, caption] of [
     ['aanem-2026.jpg', 'Surgical Strategies for Functional Upper Extremity Reconstruction After Spinal Cord Injury'],
     ['assh-2026-presentation.jpg', 'CCC15: Adult Brachial Plexus Reconstruction'],
-    ['assh-2025-presentation.jpg', 'Patient Selection: Who, When, and What to Prioritize?'],
   ]) {
     assert.ok(liveNews.includes(fileName), `Missing ${fileName}`);
     assert.ok(liveNews.includes(caption), `Missing caption: ${caption}`);
@@ -156,10 +155,10 @@ test('News photo carousel stays hidden until real event photos with captions exi
   assert.ok(!liveNews.includes('cats-eating-together.webp'));
   assert.ok(!liveNews.includes('cat-on-tree.webp'));
   assert.ok(!liveNews.includes('close-up-cat.webp'));
-  assert.equal((liveNews.match(/data-news-gallery-slide/g) || []).length, 8);
-  assert.equal((liveNews.match(/data-news-gallery-caption/g) || []).length, 8);
+  assert.equal((liveNews.match(/data-news-gallery-slide/g) || []).length, 9);
+  assert.equal((liveNews.match(/data-news-gallery-caption/g) || []).length, 9);
   assert.ok(liveNews.includes('data-position="previous"'));
-  assert.equal((liveNews.match(/data-news-gallery-dot=/g) || []).length, 8);
+  assert.equal((liveNews.match(/data-news-gallery-dot=/g) || []).length, 9);
   assert.ok(!liveNews.includes('assh-2026-panel.jpg'));
 });
 
@@ -199,7 +198,7 @@ test('Home page uses updated research and innovation heading without NDRG', asyn
 
 test('News gallery captions use Dr. Liu talk descriptions and retain session details', async () => {
   const { default: news } = await import('../src/content/news.js');
-  assert.equal(news.gallery.photos.length, 11, 'Existing six photos plus five Crowe conference photos');
+  assert.equal(news.gallery.photos.length, 13, 'Existing six photos plus seven Crowe conference photos');
   const photos = news.gallery.photos.filter(photo => photo.caption.startsWith('Dr. Liu speaks on “'));
   assert.equal(photos.length, 4);
   for (const photo of photos) {
@@ -298,10 +297,10 @@ test('New NIH awards appear in the requested order with supplied descriptions', 
   const page = String(NewsPage());
   const liu = {"date":"JUNE 2026","title":"Dr. Liu awarded NIH grant to examine surface EMG-driven rehabilitation for nerve injury","description":"Dr. Yusha Katie Liu received an NIH early career R03 grant through the National Center for Medical Rehabilitation Research to conduct a two-center randomized clinical trial using surface EMG biofeedback to accelerate functional recovery after peripheral nerve surgery."};
   const grannan = {"date":"JANUARY 2023","title":"Dr. Grannan is named 2023 Neurosurgeon Research Career Development Program Scholar","description":"Dr. Benjamin Grannan has been selected to receive a highly competitive K12 award funded by the National Institutes of Health. This premier career development grant supports top early-career academic neurosurgeons nationwide as they establish independent, high-impact research programs."};
-  assert.deepEqual(entries[3], liu);
+  assert.deepEqual(entries[4], liu);
   assert.deepEqual(entries.at(-1), grannan);
-  assert.equal(entries[2].title, 'Dr. Crowe honored with Educator of the Year award');
-  assert.equal(entries[4].title, 'NIH funding supports collaborative neuroma research');
+  assert.equal(entries[3].title, 'Dr. Crowe honored with Educator of the Year award');
+  assert.equal(entries[5].title, 'NIH funding supports collaborative neuroma research');
   for (const item of [liu, grannan]) {
     assert.ok(page.includes(item.title));
     assert.ok(page.includes(item.description));
@@ -312,12 +311,12 @@ test('New NIH awards appear in the requested order with supplied descriptions', 
 test('Crowe talks are date-aligned with real uploaded photos and remain newest first', async () => {
   const { readFileSync } = await import('node:fs');
   const { speakingEngagements, gallery } = newsContent;
-  assert.equal(speakingEngagements.length, 11);
+  assert.equal(speakingEngagements.length, 12);
   const ids = speakingEngagements.map(t => t.id);
   assert.deepEqual(ids, [...ids].sort().reverse());
   const photos = gallery.photos.filter(p => p.talkId);
-  assert.equal(photos.length, 5);
-  const expected = {"images/news/events/crowe-2026-10-09-cadaver-course.webp":"2026-10-09","images/news/events/crowe-2026-09-16-assh.webp":"2026-09-16","images/news/events/crowe-2026-09-06-ascip.webp":"2026-09-06","images/news/events/crowe-2026-05-21-dublin-presentation.webp":"2026-05-21","images/news/events/crowe-2026-05-22-dublin-colleagues.webp":"2026-05-21"};
+  assert.equal(photos.length, 7);
+  const expected = {"images/news/events/crowe-2026-10-16-pstm-presentation.webp":"2026-10-16","images/news/events/crowe-2026-10-16-pstm-colleagues.webp":"2026-10-16","images/news/events/crowe-2026-10-09-cadaver-course.webp":"2026-10-09","images/news/events/crowe-2026-09-16-assh.webp":"2026-09-16","images/news/events/crowe-2026-09-06-ascip.webp":"2026-09-06","images/news/events/crowe-2026-05-21-dublin-presentation.webp":"2026-05-21","images/news/events/crowe-2026-05-22-dublin-colleagues.webp":"2026-05-21"};
   const page = String(NewsPage());
   for (const photo of photos) {
     assert.equal(photo.talkId, expected[photo.src]);
@@ -346,4 +345,24 @@ test('Gallery Archive callout has no More Moments eyebrow', () => {
   assert.ok(!page.includes('MORE MOMENTS'));
   assert.ok(page.includes('<h2>Gallery Archive</h2>'));
   assert.ok(page.includes('Explore Gallery Archive'));
+});
+
+
+test('New faculty honors are placed in the requested order with their source links', () => {
+  const entries = newsContent.news;
+  const page = String(NewsPage());
+  for (const [index, title, url] of [
+    [2, 'Dr. Smith named AAPM&R 2026 Innovator & Influencer', 'https://rehab.washington.edu/news-and-events/smith-named-aapm-and-r-2026-innovator-and-influencer/'],
+    [8, 'Dr. Friedrich selected for leadership role on ASSH Council', 'https://www.assh.org/s/about/council'],
+    [10, 'Dr. Friedrich honored with 2025 ACGME Parker J. Palmer Courage to Teach Award', 'https://www.acgme.org/newsroom/blog/2025/honoring-excellence-q-and-a-with-jeffrey-friedrich-md-mc-facs/'],
+    [13, 'Dr. Friedrich appointed as a Director of ABPS', 'https://www.abplasticsurgery.org/about-us/officers-directors/']
+  ]) {
+    assert.equal(entries[index].title, title);
+    assert.equal(entries[index].url, url);
+    assert.ok(page.includes(url));
+  }
+  assert.ok(page.includes('href="https://www.uwmedicine.org/locations/northwest-nerve-injury-harborview" target="_blank" rel="noopener noreferrer">Northwest Institute for Nerve Injury at Harborview Medical Center</a>'));
+  assert.ok(page.includes('Management of Severe, Delayed Ulnar Neuropathy'));
+  assert.equal(newsContent.gallery.photos[0].date, 'October 16, 2026');
+  assert.equal(newsContent.gallery.photos[1].date, 'October 16, 2026');
 });

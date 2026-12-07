@@ -1,4 +1,4 @@
-import { html } from '../lib/html.js';
+import { html, linkedDescription } from '../lib/html.js';
 import { PageBanner } from '../components/page-banner.js';
 import content from '../content/news.js';
 import { ArrowIcon } from '../components/arrow-icon.js';
@@ -17,7 +17,7 @@ export function NewsPage() {
           <span class="news-date">${item.date}</span>
           <div>
             <h2>${item.title}</h2>
-            <p>${item.description}</p>
+            <p>${linkedDescription(item.description, item.descriptionLinks)}</p>
             ${item.url && html`<a class="text-link" href="${item.url}" target="_blank" rel="noopener noreferrer">${item.linkLabel || 'Read more'} ${ArrowIcon('up-right')}</a>`}
           </div>
         </article>

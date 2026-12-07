@@ -43,14 +43,15 @@ test('only nine newest captioned photos appear in carousel, older photos move to
   assert.ok(archive.includes('Back to News'));
 });
 
-test('Archive shows explicitly archived photos before ten recent photos, without placeholders', () => {
+test('Archive shows explicitly archived and older photos after nine recent photos, without placeholders', () => {
   const archive = String(GalleryArchivePage());
   assert.ok(archive.includes('Gallery Archive'));
   assert.ok(!archive.includes('Older photos will appear here'));
   assert.ok(!archive.includes('Photos and memories from earlier'));
   assert.ok(!archive.includes('class="gallery-archive-intro"'));
-  assert.equal((archive.match(/class="gallery-archive-card"/g) ?? []).length, 3);
+  assert.equal((archive.match(/class="gallery-archive-card"/g) ?? []).length, 4);
   assert.ok(archive.includes('assh-2026-panel.jpg'));
+  assert.ok(archive.includes('assh-2025-presentation.jpg'));
   assert.ok(String(NewsPage()).includes('href="#gallery-archive"'));
 });
 
@@ -93,7 +94,7 @@ test('ASSH 2026 panel photo moves to Archive with unchanged caption; podium phot
   assert.ok(getArchivedPhotos(newsContent.gallery).includes(panel));
   assert.ok(getRecentPhotos(newsContent.gallery).includes(podium));
   assert.ok(!getRecentPhotos(newsContent.gallery).includes(panel));
-  assert.equal(getRecentPhotos(newsContent.gallery).length, 8);
+  assert.equal(getRecentPhotos(newsContent.gallery).length, 9);
   const carousel = String(NewsGallery(newsContent.gallery));
   const archive = String(GalleryArchivePage(newsContent.gallery));
   assert.ok(carousel.includes('assh-2026-presentation.jpg'));
@@ -117,7 +118,7 @@ test('The two nerve clinic anniversary photos remain only in Archive with dates 
     assert.ok(archive.includes(date));
     assert.ok(!recent.includes(filename), `Archive-only photo leaked into carousel: ${filename}`);
   }
-  assert.equal((archive.match(/class="gallery-archive-card"/g) || []).length, 3);
+  assert.equal((archive.match(/class="gallery-archive-card"/g) || []).length, 4);
   assert.equal((archive.match(/href="https:\/\/www.uwmedicine.org\/locations\/northwest-nerve-injury-harborview"/g) || []).length, 2);
   assert.ok(archive.includes(`>${clinic}</a>`));
   assert.ok(archive.includes('celebrates its two-year anniversary'));

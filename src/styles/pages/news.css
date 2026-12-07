@@ -356,3 +356,13 @@
 .speaking-photos img { display: block; width: 100%; height: clamp(180px, 22vw, 270px); object-fit: contain; background: #08090d; }
 .speaking-photos figcaption { padding-top: 8px; font-size: 12px; line-height: 1.6; color: #c6c0d0; }
 @media(max-width:640px) { .speaking-engagements { padding-bottom: 65px; } }
+
+/* Inline institution links within News announcements. */
+.news-entry p a {
+  color: #dfcafa;
+  text-decoration: underline;
+  text-decoration-color: var(--uw-gold-muted);
+  text-underline-offset: 3px;
+}
+.news-entry p a:hover,
+.news-entry p a:focus-visible { color: #fff; }

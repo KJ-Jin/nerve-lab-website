@@ -13,6 +13,20 @@ export default {
     intervalMs: 6000,
     photos: [
       {
+        src: "images/news/events/crowe-2026-10-16-pstm-presentation.webp",
+        alt: "Conference presentation with Northwest Institute for Nerve Injury slide and panel of speakers",
+        caption: "Dr. Crowe speaks on “Management of Severe, Delayed Ulnar Neuropathy” at Plastic Surgery: The Meeting 2026 in Houston, Texas.",
+        date: "October 16, 2026",
+        talkId: "2026-10-16",
+      },
+      {
+        src: "images/news/events/crowe-2026-10-16-pstm-colleagues.webp",
+        alt: "Five conference speakers posing together in front of the podium",
+        caption: "Dr. Crowe with colleagues at Plastic Surgery: The Meeting 2026 in Houston, Texas, where he spoke on “Management of Severe, Delayed Ulnar Neuropathy.”",
+        date: "October 16, 2026",
+        talkId: "2026-10-16",
+      },
+      {
         src: "images/news/events/crowe-2026-10-09-cadaver-course.webp",
         alt: "Faculty and participants working together at a cadaveric surgery course",
         caption: "Dr. Crowe serves as faculty for the “Surgery of the Spastic Elbow and Hand Cadaveric Course” at the Checkpoint Surgical Nerve Master Series in Chicago, IL.",
@@ -117,6 +131,13 @@ export default {
       "location": "Seattle, WA"
     },
     {
+      id: "2026-10-16",
+      date: "October 16, 2026",
+      title: "Management of Severe, Delayed Ulnar Neuropathy",
+      event: "Plastic Surgery: The Meeting 2026",
+      location: "Houston, Texas",
+    },
+    {
       "id": "2026-10-09",
       "date": "October 9–10, 2026",
       "title": "Surgery of the Spastic Elbow and Hand Cadaveric Course (faculty)",
@@ -191,6 +212,13 @@ export default {
       url: 'https://www.assh.org/annualmeeting/general-information/awards',
     },
     {
+      date: "JUNE 2026",
+      title: "Dr. Smith named AAPM&R 2026 Innovator & Influencer",
+      description: "Dr. Sarah Smith was recognized by the American Academy of Physical Medicine and Rehabilitation as a 2026 Innovator & Influencer for her significant contributions to the Northwest Institute for Nerve Injury at Harborview Medical Center. This honor celebrates early- and mid-career physiatrists who have accomplished something innovative or influential within the specialty of PM&R.",
+      descriptionLinks: {"Northwest Institute for Nerve Injury at Harborview Medical Center":"https://www.uwmedicine.org/locations/northwest-nerve-injury-harborview"},
+      url: "https://rehab.washington.edu/news-and-events/smith-named-aapm-and-r-2026-innovator-and-influencer/",
+    },
+    {
       date: 'JUNE 2026',
       title: 'Dr. Crowe honored with Educator of the Year award',
       description: 'Dr. Christopher Crowe was named the inaugural Educator of the Year by the University of Washington Hand and Microvascular Surgery Fellowship. Chosen by the hand and microvascular surgery fellows, the new award honors the hand faculty member who has made the greatest impact on trainee education.',
@@ -218,10 +246,22 @@ export default {
       url: 'https://checkpointsurgical.com/news/harborview-medical-center-fastr-ten-study-site',
     },
     {
+      date: "OCTOBER 2025",
+      title: "Dr. Friedrich selected for leadership role on ASSH Council",
+      description: "Dr. Jeffrey Friedrich will serve as a Member-at-Large on the American Society for Surgery of the Hand Council from 2025 to 2028. As the governing body of a premier subspecialty society devoted to hand surgery, the ASSH Council is made up of a small group of leaders who guide the Society’s direction.",
+      url: "https://www.assh.org/s/about/council",
+    },
+    {
       date: 'OCTOBER 2025',
       title: 'Neuraptive Therapeutics begins Phase 3 NTX-001 clinical trial',
       description: 'Neuraptive Therapeutics announced the first patient enrollment in its Phase 3 multicenter randomized clinical trial evaluating NTX-001 in the surgical treatment of traumatic upper extremity peripheral nerve injuries. Dr. Yusha Katie Liu is the lead investigator of this clinical study at the University of Washington.',
       url: 'https://www.businesswire.com/news/home/20251002748937/en/Neuraptive-Therapeutics-Inc.-Announces-First-Patient-Enrolled-in-Phase-3-Clinical-Trial-Evaluating-the-Safety-and-Efficacy-of-NTX-001-Compared-to-Standard-of-Care-in-the-Treatment-of-Upper-Extremity-Transected-Nerves-Requiring-Surgical-Repair',
+    },
+    {
+      date: "NOVEMBER 2024",
+      title: "Dr. Friedrich honored with 2025 ACGME Parker J. Palmer Courage to Teach Award",
+      description: "Dr. Jeffrey Friedrich, Program Director for Plastic Surgery at the University of Washington, was recognized by the Accreditation Council for Graduate Medical Education (ACGME) with the 2025 Parker J. Palmer Courage to Teach Award. Among the highest honors in medical education, the award is given to only 10 program directors nationally across all specialties. It honors program directors who find innovative ways to teach residents and who provide quality health care while staying connected to their original impulse to care for others.",
+      url: "https://www.acgme.org/newsroom/blog/2025/honoring-excellence-q-and-a-with-jeffrey-friedrich-md-mc-facs/",
     },
     {
       date: 'OCTOBER 2024',
@@ -235,6 +275,12 @@ export default {
       title: 'Dr. Liu receives ASSH basic science grant funding',
       description: 'Dr. Yusha Katie Liu, in collaboration with Dr. Sam Rayner, received a 2024 American Society for Surgery of the Hand basic science grant for their project, “Patterned Microvascular Patches to Promote Angiogenesis in Nerve Surgery.”',
       url: 'https://afsh.assh.org/s/basic-science-grants',
+    },
+    {
+      date: "MAY 2024",
+      title: "Dr. Friedrich appointed as a Director of ABPS",
+      description: "Dr. Jeffrey Friedrich will serve as a Director of the American Board of Plastic Surgery from 2024 to 2030. The ABPS is led by a select group of directors who promote safe, ethical, efficacious plastic surgery to the public by maintaining high standards for the education, examination, certification and continuous certification of plastic surgeons.",
+      url: "https://www.abplasticsurgery.org/about-us/officers-directors/",
     },
     {
       date: 'JANUARY 2024',
