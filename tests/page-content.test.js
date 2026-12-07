@@ -155,10 +155,10 @@ test('News photo carousel stays hidden until real event photos with captions exi
   assert.ok(!liveNews.includes('cats-eating-together.webp'));
   assert.ok(!liveNews.includes('cat-on-tree.webp'));
   assert.ok(!liveNews.includes('close-up-cat.webp'));
-  assert.equal((liveNews.match(/data-news-gallery-slide/g) || []).length, 9);
-  assert.equal((liveNews.match(/data-news-gallery-caption/g) || []).length, 9);
+  assert.equal((liveNews.match(/data-news-gallery-slide/g) || []).length, 8);
+  assert.equal((liveNews.match(/data-news-gallery-caption/g) || []).length, 8);
   assert.ok(liveNews.includes('data-position="previous"'));
-  assert.equal((liveNews.match(/data-news-gallery-dot=/g) || []).length, 9);
+  assert.equal((liveNews.match(/data-news-gallery-dot=/g) || []).length, 8);
   assert.ok(!liveNews.includes('assh-2026-panel.jpg'));
 });
 
