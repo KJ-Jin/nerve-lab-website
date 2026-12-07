@@ -51,14 +51,22 @@ export function TeamGroupPage(group) {
           ${MemberGrid(group.principalInvestigators)}
         </div>
       `}
-      ${group.members?.length > 0 && html`
+      ${group.id !== 'clinical' && group.members?.length > 0 && html`
         <div class="team-members-section">
-          <h2 class="team-heading">${group.id === 'clinical' ? 'Clinical Team' : 'Team Members'}</h2>
+          <h2 class="team-heading">Team Members</h2>
           ${MemberGrid(group.members)}
         </div>
       `}
     </section>
     ${group.collaborators?.items?.length > 0 && Collaborators(group.collaborators)}
+    ${group.id === 'clinical' && group.members?.length > 0 && html`
+      <section class="shell-wide team-group-detail clinical-team-members" aria-label="Team Members">
+        <div class="team-members-section">
+          <h2 class="team-heading">Team Members</h2>
+          ${MemberGrid(group.members)}
+        </div>
+      </section>
+    `}
     <div class="shell-wide team-group-return">
       <a class="text-link" href="#people">${ArrowIcon('right')} Back to Team</a>
     </div>

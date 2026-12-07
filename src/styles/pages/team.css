@@ -306,3 +306,17 @@
     margin-bottom: 42px;
   }
 }
+
+
+/* Clinical members: same square portrait cards and heading as Basic Science.
+ * Research manager occupies the first row; fellows begin on the next row. */
+.clinical-team-members {
+  border-top: 1px solid var(--line);
+  padding-top: clamp(25px, 3vw, 40px);
+}
+.clinical-team-members .team-heading {
+  margin-top: 0;
+}
+.clinical-team-members .member-card:nth-child(2) {
+  grid-column-start: 1;
+}

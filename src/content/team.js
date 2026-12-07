@@ -133,7 +133,28 @@ export default {
           photoPosition: '100%',
         },
       ],
-      members: [],
+      members: [
+        {
+          name: 'Sara DePaoli',
+          role: 'Research Manager',
+          photo: 'images/team/clinical-team-sara-depaoli.webp',
+        },
+        {
+          name: 'Ashtyn Moser',
+          role: 'Medical Student Research Fellow',
+          photo: 'images/team/clinical-team-ashtyn-moser.webp',
+        },
+        {
+          name: 'Haneul Ryou',
+          role: 'Medical Student Research Fellow',
+          photo: 'images/team/haneul-ryou.webp',
+        },
+        {
+          name: 'Jose Segura-Bermudez',
+          role: 'Medical Student Research Fellow',
+          photo: 'images/team/clinical-team-jose-segura-bermudez.webp',
+        },
+      ],
       collaborators: {
         title: 'Clinical Research Collaborators',
         intro: 'Clinician scientists partnering with us on collaborative multi-institutional studies',

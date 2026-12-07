@@ -26,10 +26,10 @@ test('Team landing page has two vertically stacked clickable group-photo slots, 
   assert.ok(!landing.includes('class="collaborator-card"'));
 });
 
-test('Haneul Ryou and Joyce Liu are shown only on Basic Science Lab Team', () => {
+test('Haneul Ryou is on both teams and Joyce Liu remains on Basic Science only', () => {
   assert.ok(basic.members.some(member => member.name === 'Haneul Ryou'));
   assert.ok(basic.members.some(member => member.name === 'Joyce Liu'));
-  assert.equal(clinical.members.length, 0);
+  assert.equal(clinical.members.length, 4);
   const haneul = basic.members.find(person => person.name === 'Haneul Ryou');
   assert.equal(haneul.role, 'Medical Student Research Fellow');
   assert.equal(haneul.photo, 'images/team/haneul-ryou.webp');
@@ -39,22 +39,22 @@ test('Haneul Ryou and Joyce Liu are shown only on Basic Science Lab Team', () =>
   assert.equal(joyce.photo, 'images/team/joyce-liu.png');
   assert.match(joyce.bio, /cardiovascular research/);
   assert.equal(basic.members.length, 5);
-  assert.deepEqual(clinical.members, []);
+  assert.equal(clinical.members.length, 4);
 });
 
-test('Member cards appear on Basic Science and only PI cards appear on Clinical Research', () => {
+test('Member cards appear on both teams, with clinical PIs unchanged', () => {
   const basics = String(TeamGroupPage(basic));
   const clinic = String(TeamGroupPage(clinical));
   assert.equal((basics.match(/class="member-card"/g) || []).length, 5);
-  assert.equal((clinic.match(/class="member-card"/g) || []).length, 7);
+  assert.equal((clinic.match(/class="member-card"/g) || []).length, 11);
   assert.ok(basics.includes('Team Members'));
   assert.ok(basics.includes('images/team/haneul-ryou.webp'));
   assert.ok(basics.includes('images/team/joyce-liu.png'));
-  assert.ok(!clinic.includes('class="team-members-section"'));
-  assert.ok(!clinic.includes('images/team/haneul-ryou.webp'));
+  assert.ok(clinic.includes('class="team-members-section"'));
+  assert.ok(clinic.includes('images/team/haneul-ryou.webp'));
   assert.ok(!clinic.includes('images/team/joyce-liu.png'));
   assert.ok(!clinic.includes('Joyce Liu'));
-  assert.ok(!clinic.includes('Haneul Ryou'));
+  assert.ok(clinic.includes('Haneul Ryou'));
   assert.ok(clinic.includes('Clinical Research Collaborators'));
   for (const page of [basics, clinic]) {
     assert.ok(page.includes('href="#people"'));
@@ -103,10 +103,10 @@ test('Clinical PIs keep their portraits in the requested W layout order', () => 
     assert.equal(clinical.principalInvestigators[i].photoPosition, ['66.666667%', '16.666667%', '33.333333%', undefined, '83.333333%', '50%', '100%'][i]);
     assert.ok(page.includes(names[i]));
   }
-  assert.deepEqual(clinical.members, []);
+  assert.equal(clinical.members.length, 4);
   assert.ok(page.includes('Principal Investigators'));
-  assert.ok(!page.includes('class="team-members-section"'));
-  assert.equal((page.match(/class="member-card"/g) || []).length, 7);
+  assert.ok(page.includes('class="team-members-section"'));
+  assert.equal((page.match(/class="member-card"/g) || []).length, 11);
   assert.equal(clinical.collaborators.items.length, 3);
   assert.deepEqual(clinical.collaborators.items.map(c=>c.name), ['Christopher Dy, MD, MPH', 'David Brogan, MD', 'Wesley Thayer, MD, PhD']);
 });
@@ -174,7 +174,7 @@ test('Clinical principal investigators form a staggered W: four above, three cen
     'Christopher S. Crowe, MD',
     'Whitney M. Morean, PhD',
   ]);
-  const members = clinical.members.map(person => surname(person.name));
+  const members = clinical.members.filter(person => person.role === 'Medical Student Research Fellow').map(person => surname(person.name));
   assert.deepEqual(members, [...members].sort((a,b) => a.localeCompare(b, 'en')));
 });
 
@@ -212,4 +212,50 @@ test('Clinical PI portraits use the exact original screenshot grid size and W ar
   assert.ok(!css.includes('transform: scale(0.88)'), 'Aaron framing must be in the image, not a CSS border');
   assert.equal(clinical.principalInvestigators[1].photo, 'images/team/clinical-pis-sprite.webp');
   assert.equal(clinical.principalInvestigators.length, 7);
+});
+
+
+test('Clinical team members appear at the bottom with manager first, alphabetized fellows and real portraits', async () => {
+  const { statSync, readFileSync } = await import('node:fs');
+  const page = String(TeamGroupPage(clinical));
+  const expected = [
+  {
+    "name": "Sara DePaoli",
+    "role": "Research Manager",
+    "photo": "images/team/clinical-team-sara-depaoli.webp"
+  },
+  {
+    "name": "Ashtyn Moser",
+    "role": "Medical Student Research Fellow",
+    "photo": "images/team/clinical-team-ashtyn-moser.webp"
+  },
+  {
+    "name": "Haneul Ryou",
+    "role": "Medical Student Research Fellow",
+    "photo": "images/team/haneul-ryou.webp"
+  },
+  {
+    "name": "Jose Segura-Bermudez",
+    "role": "Medical Student Research Fellow",
+    "photo": "images/team/clinical-team-jose-segura-bermudez.webp"
+  }
+];
+  assert.deepEqual(clinical.members, expected);
+  assert.equal(clinical.members[2].photo, basic.members.find(p => p.name === 'Haneul Ryou').photo);
+  const sectionStart = page.indexOf('class="shell-wide team-group-detail clinical-team-members"');
+  assert.ok(sectionStart > page.indexOf('Clinical Research Collaborators'));
+  const section = page.slice(sectionStart, page.indexOf('class="shell-wide team-group-return"', sectionStart));
+  assert.ok(section.includes('<h2 class="team-heading">Team Members</h2>'));
+  assert.equal((section.match(/class="member-card"/g) || []).length, 4);
+  assert.ok(!section.includes('member-description'));
+  for (const p of expected) {
+    assert.ok(statSync(new URL('../' + p.photo, import.meta.url)).size > 3000);
+    assert.ok(section.includes('src="' + p.photo + '"'));
+    assert.ok(section.includes('<h3 class="member-name">' + p.name + '</h3>'));
+    assert.ok(section.includes('<div class="member-role">' + p.role + '</div>'));
+  }
+  for (let i = 1; i < expected.length; i++) assert.ok(section.indexOf(expected[i-1].name) < section.indexOf(expected[i].name));
+  const styles = readFileSync(new URL('../src/styles/pages/team.css', import.meta.url), 'utf8');
+  assert.match(styles, /\.clinical-team-members\s*\{[^}]*border-top:\s*1px solid var\(--line\)/);
+  assert.match(styles, /\.clinical-team-members \.member-card:nth-child\(2\)\s*\{[^}]*grid-column-start:\s*1/);
 });
