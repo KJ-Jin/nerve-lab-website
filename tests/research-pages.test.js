@@ -12,7 +12,7 @@ function render(content) {
 import team from '../src/content/team.js';
 import { TeamGroupPage } from '../src/pages/team-group.js';
 
-test('Clinical collaborators appear before the new bottom Team Members section, not on the Research page', () => {
+test('Clinical collaborators appear below Team Members, not on the Research page', () => {
   const group = team.groups.find(group => group.id === 'clinical');
   const page = String(TeamGroupPage(group));
   const research = render(clinical);
@@ -32,7 +32,7 @@ test('Clinical collaborators appear before the new bottom Team Members section, 
   assert.ok(page.includes('Virginia Commonwealth University'));
   for (const name of collaborators) assert.ok(page.includes(name), `Missing ${name}`);
   for (const url of urls) assert.ok(page.includes(url), `Missing ${url}`);
-  assert.ok(page.indexOf('class="shell collaborator-section"') < page.indexOf('class="shell-wide team-group-detail clinical-team-members"'));
+  assert.ok(page.indexOf('class="shell collaborator-section"') > page.indexOf('class="shell-wide team-group-detail clinical-team-members"'));
   assert.ok(!research.includes('class="collaborator-section"'));
   assert.ok(!('collaborators' in clinical));
 });
