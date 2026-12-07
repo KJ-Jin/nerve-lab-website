@@ -234,3 +234,44 @@ test('Each paired presentation has one card and caption, even when a companion r
   assert.equal((allArchived.match(/data-photo-count="2"/g) || []).length, 3);
   assert.equal((allArchived.match(/class="gallery-archive-card"/g) || []).length, 10);
 });
+
+
+test('Archive multi-photo cards show one photo at a time with independent manual controls', async () => {
+  const { initArchiveCarousels } = await import('../src/lib/archive-carousel.js');
+  const { readFileSync } = await import('node:fs');
+  const archive = String(GalleryArchivePage());
+  const cards = archive.match(/<figure class="gallery-archive-card"[\s\S]*?<\/figure>/g) || [];
+  for (const card of cards) {
+    const multi = card.includes('data-photo-count="2"');
+    assert.equal(card.includes('data-archive-next'), multi);
+    assert.equal(card.includes('data-archive-previous'), multi);
+    assert.equal((card.match(/decoding="async" hidden/g) || []).length, multi ? 1 : 0);
+  }
+  const makeCard = count => {
+    const slides = Array.from({length:count}, () => ({hidden:false}));
+    const control = () => ({addEventListener(type, fn) { this[type] = fn; }});
+    const previous = control(), next = control(), counter = {textContent:''};
+    return {slides, previous, next, counter, querySelectorAll: () => slides,
+      querySelector: selector => ({'[data-archive-previous]':previous,'[data-archive-next]':next,'[data-archive-counter]':counter})[selector],
+      addEventListener(type, fn) { this[type] = fn; }};
+  };
+  const a = makeCard(3), b = makeCard(2);
+  initArchiveCarousels({querySelectorAll: () => [a,b]});
+  assert.deepEqual(a.slides.map(s=>s.hidden), [false,true,true]);
+  a.next.click();
+  assert.deepEqual(a.slides.map(s=>s.hidden), [true,false,true]);
+  assert.equal(a.counter.textContent,'2 / 3');
+  assert.deepEqual(b.slides.map(s=>s.hidden), [false,true]);
+  a.previous.click();
+  a.previous.click();
+  assert.equal(a.counter.textContent,'3 / 3');
+  a.next.click();
+  assert.equal(a.counter.textContent,'1 / 3');
+  b.keydown({key:'ArrowRight', preventDefault(){}});
+  assert.equal(b.counter.textContent,'2 / 2');
+  const css = readFileSync(new URL('../src/styles/pages/news.css', import.meta.url), 'utf8');
+  assert.ok(!css.includes('.gallery-archive-card:not([data-photo-count="1"])'));
+  assert.match(css,/\.gallery-archive-images img\[hidden\]\s*\{\s*display: none;/);
+  const main = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
+  assert.ok(main.includes('initArchiveCarousels();'));
+});

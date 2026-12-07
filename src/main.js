@@ -8,6 +8,7 @@ import { PublicationsPage } from './pages/publications.js';
 import { NewsPage } from './pages/news.js';
 import { GalleryArchivePage } from './pages/gallery-archive.js';
 import { initNewsGallery } from './lib/news-gallery.js';
+import { initArchiveCarousels } from './lib/archive-carousel.js';
 import { ContactPage } from './pages/contact.js';
 
 import clinical from './content/research-clinical.js';
@@ -44,3 +45,4 @@ for (const [id, renderPage] of Object.entries(routes)) {
 initNav();
 startRouter(Object.keys(routes), { onNavigate: updateNav });
 initNewsGallery();
+initArchiveCarousels();
