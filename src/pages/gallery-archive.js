@@ -39,8 +39,8 @@ function ArchiveSection(title, id, cards) {
             <div class="gallery-archive-images">
               ${images.map((image, index) => html`<img data-archive-slide src="${image.src}" alt="${image.alt || image.caption}" loading="lazy" decoding="async" ${index > 0 && html`hidden`}>`)}
               ${images.length > 1 && html`
-                <button type="button" class="archive-photo-arrow archive-photo-previous" data-archive-previous aria-label="Previous presentation photo">${ArrowIcon('right')}</button>
-                <button type="button" class="archive-photo-arrow archive-photo-next" data-archive-next aria-label="Next presentation photo">${ArrowIcon('right')}</button>
+                <button type="button" class="archive-photo-arrow archive-photo-previous" data-archive-previous aria-label="Previous presentation photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button>
+                <button type="button" class="archive-photo-arrow archive-photo-next" data-archive-next aria-label="Next presentation photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
                 <span class="archive-photo-counter" data-archive-counter aria-live="polite">1 / ${images.length}</span>
               `}
             </div>

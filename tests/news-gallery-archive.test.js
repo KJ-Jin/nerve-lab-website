@@ -275,3 +275,18 @@ test('Archive multi-photo cards show one photo at a time with independent manual
   const main = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
   assert.ok(main.includes('initArchiveCarousels();'));
 });
+
+
+test('Archive carousel arrows are plain chevrons without circular borders or movement on interaction', async () => {
+  const { readFileSync } = await import('node:fs');
+  const css = readFileSync(new URL('../src/styles/pages/news.css', import.meta.url), 'utf8');
+  const rule = css.match(/\.archive-photo-arrow\s*\{([^}]+)\}/)[1];
+  assert.match(rule, /border:\s*0;/);
+  assert.match(rule, /border-radius:\s*0;/);
+  assert.match(rule, /background:\s*transparent;/);
+  assert.match(rule, /transform:\s*none;/);
+  assert.match(rule, /transition:\s*none;/);
+  const page = String(GalleryArchivePage());
+  assert.ok(page.includes('d="m15 5-7 7 7 7"'));
+  assert.ok(page.includes('d="m9 5 7 7-7 7"'));
+});

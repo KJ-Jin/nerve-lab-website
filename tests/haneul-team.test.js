@@ -266,5 +266,9 @@ test('Clinical team members precede collaborators with manager first, alphabetiz
   for (let i = 1; i < expected.length; i++) assert.ok(section.indexOf(expected[i-1].name) < section.indexOf(expected[i].name));
   const styles = readFileSync(new URL('../src/styles/pages/team.css', import.meta.url), 'utf8');
   assert.match(styles, /\.clinical-team-members\s*\{[^}]*border-top:\s*1px solid var\(--line\)/);
-  assert.match(styles, /\.clinical-team-members \.member-card:nth-child\(2\)\s*\{[^}]*grid-column-start:\s*1/);
+  assert.match(styles, /\.clinical-team-members \.member-card:nth-child\(2\)\s*\{[^}]*grid-column:\s*1\s*\/\s*span 2/);
+  assert.match(styles, /\.clinical-team-members \.members-grid\s*\{[^}]*grid-template-columns:\s*repeat\(8, minmax\(0, 1fr\)\)/);
+  assert.match(styles, /\.clinical-team-members \.member-card\s*\{[^}]*grid-column:\s*span 2/);
+  assert.match(styles, /@media \(max-width: 900px\)[\s\S]*?\.clinical-team-members \.members-grid\s*\{[^}]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\)/);
+  assert.match(styles, /@media \(max-width: 640px\)[\s\S]*?\.clinical-team-members \.members-grid\s*\{[^}]*grid-template-columns:\s*1fr/);
 });

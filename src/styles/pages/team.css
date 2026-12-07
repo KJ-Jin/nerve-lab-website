@@ -308,7 +308,7 @@
 }
 
 
-/* Clinical members: same square portrait cards and heading as Basic Science.
+/* Clinical members: match the faculty PI square portrait dimensions.
  * Research manager occupies the first row; fellows begin on the next row. */
 .clinical-team-members {
   border-top: 1px solid var(--line);
@@ -317,6 +317,29 @@
 .clinical-team-members .team-heading {
   margin-top: 0;
 }
+.clinical-team-members .members-grid {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+.clinical-team-members .member-card {
+  min-width: 0;
+  grid-column: span 2;
+}
 .clinical-team-members .member-card:nth-child(2) {
-  grid-column-start: 1;
+  grid-column: 1 / span 2;
+}
+@media (max-width: 900px) {
+  .clinical-team-members .members-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .clinical-team-members .member-card {
+    grid-column: auto;
+  }
+  .clinical-team-members .member-card:nth-child(2) {
+    grid-column: 1 / span 1;
+  }
+}
+@media (max-width: 640px) {
+  .clinical-team-members .members-grid {
+    grid-template-columns: 1fr;
+  }
 }

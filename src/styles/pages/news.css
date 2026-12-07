@@ -310,29 +310,41 @@
 }
 .archive-photo-arrow {
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
+  top: calc(50% - 22px);
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   padding: 0;
-  border: 1px solid rgba(255,255,255,.45);
-  border-radius: 50%;
-  background: rgba(8,9,13,.8);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   color: #fff;
   cursor: pointer;
+  transform: none;
+  transition: none;
+  opacity: .9;
 }
 .archive-photo-arrow:hover,
-.archive-photo-arrow:focus-visible {
-  background: #4b2e83;
-  outline: 2px solid #fff;
-  outline-offset: 2px;
+.archive-photo-arrow:focus-visible,
+.archive-photo-arrow:active {
+  color: #fff;
+  background: transparent;
+  transform: none;
+  opacity: 1;
 }
-.archive-photo-arrow .site-arrow { width: 22px; height: 22px; }
-.archive-photo-previous { left: 10px; }
-.archive-photo-previous .site-arrow { transform: rotate(180deg); }
-.archive-photo-next { right: 10px; }
+.archive-photo-arrow:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}
+.archive-photo-arrow svg {
+  width: 27px;
+  height: 27px;
+  filter: drop-shadow(0 1px 2px #000) drop-shadow(0 0 3px #000);
+  pointer-events: none;
+}
+.archive-photo-previous { left: 5px; }
+.archive-photo-next { right: 5px; }
 .archive-photo-counter {
   position: absolute;
   bottom: 10px;
