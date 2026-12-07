@@ -36,8 +36,13 @@ test('GA4 records one manual pageview per route change with sanitized URLs', () 
   const views = calls.filter(a => a[0] === 'event' && a[1] === 'page_view').map(a=>a[2]);
   assert.equal(views.length, 3);
   assert.equal(views[0].page_referrer, 'https://example.org/');
-  assert.equal(views[1].page_location, 'https://depts.washington.edu/uwnerve/#team-clinical');
+  assert.equal(views[1].page_location, 'https://depts.washington.edu/uwnerve/team-clinical');
   assert.equal(views[2].page_referrer, views[1].page_location);
+  assert.equal(views[0].page_location, 'https://depts.washington.edu/uwnerve/home');
+  assert.equal(views[1].page_referrer, views[0].page_location);
+  assert.equal(f.doc.title, views[2].page_title);
+  assert.ok(configs.every(a => a[2].send_page_view === false));
+  assert.ok(configs.slice(1).every(a => a[2].update === true));
   assert.ok(!JSON.stringify(calls).includes('private'));
 });
 test('GA4 respects browser privacy preference signals', () => {
@@ -46,4 +51,16 @@ test('GA4 respects browser privacy preference signals', () => {
     f.track('home');
     assert.equal(f.scripts.length, 0);
   }
+});
+
+test('Each of the eleven website sections has its own fragment-free GA4 reporting path and title', () => {
+  const f = fixture('https://depts.washington.edu/uwnerve/');
+  const routes = ['home','research','research-basic','research-clinical','people','team-basic','team-clinical','publications','news','gallery-archive','contact'];
+  routes.forEach(route => f.track(route));
+  const views = f.win.dataLayer.map(a=>Array.from(a)).filter(a=>a[0]==='event' && a[1]==='page_view').map(a=>a[2]);
+  assert.equal(views.length, routes.length);
+  assert.equal(new Set(views.map(v=>v.page_title)).size, routes.length);
+  assert.deepEqual(views.map(v=>new URL(v.page_location).pathname), routes.map(route=>'/uwnerve/'+route));
+  assert.ok(views.every(v=>!new URL(v.page_location).hash && !new URL(v.page_location).search));
+  assert.equal(f.win.location.href, 'https://depts.washington.edu/uwnerve/');
 });

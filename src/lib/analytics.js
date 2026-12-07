@@ -1,6 +1,7 @@
 // GA4 for the public UW website only. Do not load Google tags on previews.
 // Before production deployment: confirm institutional privacy approval and
-// turn off Enhanced Measurement in the GA4 stream (manual route pageviews).
+// disable only automatic browser-history page changes in Enhanced Measurement.
+// Other approved Enhanced Measurement features may remain enabled.
 export const MEASUREMENT_ID = 'G-M7JZ649HQM';
 const SITE = 'https://depts.washington.edu/uwnerve/';
 const TITLES = Object.freeze({
@@ -16,6 +17,12 @@ const TITLES = Object.freeze({
   'gallery-archive': 'Gallery Archive',
   contact: 'Contact',
 });
+
+// Reporting-only paths omit fragments, which GA4's page-path dimension ignores.
+// These are virtual analytics paths, not navigable website addresses.
+function reportingLocation(route) {
+  return SITE + route;
+}
 
 export function isProduction(location) {
   return location.protocol === 'https:' &&
@@ -42,11 +49,14 @@ export function createAnalytics(win = window, doc = document) {
 
   return function trackPage(route) {
     if (!Object.hasOwn(TITLES, route) || previous === route) return;
-    const page_location = SITE + (route === 'home' ? '' : '#' + route);
+    const page_location = reportingLocation(route);
     const page_title = TITLES[route] + ' | Northwest Institute for Nerve Injury';
     const page_referrer = previous
-      ? SITE + (previous === 'home' ? '' : '#' + previous)
+      ? reportingLocation(previous)
       : safeReferrer(doc.referrer);
+
+    // Align the browser title with the active route, including automatic events.
+    doc.title = page_title;
 
     if (!loaded) {
       win.dataLayer = win.dataLayer || [];
