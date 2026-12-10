@@ -2,8 +2,8 @@
 
 export default {
   heroImage: {
-    src: 'images/home/hero-cutaneous-fluorescence.webp',
-    alt: 'Green and magenta fluorescence microscopy image',
+    src: 'images/home/hero-hoechst-s100-tuj.webp',
+    alt: 'Green, magenta and blue fluorescence microscopy image',
   },
 
   kicker: {
