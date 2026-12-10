@@ -38,7 +38,8 @@ test('New homepage microscopy asset uses the existing dark overlay and remains l
   const home = String(HomePage());
   const css = textFile('src/styles/pages/home.css');
   const social = textFile('index.html');
-  const imagePath = 'images/home/hero-cutaneous-fluorescence.webp';
+  const imagePath = 'images/home/hero-hoechst-s100-tuj.webp';
+  assert.equal(content.heroImage.src, imagePath);
   const image = readFileSync(new URL('../' + imagePath, import.meta.url));
   assert.ok(image.length > 10000 && image.length < 300000);
   assert.equal(image.toString('ascii', 0, 4), 'RIFF');
