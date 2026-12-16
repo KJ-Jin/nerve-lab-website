@@ -85,3 +85,7 @@ description: ['First paragraph.', 'Second paragraph.'],
 **Colors, logo size, hero image focus.** Edit `src/styles/tokens.css`.
 
 **Add a page.** Create a content file and a template in `src/pages/`, then add a route in `src/main.js`. Finally, add a nav link in `index.html` with `href="#your-page"` and `data-page="your-page"`.
+
+## Google search indexing
+
+The canonical site is https://depts.washington.edu/uwnerve/. Both deployments share the canonical metadata; the GitHub site remains a preview. The build prerenders the homepage for crawlers. The sitemap lists only the real public homepage URL: hash-based sections and Analytics virtual paths are not independently crawlable pages. Submit https://depts.washington.edu/uwnerve/sitemap.xml through a URL-prefix Search Console property for https://depts.washington.edu/uwnerve/ after verifying ownership. The project-level robots.txt is copied to dist, but robots directives are only authoritative at the hostname root, which is managed by UW IT. Do not change the whole UW domain's robots configuration.

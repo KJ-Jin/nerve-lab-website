@@ -50,7 +50,9 @@ export function createAnalytics(win = window, doc = document) {
   return function trackPage(route) {
     if (!Object.hasOwn(TITLES, route) || previous === route) return;
     const page_location = reportingLocation(route);
-    const page_title = TITLES[route] + ' | Northwest Institute for Nerve Injury';
+    const page_title = route === 'home'
+      ? 'Northwest Institute for Nerve Injury | UW Nerve Lab'
+      : TITLES[route] + ' | Northwest Institute for Nerve Injury';
     const page_referrer = previous
       ? reportingLocation(previous)
       : safeReferrer(doc.referrer);

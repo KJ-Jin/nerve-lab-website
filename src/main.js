@@ -36,6 +36,8 @@ const routes = {
 // Render every page once up front; the router just shows/hides them.
 const main = document.getElementById('site-content');
 for (const [id, renderPage] of Object.entries(routes)) {
+  // The production build already contains the homepage markup.
+  if (id === 'home' && main.querySelector('#page-home')) continue;
   const page = document.createElement('div');
   page.className = 'page';
   page.id = `page-${id}`;
