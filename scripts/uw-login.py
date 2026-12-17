@@ -13,8 +13,18 @@ import termios
 import time
 import tty
 
-PROMPT = re.compile(rb"(?:^|\r?\n)ovid[0-9]*\$[ \t]*$")
+# Ovid's interactive shell may surround its prompt with ANSI colors,
+# bracketed-paste controls, OSC shell integration markers and title updates.
+# Strip only terminal control sequences, not visible text, before matching.
+OSC = re.compile(rb"\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)")
+CSI = re.compile(rb"\x1b\[[0-?]*[ -/]*[@-~]")
+OTHER_ESCAPE = re.compile(rb"\x1b(?:[()][0-2A-Za-z]|[=>])")
+PROMPT = re.compile(rb"(?:^|[\r\n])[ \t]*ovid[0-9]*\$[ \t]*$")
 SUCCESS = re.compile(rb"(?:^|\r?\n)UW_NERVE_PUBLISH_OK\r?\n")
+
+
+def visible_output(data):
+    return OTHER_ESCAPE.sub(b"", CSI.sub(b"", OSC.sub(b"", data)))
 
 
 def run(socket, target, command):
@@ -43,9 +53,10 @@ def run(socket, target, command):
                     break
                 os.write(sys.stdout.fileno(), data)
                 tail = (tail + data)[-8192:]
-                if SUCCESS.search(tail):
+                visible = visible_output(tail)
+                if SUCCESS.search(visible):
                     success = True
-                if state != "manual" and PROMPT.search(tail):
+                if state != "manual" and PROMPT.search(visible):
                     tail = b""
                     if state == "login":
                         os.write(fd, b"actas - uwnerve\r")
