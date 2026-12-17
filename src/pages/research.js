@@ -19,9 +19,8 @@ export function ResearchPage() {
       <div class="shell">
         <h2 class="eyebrow research-areas-heading">${areas.title}</h2>
         <div class="research-area-grid">
-          ${areas.items.map((area, i) => html`
+          ${areas.items.map((area) => html`
             <a class="research-area-link" href="${area.href}">
-              <span class="research-area-index">${String(i + 1).padStart(2, '0')}</span>
               <h3>${area.title}</h3>
               <span class="research-area-action">${area.linkText} ${ArrowIcon('right')}</span>
             </a>
