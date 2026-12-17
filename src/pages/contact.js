@@ -4,7 +4,7 @@ import { ArrowIcon } from '../components/arrow-icon.js';
 import content from '../content/contact.js';
 
 export function ContactPage() {
-  const { banner, locations, recruiting } = content;
+  const { banner, locations, facultyResearch, recruiting } = content;
 
   return html`
     ${PageBanner(banner)}
@@ -20,6 +20,16 @@ export function ContactPage() {
             <p>${place.address}</p>
           </div>
         `)}
+
+        <section class="contact-faculty-research" aria-labelledby="faculty-research-heading">
+          <div class="eyebrow" id="faculty-research-heading">${facultyResearch.eyebrow}</div>
+          ${facultyResearch.items.map((item) => html`
+            <div class="address-block">
+              <h2><a href="${item.url}" target="_blank" rel="noopener noreferrer">${item.name}</a></h2>
+              <p>${item.description}</p>
+            </div>
+          `)}
+        </section>
       </div>
 
       <aside class="contact-recruit">

@@ -155,10 +155,10 @@ test('News photo carousel stays hidden until real event photos with captions exi
   assert.ok(!liveNews.includes('cats-eating-together.webp'));
   assert.ok(!liveNews.includes('cat-on-tree.webp'));
   assert.ok(!liveNews.includes('close-up-cat.webp'));
-  assert.equal((liveNews.match(/data-news-gallery-slide/g) || []).length, 8);
-  assert.equal((liveNews.match(/data-news-gallery-caption/g) || []).length, 8);
+  assert.equal((liveNews.match(/data-news-gallery-slide/g) || []).length, 9);
+  assert.equal((liveNews.match(/data-news-gallery-caption/g) || []).length, 9);
   assert.ok(liveNews.includes('data-position="previous"'));
-  assert.equal((liveNews.match(/data-news-gallery-dot=/g) || []).length, 8);
+  assert.equal((liveNews.match(/data-news-gallery-dot=/g) || []).length, 9);
   assert.ok(!liveNews.includes('assh-2026-panel.jpg'));
 });
 
@@ -198,7 +198,7 @@ test('Home page uses updated research and innovation heading without NDRG', asyn
 
 test('News gallery captions use Dr. Liu talk descriptions and retain session details', async () => {
   const { default: news } = await import('../src/content/news.js');
-  assert.equal(news.gallery.photos.length, 13, 'Existing six photos plus seven Crowe conference photos');
+  assert.equal(news.gallery.photos.length, 14, 'All existing photos plus Dr. Grannan’s presentation');
   const photos = news.gallery.photos.filter(photo => photo.caption.startsWith('Dr. Liu speaks on “'));
   assert.equal(photos.length, 4);
   for (const photo of photos) {
@@ -370,4 +370,20 @@ test('New faculty honors are placed in the requested order with their source lin
   assert.ok(page.includes('Management of Severe, Delayed Ulnar Neuropathy'));
   assert.equal(newsContent.gallery.photos[0].date, 'October 16, 2026');
   assert.equal(newsContent.gallery.photos[1].date, 'October 16, 2026');
+});
+
+
+test('Contact includes both faculty research links and descriptions in the existing locations typography', async () => {
+  const { ContactPage } = await import('../src/pages/contact.js');
+  const { default: contact } = await import('../src/content/contact.js');
+  const page = String(ContactPage());
+  const heading = '<div class="eyebrow" id="faculty-research-heading">Explore More Research by Our Faculty</div>';
+  assert.ok(page.includes(heading));
+  assert.ok(page.indexOf(heading) > page.indexOf('850 Republican St., Seattle, WA 98109'));
+  assert.ok(page.indexOf(heading) < page.indexOf('class="contact-recruit"'));
+  const section = page.slice(page.indexOf(heading), page.indexOf('class="contact-recruit"'));
+  assert.equal((section.match(/class="address-block"/g) || []).length, 2);
+  assert.ok(section.includes('<h2><a href="https://uwsurgery.org/divisions/plastic-surgery/research/" target="_blank" rel="noopener noreferrer">UW Plastic Surgery Research</a></h2>'));
+  assert.ok(section.includes('<h2><a href="https://neurosurgery.uw.edu/research/research-labs/grannan-lab" target="_blank" rel="noopener noreferrer">Grannan Lab, UW Neurological Surgery</a></h2>'));
+  for (const { description } of contact.facultyResearch.items) assert.ok(section.includes(description.replaceAll('&', '&amp;')));
 });

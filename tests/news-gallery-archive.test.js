@@ -97,7 +97,7 @@ test('ASSH 2026 panel photo moves to Archive with unchanged caption; podium phot
   assert.ok(getArchivedPhotos(newsContent.gallery).includes(panel));
   assert.ok(getRecentPhotos(newsContent.gallery).includes(podium));
   assert.ok(!getRecentPhotos(newsContent.gallery).includes(panel));
-  assert.equal(getRecentPhotos(newsContent.gallery).length, 8);
+  assert.equal(getRecentPhotos(newsContent.gallery).length, 9);
   const carousel = String(NewsGallery(newsContent.gallery));
   const archive = String(GalleryArchivePage(newsContent.gallery));
   assert.ok(carousel.includes('assh-2026-presentation.jpg'));
@@ -232,7 +232,7 @@ test('Each paired presentation has one card and caption, even when a companion r
   const gallery = {photos: newsContent.gallery.photos.map(p => ({...p, archiveOnly:true}))};
   const allArchived = String(GalleryArchivePage(gallery));
   assert.equal((allArchived.match(/data-photo-count="2"/g) || []).length, 3);
-  assert.equal((allArchived.match(/class="gallery-archive-card"/g) || []).length, 10);
+  assert.equal((allArchived.match(/class="gallery-archive-card"/g) || []).length, 11);
 });
 
 
@@ -289,4 +289,23 @@ test('Archive carousel arrows are plain chevrons without circular borders or mov
   const page = String(GalleryArchivePage());
   assert.ok(page.includes('d="m15 5-7 7 7 7"'));
   assert.ok(page.includes('d="m9 5 7 7-7 7"'));
+});
+
+
+test('Dr. Grannan’s April 17 OHSU talk appears in chronological order with the supplied original photo and caption', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { createHash } = await import('node:crypto');
+  const src = 'images/news/events/grannan-2026-04-17-ohsu.webp';
+  const recent = getRecentPhotos(newsContent.gallery);
+  const index = recent.findIndex(p => p.src === src);
+  assert.equal(index, 7);
+  assert.equal(recent[index - 1].date, 'May 21, 2026');
+  assert.equal(recent[index].date, 'April 17, 2026');
+  assert.equal(recent[index + 1].date, 'October 9, 2025');
+  assert.equal(recent[index].caption, 'Dr. Grannan speaks on “Nerve Transfer Surgery for Nerve Injury” at the OHSU Stereotactic and Functional Neurosurgery Course in Portland, OR.');
+  const page = String(NewsPage());
+  assert.ok(page.includes(src));
+  assert.ok(page.includes(recent[index].caption));
+  assert.ok(page.includes('April 17, 2026'));
+  assert.equal(createHash('sha256').update(readFileSync(new URL('../' + src, import.meta.url))).digest('hex'), '0bf4452afce81fb086dab0e1834349555942737b99f5c3cab985599b8a733683');
 });

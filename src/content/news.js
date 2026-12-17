@@ -93,6 +93,12 @@ export default {
         talkId: "2026-05-21",
       },
       {
+        src: 'images/news/events/grannan-2026-04-17-ohsu.webp',
+        alt: 'Dr. Benjamin Grannan at the OHSU podium beside his Nerve Transfer Surgery for Nerve Injury presentation slide.',
+        caption: 'Dr. Grannan speaks on “Nerve Transfer Surgery for Nerve Injury” at the OHSU Stereotactic and Functional Neurosurgery Course in Portland, OR.',
+        date: 'April 17, 2026',
+      },
+      {
         src: 'images/news/events/nerve-clinic-two-year-2025.webp',
         archiveOnly: true,
         archiveCategory: 'team',

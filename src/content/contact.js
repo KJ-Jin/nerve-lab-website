@@ -22,6 +22,22 @@ export default {
     ],
   },
 
+  facultyResearch: {
+    eyebrow: 'Explore More Research by Our Faculty',
+    items: [
+      {
+        name: 'UW Plastic Surgery Research',
+        url: 'https://uwsurgery.org/divisions/plastic-surgery/research/',
+        description: 'Research across the UW Division of Plastic Surgery, including craniofacial; breast, lymphedema, and oncologic reconstruction; hand & upper extremity surgery; and trauma injury reconstruction and restoration.',
+      },
+      {
+        name: 'Grannan Lab, UW Neurological Surgery',
+        url: 'https://neurosurgery.uw.edu/research/research-labs/grannan-lab',
+        description: 'Dr. Benjamin Grannan’s lab studies the neural activity that underlies human cognitive abilities, including rapid learning, social inference, and language processing.',
+      },
+    ],
+  },
+
   recruiting: {
     eyebrow: 'OPPORTUNITIES',
     title: 'Join our team',
