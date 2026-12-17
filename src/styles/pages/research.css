@@ -55,7 +55,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  min-height: 250px;
+  min-height: 190px;
   padding: 32px 28px 30px;
   border: 1px solid #2e2836;
   transition: background 0.2s, border-color 0.2s, transform 0.2s;
@@ -75,7 +75,7 @@
 
 .research-area-link h3 {
   font: 400 clamp(26px, 2.5vw, 35px)/1.12 Georgia, serif;
-  margin: 25px 0 18px;
+  margin: 10px 0 18px;
 }
 
 .research-area-link p {
@@ -89,6 +89,10 @@
   color: #d6c7ec;
   font: 700 11px/1.5 Arial, sans-serif;
   letter-spacing: 0.7px;
+  text-decoration: underline;
+  text-decoration-color: var(--uw-gold-muted);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
 }
 
 /* Research area pages (Clinical Studies / Basic Science) */
@@ -125,7 +129,7 @@
   }
 
   .research-area-link {
-    min-height: 240px;
+    min-height: 180px;
   }
 }
 
@@ -159,13 +163,13 @@
   }
 
   .research-area-link {
-    min-height: 195px;
+    min-height: 150px;
     padding: 24px;
   }
 
   .research-area-link h3 {
     font-size: 31px;
-    margin: 14px 0;
+    margin: 6px 0 14px;
   }
 }
 
