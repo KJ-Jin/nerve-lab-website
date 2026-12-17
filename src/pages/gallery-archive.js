@@ -65,7 +65,7 @@ export function GalleryArchivePage(gallery = content.gallery) {
     <section class="shell-wide gallery-archive-wrap">
       ${ArchiveSection('Team Highlights', 'archive-team-photos', team)}
       ${ArchiveSection('Featured Presentations', 'archive-featured-presentations', presentations)}
-      <a class="text-link gallery-archive-back" href="#news">Back to News ${ArrowIcon('right')}</a>
+      <a class="text-link gallery-archive-back" href="./news/">Back to News ${ArrowIcon('right')}</a>
     </section>
   `;
 }

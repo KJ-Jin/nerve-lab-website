@@ -1,4 +1,4 @@
-# [Nerve Lab Website](https://kj-jin.github.io/nerve-lab-website/#home)
+# [Nerve Lab Website](https://kj-jin.github.io/nerve-lab-website/)
 
 Website for the Nerve Lab (Liu Lab), University of Washington. Plain HTML/CSS/JavaScript built with [Vite](https://vite.dev). No framework.
 
@@ -11,7 +11,7 @@ npm run build     # production build → dist/
 npm run preview   # serve the dist/ build locally
 ```
 
-Use Node.js 24 for local development. Pages use hash URLs (`#research`, `#people`, …), so the host needs no routing setup, and the build works from any sub-folder.
+Use Node.js 24 for local development. The build generates 11 real directory pages (for example `research/basic-science/index.html`). No web-server rewriting is required. Old homepage hash links redirect to the corresponding new page.
 
 ## Editing and publishing
 
@@ -24,7 +24,7 @@ The `main` branch stores the editable source, not generated bundles. The normal 
 
 The generated `dist/` directory is intentionally ignored and should not be committed. The deployment workflow lives at `.github/workflows/deploy-pages.yml`.
 
-The unbuilt project also runs on any plain static server (VS Code Live Server, `python3 -m http.server`, …), because the source is plain ES modules and all paths are relative. Opening `index.html` by double-clicking it does not work: browsers block JavaScript modules on `file://` pages.
+Use `npm run dev` for editing and `npm run preview` to check the built site. The generated `dist/` folder can be served from any static server; the unbuilt HTML is only a shared template.
 
 ## Where things live
 
@@ -33,7 +33,9 @@ index.html                  Page shell: <head>, header + navigation, footer
 images/                     All images (copied as-is into the build)
 public/                     Search files copied directly into the build
 src/
-  main.js                   Entry point: route list (#hash → page), renders pages, starts router
+  main.js                   Entry point: navigation, gallery interactions, analytics, legacy redirects
+  render-pages.js           Route-to-template mapping
+  render-document.js        Generates complete HTML and sitemap
   content/                  ✏️  ALL site text, lists and image paths — one file per page
     home.js
     research.js             Research overview page
@@ -48,7 +50,7 @@ src/
   components/               Reusable template pieces (page banner, study card, member grid, …)
   lib/
     html.js                 html`` template helper (auto-escapes text)
-    router.js               Shows the page matching the URL hash
+    routes.js               Canonical paths, metadata and legacy redirects
     nav.js                  Mobile menu and Research dropdown
   styles/
     main.css                Imports everything below, in order
@@ -80,12 +82,12 @@ If you leave out `photo`, the card shows the person's initials. A group with no 
 description: ['First paragraph.', 'Second paragraph.'],
 ```
 
-**Images.** Reference files in `images/` as `'images/…'`, with no leading slash. Paths are relative to `index.html`, so they work with `npm run dev`, in the build, on a plain static server and in a sub-folder.
+**Images.** Reference files in `images/` as `'images/…'`, with no leading slash. Paths are relative to the site root; the build adjusts them for nested pages.
 
 **Colors, logo size, hero image focus.** Edit `src/styles/tokens.css`.
 
-**Add a page.** Create a content file and a template in `src/pages/`, then add a route in `src/main.js`. Finally, add a nav link in `index.html` with `href="#your-page"` and `data-page="your-page"`.
+**Add a page.** Create a content file and a template in `src/pages/`, then add its path and metadata in `src/lib/routes.js` and its template in `src/render-pages.js`. Add a nav link in `index.html` with `href="./your-page/"` and `data-page="your-page"`. Regenerate `public/sitemap.xml` using the shared sitemap renderer.
 
 ## Google search indexing
 
-The canonical site is https://depts.washington.edu/uwnerve/. Both deployments share the canonical metadata; the GitHub site remains a preview. The build prerenders the homepage for crawlers. The sitemap lists only the real public homepage URL: hash-based sections and Analytics virtual paths are not independently crawlable pages. Submit https://depts.washington.edu/uwnerve/sitemap.xml through a URL-prefix Search Console property for https://depts.washington.edu/uwnerve/ after verifying ownership. The project-level robots.txt is copied to dist, but robots directives are only authoritative at the hostname root, which is managed by UW IT. Do not change the whole UW domain's robots configuration.
+The canonical site is https://depts.washington.edu/uwnerve/. Both deployments share the canonical metadata; the GitHub site remains a preview. The build prerenders all 11 pages for crawlers, each with its own title, description, canonical URL and sitemap entry. Google Analytics records the actual canonical page URLs. Submit https://depts.washington.edu/uwnerve/sitemap.xml through a URL-prefix Search Console property for https://depts.washington.edu/uwnerve/ after verifying ownership. The project-level robots.txt is copied to dist, but robots directives are only authoritative at the hostname root, which is managed by UW IT. Do not change the whole UW domain's robots configuration.

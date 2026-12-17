@@ -45,7 +45,7 @@ export function paragraphs(text) {
 
 /** Attributes for links that leave the site (open in a new tab). */
 export function externalLinkAttrs(href) {
-  return href.startsWith('#') ? '' : html`target="_blank" rel="noopener noreferrer"`;
+  return href.startsWith('./') || href.startsWith('#') ? '' : html`target="_blank" rel="noopener noreferrer"`;
 }
 
 /** Render exact phrase links without injecting raw HTML into research descriptions. */

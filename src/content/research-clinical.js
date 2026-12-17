@@ -24,7 +24,7 @@ export default {
       description:
         'The overarching goal of our basic science laboratory is to better understand the biology of peripheral nerve injury and regeneration. With participants’ consent, we collect tissue samples during scheduled nerve procedures. Samples may be nerve tissue that is frequently removed and discarded as part of the surgery, or sometimes a very small piece of muscle. In our lab, the tissue may be stained and examined under the microscope, or cells may be isolated and grown in culture. Participants choose which of these uses they agree to.',
       descriptionLinks: {
-        'our basic science laboratory': 'https://depts.washington.edu/uwnerve/#research-basic',
+        'our basic science laboratory': 'https://depts.washington.edu/uwnerve/research/basic-science/',
       },
       hideVisual: true,
     },

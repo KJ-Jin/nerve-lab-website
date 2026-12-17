@@ -3,33 +3,15 @@
 // disable only automatic browser-history page changes in Enhanced Measurement.
 // Other approved Enhanced Measurement features may remain enabled.
 export const MEASUREMENT_ID = 'G-M7JZ649HQM';
-const SITE = 'https://depts.washington.edu/uwnerve/';
-const TITLES = Object.freeze({
-  home: 'Home',
-  research: 'Research',
-  'research-basic': 'Basic Science Projects',
-  'research-clinical': 'Clinical Studies',
-  people: 'Team',
-  'team-basic': 'Basic Science Lab Team',
-  'team-clinical': 'Clinical Research Team',
-  publications: 'Publications',
-  news: 'News',
-  'gallery-archive': 'Gallery Archive',
-  contact: 'Contact',
-});
+import { SITE, routes, canonicalUrl, pageTitle } from './routes.js';
 
-// Reporting-only paths omit fragments, which GA4's page-path dimension ignores.
-// These are virtual analytics paths, not navigable website addresses.
-function reportingLocation(route) {
-  return SITE + route;
-}
-
+// Analytics uses the actual canonical page URLs, without queries or fragments.
 export function isProduction(location) {
-  return location.protocol === 'https:' &&
-    location.hostname === 'depts.washington.edu' &&
-    (location.pathname === '/uwnerve' ||
-     location.pathname === '/uwnerve/' ||
-     location.pathname === '/uwnerve/index.html');
+  if (location.protocol !== 'https:' || location.hostname !== 'depts.washington.edu') return false;
+  return Object.values(routes).some(({path}) => {
+    const canonical = new URL(path, SITE).pathname;
+    return [canonical, canonical.slice(0, -1), canonical + 'index.html'].includes(location.pathname);
+  });
 }
 
 // Preserve only the referrer's origin, never arbitrary query strings or paths.
@@ -48,13 +30,11 @@ export function createAnalytics(win = window, doc = document) {
   function gtag() { win.dataLayer.push(arguments); }
 
   return function trackPage(route) {
-    if (!Object.hasOwn(TITLES, route) || previous === route) return;
-    const page_location = reportingLocation(route);
-    const page_title = route === 'home'
-      ? 'Northwest Institute for Nerve Injury | UW Nerve Lab'
-      : TITLES[route] + ' | Northwest Institute for Nerve Injury';
+    if (!Object.hasOwn(routes, route) || previous === route) return;
+    const page_location = canonicalUrl(route);
+    const page_title = pageTitle(route);
     const page_referrer = previous
-      ? reportingLocation(previous)
+      ? canonicalUrl(previous)
       : safeReferrer(doc.referrer);
 
     // Align the browser title with the active route, including automatic events.

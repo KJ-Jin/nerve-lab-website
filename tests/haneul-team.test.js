@@ -15,11 +15,11 @@ test('Team landing page has two vertically stacked clickable group-photo slots, 
   assert.ok(landing.includes('src="images/team/basic-science-team.webp"'));
   assert.ok(landing.includes('src="images/team/clinical-team.webp"'));
   assert.ok(landing.includes('Basic Science Lab Team'));
-  assert.ok(landing.includes('href="#team-basic"'));
-  assert.ok(landing.includes('href="#team-clinical"'));
+  assert.ok(landing.includes('href="./team/basic-science/"'));
+  assert.ok(landing.includes('href="./team/clinical-research/"'));
   assert.ok(!landing.includes('Yusha'));
   assert.ok(!landing.includes('pi-block'));
-  assert.ok(landing.indexOf('href="#team-basic"') < landing.indexOf('href="#team-clinical"'));
+  assert.ok(landing.indexOf('href="./team/basic-science/"') < landing.indexOf('href="./team/clinical-research/"'));
   assert.ok(!landing.includes('Our Team'));
   assert.ok(!landing.includes('Translational Team'));
   assert.ok(!landing.includes('class="member-card"'));
@@ -57,7 +57,7 @@ test('Member cards appear on both teams, with clinical PIs unchanged', () => {
   assert.ok(clinic.includes('Haneul Ryou'));
   assert.ok(clinic.includes('Clinical Research Collaborators'));
   for (const page of [basics, clinic]) {
-    assert.ok(page.includes('href="#people"'));
+    assert.ok(page.includes('href="./team/"'));
     assert.ok(!page.includes('New member'));
   }
 });
@@ -146,8 +146,8 @@ test('Navigation provides accessible dropdown links to both Team sections', asyn
   assert.ok(markup.includes('id="team-menu"'));
   assert.ok(markup.includes('id="team-dropdown-toggle"'));
   assert.ok(markup.includes('aria-controls="team-submenu"'));
-  assert.ok(markup.includes('href="#team-basic" data-page="team-basic">Basic Science Lab Team</a>'));
-  assert.ok(markup.includes('href="#team-clinical" data-page="team-clinical">Clinical Research Team</a>'));
+  assert.ok(markup.includes('href="./team/basic-science/" data-page="team-basic">Basic Science Lab Team</a>'));
+  assert.ok(markup.includes('href="./team/clinical-research/" data-page="team-clinical">Clinical Research Team</a>'));
   assert.ok(nav.includes("['research', 'team', 'news']"));
   assert.ok(nav.includes("teamMenu.wrapper.classList.toggle('current'"));
 });

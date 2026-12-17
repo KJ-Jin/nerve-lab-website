@@ -25,12 +25,12 @@ export default {
       {
         title: 'Basic Science Projects',
         linkText: 'Learn more',
-        href: '#research-basic',
+        href: './research/basic-science/',
       },
       {
         title: 'Clinical Studies',
         linkText: 'Learn more',
-        href: '#research-clinical',
+        href: './research/clinical-studies/',
       },
     ],
   },

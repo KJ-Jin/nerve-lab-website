@@ -110,7 +110,7 @@ test('Clinical Studies keeps the nine requested projects before the industry-fun
   assert.ok(!page.includes('images/research/clinical-thermography.jpg'));
   assert.ok(page.includes('PLANeT (Prospective Longitudinal Assessment of Nerve Trauma) Study'));
   const phrase = 'our basic science laboratory';
-  const url = 'https://depts.washington.edu/uwnerve/#research-basic';
+  const url = 'https://depts.washington.edu/uwnerve/research/basic-science/';
   assert.equal(clinical.studies[0].descriptionLinks[phrase], url);
   assert.ok(page.includes(`href="${url}" target="_blank" rel="noopener noreferrer">${phrase}</a>`));
   assert.ok(clinical.studies[0].description.includes('Participants choose which of these uses they agree to.'));
@@ -208,7 +208,7 @@ test('Research dropdown prioritizes Clinical Studies while overview order stays 
   const { readFileSync } = await import('node:fs');
   const overview = String(ResearchPage());
   const nav = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  const main = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
+  const main = readFileSync(new URL('../src/render-pages.js', import.meta.url), 'utf8');
   assert.ok(nav.indexOf('>Clinical Studies</a>') < nav.indexOf('>Basic Science</a>'));
   assert.ok(!nav.includes('data-page="research-translational"'));
   assert.ok(overview.indexOf('Basic Science') < overview.indexOf('Clinical Studies'));
@@ -243,8 +243,8 @@ test('Basic Science and Clinical Studies overview cards have no descriptive para
   assert.ok(overview.includes('<h3>Basic Science Projects</h3>'));
   assert.ok(overview.includes('<h3>Clinical Studies</h3>'));
   assert.equal((overview.match(/class="research-area-action">Learn more /g) ?? []).length, 2);
-  assert.ok(overview.includes('href="#research-basic"'));
-  assert.ok(overview.includes('href="#research-clinical"'));
+  assert.ok(overview.includes('href="./research/basic-science/"'));
+  assert.ok(overview.includes('href="./research/clinical-studies/"'));
   assert.ok(!overview.includes('Mechanisms of peripheral nerve regeneration, Schwann cell biology, and neuromuscular junction preservation.'));
   assert.ok(!overview.includes('Patient-oriented research and clinical trials on nerve injury and functional recovery.'));
   const grid = overview.slice(overview.indexOf('class="research-area-grid"'));
@@ -311,7 +311,7 @@ test('Basic Science projects follow the requested seven-project order, with phot
 });
 
 test('Basic Science descriptions link the exact requested text without exposing raw markup or changing Clinical Studies', () => {
-  const clinicalUrl = 'https://depts.washington.edu/uwnerve/#research-clinical';
+  const clinicalUrl = 'https://depts.washington.edu/uwnerve/research/clinical-studies/';
   const expected = [
     [1, 'collect human nerve and muscle specimens during peripheral nerve surgery', clinicalUrl],
     [2, 'Neuromuscular Disease Research Group', 'https://ndrg.uw.edu/'],
@@ -327,7 +327,7 @@ test('Basic Science descriptions link the exact requested text without exposing 
     assert.ok(basic.studies[i].description.includes(phrase), 'Phrase absent from project description: ' + phrase);
     assert.ok(page.includes(`href="${url}" target="_blank" rel="noopener noreferrer">${phrase}</a>`), 'Missing inline link: ' + phrase);
   }
-  assert.equal((page.match(/<a href="https:\/\/depts\.washington\.edu\/uwnerve\/#research-clinical"/g) || []).length, 4);
+  assert.equal((page.match(/<a href="https:\/\/depts\.washington\.edu\/uwnerve\/research\/clinical-studies\/"/g) || []).length, 4);
   assert.ok(!render(clinical).includes('human nerve and muscle tissue collected during peripheral nerve surgery'));
 });
 

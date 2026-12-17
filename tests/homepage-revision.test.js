@@ -10,8 +10,8 @@ test('Research and Team menus place Clinical before Basic Science', () => {
   const html = textFile('index.html');
   const researchMenu = html.slice(html.indexOf('id="research-submenu"'), html.indexOf('</div>', html.indexOf('id="research-submenu"')));
   const teamMenu = html.slice(html.indexOf('id="team-submenu"'), html.indexOf('</div>', html.indexOf('id="team-submenu"')));
-  assert.ok(researchMenu.indexOf('#research-clinical') < researchMenu.indexOf('#research-basic'));
-  assert.ok(teamMenu.indexOf('#team-clinical') < teamMenu.indexOf('#team-basic'));
+  assert.ok(researchMenu.indexOf('./research/clinical-studies/') < researchMenu.indexOf('./research/basic-science/'));
+  assert.ok(teamMenu.indexOf('./team/clinical-research/') < teamMenu.indexOf('./team/basic-science/'));
   assert.ok(researchMenu.includes('Clinical Studies'));
   assert.ok(teamMenu.includes('Clinical Research Team'));
 });
@@ -29,9 +29,9 @@ test('Homepage has three paragraphs, requested institute links, and preserved tr
   assert.ok(markup.includes('UW Institute for Stem Cell and Regenerative Medicine</a>'));
   assert.ok(!markup.includes('([https://'));
   assert.ok(markup.includes('Are you a patient interested in participating in research? See if you qualify for any of our active clinical studies'));
-  assert.ok(markup.includes('href="#research-clinical"'));
+  assert.ok(markup.includes('href="./research/clinical-studies/"'));
   assert.ok(markup.includes('>here</a>.'));
-  assert.equal(content.cta.href, '#research');
+  assert.equal(content.cta.href, './research/');
 });
 
 test('New homepage microscopy asset uses the existing dark overlay and remains lightweight', () => {
@@ -73,5 +73,5 @@ test('Donation heading is slightly smaller and the patient link remains clickabl
   const css = textFile('src/styles/components/footer.css');
   assert.ok(css.includes('clamp(24px, 2.1vw, 29px)'));
   const markup = String(HomePage());
-  assert.match(markup, /<a href="#research-clinical"[^>]*>here<\/a>\./);
+  assert.match(markup, /<a href="\.\/research\/clinical-studies\/"[^>]*>here<\/a>\./);
 });

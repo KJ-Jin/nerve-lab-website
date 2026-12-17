@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { canonicalUrl } from '../src/lib/routes.js';
 import { createAnalytics, isProduction, MEASUREMENT_ID } from '../src/lib/analytics.js';
 
 function fixture(url, navigator = {}) {
@@ -20,6 +21,11 @@ test('GA4 loads only on the official UW nerve website, not previews or other UW 
     assert.equal(f.win.dataLayer, undefined);
   }
   assert.ok(isProduction(new URL('https://depts.washington.edu/uwnerve/index.html')));
+  assert.ok(isProduction(new URL('https://depts.washington.edu/uwnerve/research/basic-science/')));
+  assert.ok(!isProduction(new URL('https://depts.washington.edu/uwnerve/unrecognized/')));
+  const direct = fixture('https://depts.washington.edu/uwnerve/research/basic-science/');
+  direct.track('research-basic');
+  assert.equal(direct.scripts.length, 1);
 });
 test('GA4 records one manual pageview per route change with sanitized URLs', () => {
   const f = fixture('https://depts.washington.edu/uwnerve/?email=private#unknown');
@@ -36,9 +42,9 @@ test('GA4 records one manual pageview per route change with sanitized URLs', () 
   const views = calls.filter(a => a[0] === 'event' && a[1] === 'page_view').map(a=>a[2]);
   assert.equal(views.length, 3);
   assert.equal(views[0].page_referrer, 'https://example.org/');
-  assert.equal(views[1].page_location, 'https://depts.washington.edu/uwnerve/team-clinical');
+  assert.equal(views[1].page_location, 'https://depts.washington.edu/uwnerve/team/clinical-research/');
   assert.equal(views[2].page_referrer, views[1].page_location);
-  assert.equal(views[0].page_location, 'https://depts.washington.edu/uwnerve/home');
+  assert.equal(views[0].page_location, 'https://depts.washington.edu/uwnerve/');
   assert.equal(views[1].page_referrer, views[0].page_location);
   assert.equal(f.doc.title, views[2].page_title);
   assert.ok(configs.every(a => a[2].send_page_view === false));
@@ -60,7 +66,7 @@ test('Each of the eleven website sections has its own fragment-free GA4 reportin
   const views = f.win.dataLayer.map(a=>Array.from(a)).filter(a=>a[0]==='event' && a[1]==='page_view').map(a=>a[2]);
   assert.equal(views.length, routes.length);
   assert.equal(new Set(views.map(v=>v.page_title)).size, routes.length);
-  assert.deepEqual(views.map(v=>new URL(v.page_location).pathname), routes.map(route=>'/uwnerve/'+route));
+  assert.deepEqual(views.map(v=>new URL(v.page_location).pathname), routes.map(route=>new URL(canonicalUrl(route)).pathname));
   assert.ok(views.every(v=>!new URL(v.page_location).hash && !new URL(v.page_location).search));
   assert.equal(f.win.location.href, 'https://depts.washington.edu/uwnerve/');
 });

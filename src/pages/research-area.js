@@ -8,7 +8,7 @@ import { StudyCard } from '../components/study-card.js';
  * Content comes from src/content/research-*.js.
  */
 export function ResearchAreaPage({ banner, studies, activeTrials = [], showStudyNumbers = true }) {
-  const breadcrumb = html`<a class="research-breadcrumb" href="#research">RESEARCH</a> <span aria-hidden="true">/</span> ${banner.title.toUpperCase()}`;
+  const breadcrumb = html`<a class="research-breadcrumb" href="./research/">RESEARCH</a> <span aria-hidden="true">/</span> ${banner.title.toUpperCase()}`;
 
   return html`
     ${PageBanner({ eyebrow: breadcrumb, title: banner.title, intro: banner.intro, breadcrumbOnly: banner.breadcrumbOnly })}

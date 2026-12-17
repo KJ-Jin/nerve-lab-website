@@ -55,7 +55,7 @@ test('Archive shows explicitly archived photos without placeholders', () => {
   assert.ok(!archive.includes('assh-2025-presentation.jpg'));
   assert.ok(String(NewsPage()).includes('assh-2025-presentation.jpg'));
   assert.ok(archive.includes('crowe-2026-10-16-pstm-colleagues.webp'));
-  assert.ok(String(NewsPage()).includes('href="#gallery-archive"'));
+  assert.ok(String(NewsPage()).includes('href="./news/gallery-archive/"'));
 });
 
 test('The News navigation dropdown exists and stays distinct from the Research menu', async () => {
@@ -64,10 +64,10 @@ test('The News navigation dropdown exists and stays distinct from the Research m
   assert.ok(html.includes('id="news-menu"'));
   assert.ok(html.includes('id="news-dropdown-toggle"'));
   assert.ok(html.includes('id="news-submenu"'));
-  assert.ok(html.includes('href="#gallery-archive" data-page="gallery-archive"'));
+  assert.ok(html.includes('href="./news/gallery-archive/" data-page="gallery-archive"'));
   assert.ok(html.includes('id="research-dropdown-toggle"'));
   const { readFileSync: read } = await import('node:fs');
-  const main = read(new URL('../src/main.js', import.meta.url), 'utf-8');
+  const main = read(new URL('../src/render-pages.js', import.meta.url), 'utf-8');
   assert.ok(main.includes("'gallery-archive': GalleryArchivePage"));
   assert.ok(main.includes("news: NewsPage"));
 });
@@ -76,8 +76,8 @@ test('News is listed in the global footer, and archive teaser has no descriptive
   const { readFileSync } = await import('node:fs');
   const index = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const footer = index.slice(index.indexOf('<footer class="site-footer">'));
-  assert.ok(footer.includes('<a href="#news">News</a>'));
-  assert.ok(footer.indexOf('<a href="#publications">Publications</a>') < footer.indexOf('<a href="#news">News</a>'));
+  assert.ok(footer.includes('<a href="./news/">News</a>'));
+  assert.ok(footer.indexOf('<a href="./publications/">Publications</a>') < footer.indexOf('<a href="./news/">News</a>'));
   const news = String(NewsPage());
   assert.ok(news.includes('Explore Gallery Archive'));
   assert.ok(!news.includes('Explore earlier lab photos and the stories behind them.'));

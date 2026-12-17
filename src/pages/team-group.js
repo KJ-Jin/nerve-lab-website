@@ -40,7 +40,7 @@ function BasicSciencePI(pi) {
 
 /** Detail page reached by clicking the Basic Sciences or Clinical Team group card. */
 export function TeamGroupPage(group) {
-  const breadcrumb = html`<a class="research-breadcrumb" href="#people">TEAM</a> <span aria-hidden="true">/</span> ${group.title.toUpperCase()}`;
+  const breadcrumb = html`<a class="research-breadcrumb" href="./team/">TEAM</a> <span aria-hidden="true">/</span> ${group.title.toUpperCase()}`;
   return html`
     ${PageBanner({ eyebrow: breadcrumb, title: group.title, breadcrumbOnly: true })}
     <section class="shell-wide team-group-detail">
@@ -68,7 +68,7 @@ export function TeamGroupPage(group) {
     `}
     ${group.collaborators?.items?.length > 0 && Collaborators(group.collaborators)}
     <div class="shell-wide team-group-return">
-      <a class="text-link" href="#people">${ArrowIcon('right')} Back to Team</a>
+      <a class="text-link" href="./team/">${ArrowIcon('right')} Back to Team</a>
     </div>
   `;
 }

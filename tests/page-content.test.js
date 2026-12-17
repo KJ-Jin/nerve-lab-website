@@ -223,7 +223,7 @@ test('Global footer links the nerve injury donation campaign on every page', asy
   assert.ok(!footer.includes('class="footer-name"'));
   assert.ok(!footer.includes('class="footer-note"'));
   assert.ok(!footer.includes('© 2026 The Liu Lab'));
-  for(const href of ['#research','#people','#publications','#news','#contact']) {
+  for(const href of ['./research/','./team/','./publications/','./news/','./contact/']) {
     assert.ok(footer.includes(`href="${href}"`));
   }
   assert.ok(footer.includes('https://together.uw.edu/campaign/give-hope-to-patients-with-debilitating-nerve-injuries'));

@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://depts.washington.edu/uwnerve/</loc>
-  </url>
+  <url><loc>https://depts.washington.edu/uwnerve/</loc></url>
+  <url><loc>https://depts.washington.edu/uwnerve/research/</loc></url>
+  <url><loc>https://depts.washington.edu/uwnerve/research/basic-science/</loc></url>
+  <url><loc>https://depts.washington.edu/uwnerve/research/clinical-studies/</loc></url>
+  <url><loc>https://depts.washington.edu/uwnerve/team/</loc></url>
+  <url><loc>https://depts.washington.edu/uwnerve/team/basic-science/</loc></url>
+  <url><loc>https://depts.washington.edu/uwnerve/team/clinical-research/</loc></url>
+  <url><loc>https://depts.washington.edu/uwnerve/publications/</loc></url>
+  <url><loc>https://depts.washington.edu/uwnerve/news/</loc></url>
+  <url><loc>https://depts.washington.edu/uwnerve/news/gallery-archive/</loc></url>
+  <url><loc>https://depts.washington.edu/uwnerve/contact/</loc></url>
 </urlset>

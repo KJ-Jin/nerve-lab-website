@@ -28,7 +28,7 @@ export function NewsPage() {
       <div>
         <h2>Gallery Archive</h2>
       </div>
-      <a class="text-link" href="#gallery-archive">Explore Gallery Archive ${ArrowIcon('right')}</a>
+      <a class="text-link" href="./news/gallery-archive/">Explore Gallery Archive ${ArrowIcon('right')}</a>
     </section>
   `;
 }

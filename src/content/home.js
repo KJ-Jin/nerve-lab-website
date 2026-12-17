@@ -30,11 +30,11 @@ export default {
     },
   ],
 
-  cta: { label: 'Learn more', href: '#research' },
+  cta: { label: 'Learn more', href: './research/' },
 
   patientNote: {
     text: 'Are you a patient interested in participating in research? See if you qualify for any of our active clinical studies',
     linkText: 'here',
-    href: '#research-clinical',
+    href: './research/clinical-studies/',
   },
 };

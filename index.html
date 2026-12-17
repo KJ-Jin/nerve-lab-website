@@ -215,7 +215,7 @@
   <body>
     <header class="site-header">
       <div class="header-top">
-        <a class="brand" href="#home" aria-label="Northwest Institute for Nerve Injury — go to homepage">
+        <a class="brand" href="./" aria-label="Northwest Institute for Nerve Injury — go to homepage">
           <span class="brand-logo">
             <img src="images/brand/nerve-injury-research-logo.jpg" alt="Northwest Institute for Nerve Injury Research & Innovation logo" />
           </span>
@@ -228,44 +228,44 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
         </button>
         <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-          <a class="nav-link" href="#home" data-page="home">Home</a>
+          <a class="nav-link" href="./" data-page="home">Home</a>
           <div class="nav-dropdown" id="research-menu">
-            <a class="nav-link nav-dropdown-parent" href="#research" data-page="research" aria-haspopup="true">Research</a>
+            <a class="nav-link nav-dropdown-parent" href="./research/" data-page="research" aria-haspopup="true">Research</a>
             <button class="nav-submenu-toggle" id="research-dropdown-toggle" type="button" aria-controls="research-submenu" aria-expanded="false" aria-label="Expand Research menu">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </button>
             <div class="nav-submenu" id="research-submenu" aria-label="Research pages">
-              <a href="#research-clinical" data-page="research-clinical">Clinical Studies</a>
-              <a href="#research-basic" data-page="research-basic">Basic Science</a>
+              <a href="./research/clinical-studies/" data-page="research-clinical">Clinical Studies</a>
+              <a href="./research/basic-science/" data-page="research-basic">Basic Science</a>
             </div>
           </div>
           <div class="nav-dropdown" id="team-menu">
-            <a class="nav-link nav-dropdown-parent" href="#people" data-page="people" aria-haspopup="true">Team</a>
+            <a class="nav-link nav-dropdown-parent" href="./team/" data-page="people" aria-haspopup="true">Team</a>
             <button class="nav-submenu-toggle" id="team-dropdown-toggle" type="button" aria-controls="team-submenu" aria-expanded="false" aria-label="Expand Team menu">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </button>
             <div class="nav-submenu" id="team-submenu" aria-label="Team pages">
-              <a href="#team-clinical" data-page="team-clinical">Clinical Research Team</a>
-              <a href="#team-basic" data-page="team-basic">Basic Science Lab Team</a>
+              <a href="./team/clinical-research/" data-page="team-clinical">Clinical Research Team</a>
+              <a href="./team/basic-science/" data-page="team-basic">Basic Science Lab Team</a>
             </div>
           </div>
-          <a class="nav-link" href="#publications" data-page="publications">Publications</a>
+          <a class="nav-link" href="./publications/" data-page="publications">Publications</a>
           <div class="nav-dropdown" id="news-menu">
-            <a class="nav-link nav-dropdown-parent" href="#news" data-page="news" aria-haspopup="true">News</a>
+            <a class="nav-link nav-dropdown-parent" href="./news/" data-page="news" aria-haspopup="true">News</a>
             <button class="nav-submenu-toggle" id="news-dropdown-toggle" type="button" aria-controls="news-submenu" aria-expanded="false" aria-label="Expand News menu">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </button>
             <div class="nav-submenu" id="news-submenu" aria-label="News pages">
-              <a href="#news" data-page="news">Recent Happenings</a>
-              <a href="#gallery-archive" data-page="gallery-archive">Gallery Archive</a>
+              <a href="./news/" data-page="news">Recent Happenings</a>
+              <a href="./news/gallery-archive/" data-page="gallery-archive">Gallery Archive</a>
             </div>
           </div>
-          <a class="nav-link" href="#contact" data-page="contact">Contact</a>
+          <a class="nav-link" href="./contact/" data-page="contact">Contact</a>
         </nav>
       </div>
     </header>
 
-    <!-- Each page is rendered into its own <div class="page"> by src/main.js -->
+    <!-- The build renders the requested page into this shared shell. -->
     <main id="site-content"></main>
 
     <footer class="site-footer">
@@ -283,11 +283,11 @@
         </div>
         <div class="footer-right">
           <div class="footer-links">
-            <a href="#research">Research</a>
-            <a href="#people">Team</a>
-            <a href="#publications">Publications</a>
-            <a href="#news">News</a>
-            <a href="#contact">Contact</a>
+            <a href="./research/">Research</a>
+            <a href="./team/">Team</a>
+            <a href="./publications/">Publications</a>
+            <a href="./news/">News</a>
+            <a href="./contact/">Contact</a>
             <a href="https://www.washington.edu/online/privacy">Privacy</a>
             <a href="https://www.washington.edu/online/terms">Terms of Use</a>
           </div>

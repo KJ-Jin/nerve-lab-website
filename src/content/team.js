@@ -17,7 +17,7 @@ export default {
     bioLinks: {
       'UW Neuromuscular Disease Research Group': 'https://ndrg.uw.edu/',
       'UW Institute for Stem Cell and Regenerative Medicine': 'https://iscrm.uw.edu/',
-      'clinical research': 'https://depts.washington.edu/uwnerve/#research-clinical',
+      'clinical research': 'https://depts.washington.edu/uwnerve/research/clinical-studies/',
     },
     // A full biography was found in the old editor data but is not shown on the current site:
     // 'Dr. Katie Liu is a hand and peripheral nerve surgeon scientist in the Division of Plastic Surgery who cares deeply about helping people regain function after life-changing nerve injuries. She spearheaded the creation of the Northwest Institute for Nerve Injury at Harborview Medical Center, a multidisciplinary clinic providing comprehensive care for patients from diagnosis to surgery to rehabilitation. Her research program includes her basic science laboratory within the UW Institute for Stem Cell & Regenerative Medicine, focusing on molecular and cellular mechanisms of nerve and muscle degradation and regeneration, as well as translational studies and multi-institutional clinical trials exploring new ways to improve recovery after peripheral nerve injury. Dr. Liu enjoys spending quality time with her husband and two sons when she’s not in surgery or in the laboratory.'
@@ -30,7 +30,7 @@ export default {
     {
       id: 'basic',
       title: 'Basic Science Lab Team',
-      href: '#team-basic',
+      href: './team/basic-science/',
       photo: 'images/team/basic-science-team.webp',
       photoAlt: 'Illustration of six Basic Science Lab Team members with Mount Rainier and the Seattle skyline in the background.',
       members: [
@@ -83,7 +83,7 @@ export default {
     {
       id: 'clinical',
       title: 'Clinical Research Team',
-      href: '#team-clinical',
+      href: './team/clinical-research/',
       photo: 'images/team/clinical-team.webp',
       photoAlt: 'Illustrated portrait of seven Clinical Team members in front of the Seattle waterfront and Space Needle.',
       principalInvestigators: [
