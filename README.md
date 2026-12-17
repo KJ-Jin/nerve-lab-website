@@ -26,6 +26,25 @@ The generated `dist/` directory is intentionally ignored and should not be commi
 
 Use `npm run dev` for editing and `npm run preview` to check the built site. The generated `dist/` folder can be served from any static server; the unbuilt HTML is only a shared template.
 
+## Publish to the official UW server
+
+Authorized publishers with a personal UW NetID and access to the shared
+`uwnerve` account can use the Mac shortcut or run:
+
+```bash
+git pull --ff-only
+npm run deploy -- YOUR_PERSONAL_UW_NETID
+```
+
+The publisher requires a clean main branch, tests and builds first, and uses the
+personal NetID's normal SSH/Duo authentication followed by UW's `actas - uwnerve`
+command. It stages the public files through a single authenticated Ovid connection,
+backs up replaced originals outside the web root, and checks the public HTML
+and sitemap after publishing. It never deletes unrelated server files or stores
+passwords. If the known Ovid prompt changes, it offers manual commands. No
+shared-account password is needed. The public-site checks can report a failure
+if UW serves a cached or modified response; inspect the error before trying again.
+
 ## Where things live
 
 ```
