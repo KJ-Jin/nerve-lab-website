@@ -33,6 +33,13 @@
   margin: 0;
 }
 
+/* Separate the location list from the faculty research links. */
+.contact-faculty-research {
+  margin-top: 10px;
+  padding-top: 30px;
+  border-top: 1px solid #332c40;
+}
+
 /* "Join our team" */
 
 .contact-recruit {
